@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1](https://github.com/theseus-rs/file-type/compare/v0.9.0...v0.9.1) - 2027-01-01
+
+### Fixed
+- install libmagic for Linux checks and scope the benchmark dependency to Linux
+
+### Other
+- refresh IANA, Linguist, and Wikidata file type definitions
+- enforce 100% workspace coverage and isolate registry exports
+- cover signature offsets and file format priority comparisons
+- update to Rust 1.101.0 and deny workspace lint groups by default
+
 ## [0.9.0](https://github.com/theseus-rs/file-type/compare/v0.8.11...v0.9.0) - 2026-07-20
 
 ### Other
