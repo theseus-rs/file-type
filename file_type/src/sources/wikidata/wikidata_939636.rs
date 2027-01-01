@@ -8,15 +8,26 @@ pub(crate) const WIKIDATA_939636: FileType = FileType {
         name: "CorelDRAW Document",
         extensions: &["cdr", "cdt", "cdx", "cpx", "csl", "pat"],
         media_types: &[],
-        signatures: &[Signature {
-            byte_sequences: &[ByteSequence {
-                position_type: PositionType::BOF,
-                offset: Some(0),
-                regex: Regex {
-                    tokens: &[Token::Literal(&[0x52, 0x49, 0x46, 0x46])],
-                },
-            }],
-        }],
+        signatures: &[
+            Signature {
+                byte_sequences: &[ByteSequence {
+                    position_type: PositionType::BOF,
+                    offset: Some(0),
+                    regex: Regex {
+                        tokens: &[Token::Literal(&[0x52, 0x49, 0x46, 0x46])],
+                    },
+                }],
+            },
+            Signature {
+                byte_sequences: &[ByteSequence {
+                    position_type: PositionType::BOF,
+                    offset: Some(0),
+                    regex: Regex {
+                        tokens: &[Token::Literal(&[0x43, 0x44, 0x52])],
+                    },
+                }],
+            },
+        ],
         related_formats: &[],
     },
 };

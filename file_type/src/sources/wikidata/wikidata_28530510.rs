@@ -6,7 +6,7 @@ pub(crate) const WIKIDATA_28530510: FileType = FileType {
         id: 28_530_510,
         source_type: SourceType::Wikidata,
         name: "Structure-data file",
-        extensions: &["sdf"],
+        extensions: &["sd", "sdf"],
         media_types: &["chemical/x-mdl-sdfile"],
         signatures: &[],
         related_formats: &[],

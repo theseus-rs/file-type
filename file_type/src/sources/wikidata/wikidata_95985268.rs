@@ -5,7 +5,7 @@ pub(crate) const WIKIDATA_95985268: FileType = FileType {
     file_format: &FileFormat {
         id: 95_985_268,
         source_type: SourceType::Wikidata,
-        name: "Affymetrix CEL file format",
+        name: "Affymetrix CEL file format version 3",
         extensions: &["cel"],
         media_types: &["text/plain"],
         signatures: &[Signature {

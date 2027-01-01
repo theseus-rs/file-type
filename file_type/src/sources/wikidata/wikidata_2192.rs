@@ -13,7 +13,7 @@ pub(crate) const WIKIDATA_2192: FileType = FileType {
                 position_type: PositionType::BOF,
                 offset: Some(0),
                 regex: Regex {
-                    tokens: &[Token::Literal(&[0x47, 0x49, 0x46])],
+                    tokens: &[Token::Literal(&[0x47, 0x49, 0x31])],
                 },
             }],
         }],

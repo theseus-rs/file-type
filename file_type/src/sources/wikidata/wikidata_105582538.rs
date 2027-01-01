@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_105582538: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "JavaScript modules",
         extensions: &["mjs"],
-        media_types: &[],
+        media_types: &["text/html"],
         signatures: &[],
         related_formats: &[],
     },

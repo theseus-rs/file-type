@@ -5,7 +5,7 @@ pub(crate) const LINGUIST_388: FileType = FileType {
     file_format: &FileFormat {
         id: 388,
         source_type: SourceType::Linguist,
-        name: "Vim Script",
+        name: "Vim script",
         extensions: &["vba", "vim", "vimrc", "vmb"],
         media_types: &[],
         signatures: &[],

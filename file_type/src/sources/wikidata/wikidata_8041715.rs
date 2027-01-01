@@ -5,7 +5,7 @@ pub(crate) const WIKIDATA_8041715: FileType = FileType {
     file_format: &FileFormat {
         id: 8_041_715,
         source_type: SourceType::Wikidata,
-        name: "XCOFF",
+        name: "XCoff",
         extensions: &["o"],
         media_types: &[],
         signatures: &[],

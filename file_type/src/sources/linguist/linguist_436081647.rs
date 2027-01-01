@@ -7,7 +7,7 @@ pub(crate) const LINGUIST_436081647: FileType = FileType {
         source_type: SourceType::Linguist,
         name: "Tree-sitter Query",
         extensions: &["scm"],
-        media_types: &[],
+        media_types: &["text/x-scheme"],
         signatures: &[],
         related_formats: &[],
     },

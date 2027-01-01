@@ -5,7 +5,7 @@ pub(crate) const WIKIDATA_105855357: FileType = FileType {
     file_format: &FileFormat {
         id: 105_855_357,
         source_type: SourceType::Wikidata,
-        name: "Flatpack Reference (with rem)",
+        name: "Flatpak Reference (with rem)",
         extensions: &["flatpakref"],
         media_types: &[],
         signatures: &[Signature {

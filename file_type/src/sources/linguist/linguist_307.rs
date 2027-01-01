@@ -6,7 +6,7 @@ pub(crate) const LINGUIST_307: FileType = FileType {
         id: 307,
         source_type: SourceType::Linguist,
         name: "R",
-        extensions: &["r", "rd", "rsx"],
+        extensions: &["r", "rd", "rhistory", "rsx"],
         media_types: &["text/x-rsrc"],
         signatures: &[],
         related_formats: &[],

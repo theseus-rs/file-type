@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_117230205: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "PostScript file",
         extensions: &["ps"],
-        media_types: &[],
+        media_types: &["application/postscript"],
         signatures: &[],
         related_formats: &[],
     },

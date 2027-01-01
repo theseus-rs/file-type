@@ -5,8 +5,8 @@ pub(crate) const WIKIDATA_3552930: FileType = FileType {
     file_format: &FileFormat {
         id: 3_552_930,
         source_type: SourceType::Wikidata,
-        name: "VGM",
-        extensions: &["vgm", "vgz"],
+        name: "Q3552930",
+        extensions: &["vgm", "vgm7z", "vgz"],
         media_types: &["application/octet-stream"],
         signatures: &[Signature {
             byte_sequences: &[ByteSequence {

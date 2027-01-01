@@ -9,6 +9,7 @@ pub(crate) const LINGUIST_423: FileType = FileType {
         extensions: &[
             "code-snippets",
             "code-workspace",
+            "hujson",
             "jsonc",
             "sublime-build",
             "sublime-color-scheme",

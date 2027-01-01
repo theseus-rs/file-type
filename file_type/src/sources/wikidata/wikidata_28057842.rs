@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_28057842: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "Axon Raw Format",
         extensions: &["arf"],
-        media_types: &[],
+        media_types: &["application/octet-stream"],
         signatures: &[],
         related_formats: &[],
     },

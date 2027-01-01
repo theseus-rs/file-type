@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_105854676: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "Quake archive",
         extensions: &["pak"],
-        media_types: &[],
+        media_types: &["application/octet-stream"],
         signatures: &[Signature {
             byte_sequences: &[ByteSequence {
                 position_type: PositionType::BOF,

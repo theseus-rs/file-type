@@ -6,7 +6,7 @@ pub(crate) const LINGUIST_26: FileType = FileType {
         id: 26,
         source_type: SourceType::Linguist,
         name: "AutoHotkey",
-        extensions: &["ahk", "ahkl"],
+        extensions: &["ah1", "ah2", "ahk", "ahkl"],
         media_types: &[],
         signatures: &[],
         related_formats: &[],

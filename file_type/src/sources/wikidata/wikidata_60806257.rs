@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_60806257: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "Microsoft Excel 4.0 Worksheet (xls)",
         extensions: &["xls"],
-        media_types: &[],
+        media_types: &["application/vnd.ms-excel"],
         signatures: &[],
         related_formats: &[],
     },
