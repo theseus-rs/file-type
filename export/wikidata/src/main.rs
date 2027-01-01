@@ -1,10 +1,12 @@
-use anyhow::Result;
+//! Downloads Wikidata file format data and saves it to the `file_type` crate data directory.
+
 use file_type::format::{ByteSequence, FileFormat, PositionType, Regex, Signature, SourceType};
 use reqwest::blocking::Client;
 use serde_json::Value;
 use source_generator::generate;
 use std::collections::HashMap;
 use std::env;
+use std::error::Error;
 use std::path::PathBuf;
 use std::time::Duration;
 use tracing::warn;
@@ -55,14 +57,12 @@ const SPARQL_URL: &str = "https://query.wikidata.org/sparql?query=SELECT%20DISTI
 // GROUP BY ?idExtension ?extension ?mediaType ?idExtensionLabel ?fileSignature
 // ORDER BY ?extension ?mediaType
 
-/// Downloads Wikidata file format data and saves it to the `file_type` crate data directory.
-fn main() -> Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     let dry_run = env::var("DRY_RUN").is_ok();
-    run(SPARQL_URL, dry_run)?;
-    Ok(())
+    run(SPARQL_URL, dry_run)
 }
 
-fn run(sparql_url: &str, dry_run: bool) -> Result<()> {
+fn run(sparql_url: &str, dry_run: bool) -> Result<(), Box<dyn Error>> {
     initialize_tracing();
     execute(sparql_url, dry_run)
 }
@@ -86,7 +86,7 @@ fn initialize_tracing() {
         .init();
 }
 
-fn execute(sparql_url: &str, dry_run: bool) -> Result<()> {
+fn execute(sparql_url: &str, dry_run: bool) -> Result<(), Box<dyn Error>> {
     let source_dir = PathBuf::from(CRATE_DIR)
         .join("..")
         .join("..")
@@ -135,15 +135,14 @@ fn parse_json(json: &Value) -> Vec<FileFormat> {
             .parse::<usize>()
             .unwrap_or_default();
 
-        let mut extensions = Vec::new();
-        let mut media_types = Vec::new();
-        let mut internal_signatures = Vec::new();
-
-        if let Some(file_format) = file_formats.get(&id) {
-            extensions = file_format.extensions.to_vec();
-            media_types = file_format.media_types.to_vec();
-            internal_signatures = file_format.signatures.to_vec();
-        }
+        let (mut extensions, mut media_types, mut internal_signatures) =
+            file_formats.get(&id).map_or_default(|format| {
+                (
+                    format.extensions.to_vec(),
+                    format.media_types.to_vec(),
+                    format.signatures.to_vec(),
+                )
+            });
 
         let name = binding
             .get("idExtensionLabel")
@@ -284,6 +283,6 @@ mod tests {
                 && file_format.media_types == ["application/example", "application/example2"]
                 && file_format.signatures.len() == 1
         }));
-        assert!(parse_json(&serde_json::json!({})).is_empty());
+        assert_eq!(parse_json(&serde_json::json!({})), []);
     }
 }

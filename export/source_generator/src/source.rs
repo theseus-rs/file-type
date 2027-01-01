@@ -8,18 +8,14 @@ pub trait Source {
 impl Source for usize {
     fn to_source(&self) -> String {
         // Limit the maximum value to u32::MAX to support 32-bit systems.
-        let value = if *self > u32::MAX as usize {
-            u32::MAX as usize
-        } else {
-            *self
-        };
+        let value = u32::try_from(*self).unwrap_or(u32::MAX);
         value
             .to_string()
             .chars()
             .rev()
             .enumerate()
             .fold(String::new(), |acc, (index, c)| {
-                if index % 3 == 0 && index > 0 {
+                if index.is_multiple_of(3) && index > 0 {
                     format!("{c}_{acc}")
                 } else {
                     format!("{c}{acc}")

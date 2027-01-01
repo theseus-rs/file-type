@@ -1,3 +1,9 @@
-allow-expect-in-tests = true
-allow-panic-in-tests = true
-allow-unwrap-in-tests = true
+allow-expect-in-tests = true # Test setup failures should include context.
+allow-panic-in-tests = true # A panic fails the current test.
+allow-unwrap-in-tests = true # Unexpected errors in test fixtures should fail the test immediately.
+allowed-duplicate-crates = [
+    "getrandom", # ring and rand require different releases.
+    "syn", # zerocopy-derive and serde_derive use different major versions.
+    "windows-link", # jni, tokio and windows-sys require different releases.
+    "windows-sys", # ring and mio require different Windows bindings.
+]

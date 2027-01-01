@@ -11,7 +11,7 @@ impl TestSignature for Signature {
         let mut signature = Vec::new();
         for byte_sequence in self.byte_sequences {
             let offset = byte_sequence.offset.unwrap_or(0);
-            signature.resize(signature.len() + offset, 0x00);
+            signature.extend(core::iter::repeat_n(0x00, offset));
             signature.extend(byte_sequence.regex.to_test_signature());
         }
         signature
@@ -33,7 +33,7 @@ impl TestSignature for Token {
     /// Generate matching test data for the token
     fn to_test_signature(&self) -> Vec<u8> {
         match self {
-            Token::Any(any_tokens) => {
+            Self::Any(any_tokens) => {
                 let mut data = Vec::new();
                 for tokens in *any_tokens {
                     for token in *tokens {
@@ -42,26 +42,26 @@ impl TestSignature for Token {
                 }
                 data
             }
-            Token::AnyWildcard => vec![0x01, 0x02, 0x03],
-            Token::Literal(bytes) => bytes.to_vec(),
-            Token::NotLiteral(bytes) => {
+            Self::AnyWildcard => vec![0x01, 0x02, 0x03],
+            Self::Literal(bytes) => bytes.to_vec(),
+            Self::NotLiteral(bytes) => {
                 let mut data = Vec::new();
                 for byte in *bytes {
                     data.push(byte.wrapping_add(1));
                 }
                 data
             }
-            Token::NotRange(_start, end) => {
+            Self::NotRange(_start, end) => {
                 let mut data = Vec::new();
                 for byte in *end {
                     data.push(byte.wrapping_add(1));
                 }
                 data
             }
-            Token::Range(start, _end) => start.to_vec(),
-            Token::SingleWildcard => vec![0x00],
-            Token::WildcardCount(count) => vec![0x00; *count],
-            Token::WildcardCountRange(min, _max) => vec![0x00; *min],
+            Self::Range(start, _end) => start.to_vec(),
+            Self::SingleWildcard => vec![0x00],
+            Self::WildcardCount(count) => vec![0x00; *count],
+            Self::WildcardCountRange(min, _max) => vec![0x00; *min],
         }
     }
 }

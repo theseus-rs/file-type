@@ -6,6 +6,7 @@ use sources::default::{DEFAULT_1, DEFAULT_2};
 
 /// Sort the file types without requiring a total order.
 #[expect(
+    clippy::arithmetic_side_effects,
     clippy::indexing_slicing,
     reason = "j starts at a valid index and stays in bounds while it is greater than zero"
 )]
@@ -25,6 +26,10 @@ where
 /// Compare the file types based on their priority; this is used to determine the most appropriate
 /// file type for a given file.  The order of the file types is determined by the relationship
 /// between the file formats.
+#[expect(
+    clippy::wildcard_enum_match_arm,
+    reason = "Only explicit priority relationships affect the sort order"
+)]
 fn cmp_file_types(a: &FileType, b: &FileType) -> Ordering {
     let a_file_format = a.file_format();
     let b_file_format = b.file_format();

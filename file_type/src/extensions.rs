@@ -6,7 +6,10 @@ use crate::sources::linguist;
 #[cfg(feature = "wikidata")]
 use crate::sources::wikidata;
 
-#[expect(clippy::unreadable_literal)]
+#[expect(
+    clippy::unreadable_literal,
+    reason = "phf_codegen emits ungrouped integers"
+)]
 pub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = ::phf::Map {
     key: 16287231350648472473,
     disps: &[

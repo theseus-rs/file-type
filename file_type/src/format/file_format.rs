@@ -15,13 +15,13 @@ pub enum SourceType {
 impl SourceType {
     /// Get the priority of the source type
     #[must_use]
-    pub fn priority(&self) -> usize {
+    pub const fn priority(&self) -> usize {
         match self {
-            SourceType::Default => 0,
-            SourceType::Httpd => 3,
-            SourceType::Iana => 4,
-            SourceType::Linguist => 2,
-            SourceType::Wikidata => 1,
+            Self::Default => 0,
+            Self::Httpd => 3,
+            Self::Iana => 4,
+            Self::Linguist => 2,
+            Self::Wikidata => 1,
         }
     }
 }
@@ -62,10 +62,9 @@ impl FileFormat {
 
 impl Ord for FileFormat {
     fn cmp(&self, other: &Self) -> Ordering {
-        match self.source_type.cmp(&other.source_type) {
-            Ordering::Equal => self.id.cmp(&other.id),
-            ordering => ordering,
-        }
+        self.source_type
+            .cmp(&other.source_type)
+            .then_with(|| self.id.cmp(&other.id))
     }
 }
 

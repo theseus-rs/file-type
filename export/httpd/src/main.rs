@@ -1,9 +1,11 @@
-use anyhow::Result;
+//! Downloads Apache HTTPD MIME type data and saves it to the `file_type` crate data directory.
+
 use file_type::format::{FileFormat, SourceType};
 use reqwest::blocking::Client;
 use source_generator::generate;
 use std::collections::HashMap;
 use std::env;
+use std::error::Error;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::PathBuf;
 use std::time::Duration;
@@ -17,12 +19,10 @@ const CRATE_DIR: &str = env!("CARGO_MANIFEST_DIR");
 const MIME_TYPES_URL: &str =
     "https://raw.githubusercontent.com/apache/httpd/refs/heads/trunk/docs/conf/mime.types";
 
-/// Downloads Apache HTTPD mime type data and saves it to the `file_type` crate data directory.
-fn main() -> Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     initialize_tracing();
     let dry_run = env::var("DRY_RUN").is_ok();
-    execute(dry_run)?;
-    Ok(())
+    execute(dry_run)
 }
 
 fn initialize_tracing() {
@@ -44,7 +44,7 @@ fn initialize_tracing() {
         .init();
 }
 
-fn execute(dry_run: bool) -> Result<()> {
+fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
     let source_dir = PathBuf::from(CRATE_DIR)
         .join("..")
         .join("..")
@@ -94,9 +94,17 @@ fn parse_mime_types<S: AsRef<str>>(data: S) -> HashMap<String, Vec<String>> {
     mime_types
 }
 
+#[expect(
+    clippy::as_conversions,
+    reason = "Fold the hash into a 32-bit ID that fits every supported usize"
+)]
 fn process_mime_types(mime_types: HashMap<String, Vec<String>>) -> Vec<FileFormat> {
     let mut file_formats = HashMap::new();
 
+    #[expect(
+        clippy::iter_over_hash_type,
+        reason = "The caller sorts the resulting formats by ID"
+    )]
     for (mime_type, extensions) in mime_types {
         let extensions = extensions
             .into_iter()
@@ -115,8 +123,11 @@ fn process_mime_types(mime_types: HashMap<String, Vec<String>>) -> Vec<FileForma
         let mut hasher = DefaultHasher::new();
         mime_type.hash(&mut hasher);
         let hash = hasher.finish();
-        let high = (hash >> 32) as u32;
-        #[expect(clippy::cast_possible_truncation)]
+        let high = (hash >> u32::BITS) as u32;
+        #[expect(
+            clippy::cast_possible_truncation,
+            reason = "Take the low half of the hash for XOR folding"
+        )]
         let low = hash as u32;
         let id = high ^ low;
         let name = mime_type.as_str().split_once('/').unwrap_or_default().1;

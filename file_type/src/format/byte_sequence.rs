@@ -30,6 +30,11 @@ impl ByteSequence {
             PositionType::EOF => {
                 let offset = self.offset.unwrap_or_default();
                 let value = self.regex.to_string();
+                #[expect(
+                    clippy::integer_division,
+                    clippy::integer_division_remainder_used,
+                    reason = "Each complete pair of hex digits represents one byte"
+                )]
                 let regex_len = value.len() / 2;
                 let offset = usize::checked_add(regex_len, offset).unwrap_or(regex_len);
                 let offset = usize::checked_sub(bytes.len(), offset).unwrap_or(bytes.len());

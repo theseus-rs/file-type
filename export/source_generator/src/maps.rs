@@ -1,18 +1,32 @@
-use anyhow::{Result, bail};
 use file_type::format::{FileFormat, Signature, SourceType};
 use std::collections::BTreeMap;
 use std::fs::File;
-use std::io::{BufWriter, Write};
+use std::io::{self, BufWriter, Write};
 use std::path::Path;
 use tracing::{info, warn};
+
+const SIGNATURE_LINTS: &str = r#"#[expect(
+    clippy::decimal_literal_representation,
+    clippy::unreadable_literal,
+    reason = "phf_codegen emits signature keys as ungrouped decimal integers"
+)]"#;
+const STRING_LINTS: &str =
+    r#"#[expect(clippy::unreadable_literal, reason = "phf_codegen emits ungrouped integers")]"#;
 
 /// Generate the lookup maps used by the `file_type` crate.
 ///
 /// # Errors
 /// Returns an error when no file formats are supplied or an output file cannot be written.
-pub fn generate_maps(file_formats: &[&FileFormat], source_dir: &Path, dry_run: bool) -> Result<()> {
+pub fn generate_maps(
+    file_formats: &[&FileFormat],
+    source_dir: &Path,
+    dry_run: bool,
+) -> io::Result<()> {
     if file_formats.is_empty() {
-        bail!("No file formats");
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "No file formats",
+        ));
     }
 
     generate_signatures_map(file_formats, source_dir, dry_run)?;
@@ -24,7 +38,7 @@ fn generate_signatures_map(
     file_formats: &[&FileFormat],
     source_dir: &Path,
     dry_run: bool,
-) -> Result<()> {
+) -> io::Result<()> {
     let mut signatures = BTreeMap::new();
     for file_format in file_formats {
         for key in file_format.signatures.iter().map(Signature::key) {
@@ -35,8 +49,8 @@ fn generate_signatures_map(
     }
 
     let mut map = phf_codegen::Map::new();
-    for (signature, file_formats) in signatures {
-        let references = references_source(&file_formats);
+    for (signature, matches) in signatures {
+        let references = references_source(&matches);
         map.entry(signature, references);
     }
 
@@ -46,7 +60,7 @@ fn generate_signatures_map(
         "use crate::sources::wikidata;",
     ];
     let source = format!(
-        "{}\n\n#[expect(clippy::unreadable_literal)]\npub(crate) static MAP: phf::Map<u64, &'static [&'static FileType]> = {};\n",
+        "{}\n\n{SIGNATURE_LINTS}\npub(crate) static MAP: phf::Map<u64, &'static [&'static FileType]> = {};\n",
         imports.join("\n"),
         map.build()
     );
@@ -57,7 +71,7 @@ fn generate_extension_map(
     file_formats: &[&FileFormat],
     source_dir: &Path,
     dry_run: bool,
-) -> Result<()> {
+) -> io::Result<()> {
     let mut extensions = BTreeMap::new();
     for file_format in file_formats {
         for extension in file_format.extensions {
@@ -68,8 +82,8 @@ fn generate_extension_map(
     }
 
     let mut map = phf_codegen::Map::new();
-    for (extension, file_formats) in extensions {
-        let references = references_source(&file_formats);
+    for (extension, matches) in extensions {
+        let references = references_source(&matches);
         map.entry(extension, references);
     }
 
@@ -83,7 +97,7 @@ fn generate_extension_map(
         "use crate::sources::wikidata;",
     ];
     let source = format!(
-        "{}\n\n#[expect(clippy::unreadable_literal)]\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
+        "{}\n\n{STRING_LINTS}\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
         imports.join("\n"),
         map.build()
     );
@@ -94,7 +108,7 @@ fn generate_media_types_map(
     file_formats: &[&FileFormat],
     source_dir: &Path,
     dry_run: bool,
-) -> Result<()> {
+) -> io::Result<()> {
     let mut media_types = BTreeMap::new();
     for file_format in file_formats {
         for media_type in file_format.media_types {
@@ -105,8 +119,8 @@ fn generate_media_types_map(
     }
 
     let mut map = phf_codegen::Map::new();
-    for (media_type, file_formats) in media_types {
-        let references = references_source(&file_formats);
+    for (media_type, matches) in media_types {
+        let references = references_source(&matches);
         map.entry(media_type, references);
     }
 
@@ -123,7 +137,7 @@ fn generate_media_types_map(
         "use crate::sources::wikidata;",
     ];
     let source = format!(
-        "{}\n\n#[expect(clippy::unreadable_literal)]\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
+        "{}\n\n{STRING_LINTS}\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
         imports.join("\n"),
         map.build()
     );
@@ -151,7 +165,7 @@ fn file_format_reference(file_format: &FileFormat) -> String {
     }
 }
 
-fn write_source(path: &Path, source: &str, dry_run: bool) -> Result<()> {
+fn write_source(path: &Path, source: &str, dry_run: bool) -> io::Result<()> {
     if dry_run {
         warn!("[dry-run] Writing {}", path.to_string_lossy());
         return Ok(());

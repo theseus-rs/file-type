@@ -1,18 +1,16 @@
 //! This crate generates test files based on the source signatures.
 
 #![forbid(unsafe_code)]
-#![deny(clippy::pedantic)]
-#![deny(clippy::unwrap_in_result)]
-#![deny(clippy::unwrap_used)]
 
 use file_type::format::SourceType;
 use file_type::sources::wikidata;
+use std::io;
 
 mod generator;
 mod supported_formats;
 mod test_signature;
 
-fn main() -> anyhow::Result<()> {
+fn main() -> io::Result<()> {
     supported_formats::generate()?;
     generator::generate(&SourceType::Wikidata, wikidata::FILE_TYPES)
 }
@@ -22,7 +20,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_main() -> anyhow::Result<()> {
+    fn test_main() -> io::Result<()> {
         main()
     }
 }

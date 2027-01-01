@@ -2,7 +2,11 @@ use crate::FileType;
 #[cfg(feature = "wikidata")]
 use crate::sources::wikidata;
 
-#[expect(clippy::unreadable_literal)]
+#[expect(
+    clippy::decimal_literal_representation,
+    clippy::unreadable_literal,
+    reason = "phf_codegen emits signature keys as ungrouped decimal integers"
+)]
 pub(crate) static MAP: phf::Map<u64, &'static [&'static FileType]> = ::phf::Map {
     key: 16287231350648472473,
     disps: &[

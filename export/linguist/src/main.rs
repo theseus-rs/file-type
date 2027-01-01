@@ -1,9 +1,11 @@
-use anyhow::{Context, Result};
+//! Downloads Linguist MIME type data and saves it to the `file_type` crate data directory.
+
 use file_type::format::{FileFormat, SourceType};
 use reqwest::blocking::Client;
 use serde_json::Value;
 use source_generator::generate;
 use std::env;
+use std::error::Error;
 use std::path::PathBuf;
 use std::time::Duration;
 use tracing_subscriber::filter::LevelFilter;
@@ -21,12 +23,10 @@ struct Language {
     extensions: Vec<String>,
 }
 
-/// Downloads Linguist mime type data and saves it to the `file_type` crate data directory.
-fn main() -> Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     initialize_tracing();
     let dry_run = env::var("DRY_RUN").is_ok();
-    execute(dry_run)?;
-    Ok(())
+    execute(dry_run)
 }
 
 fn initialize_tracing() {
@@ -48,7 +48,7 @@ fn initialize_tracing() {
         .init();
 }
 
-fn execute(dry_run: bool) -> Result<()> {
+fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
     let source_dir = PathBuf::from(CRATE_DIR)
         .join("..")
         .join("..")
@@ -72,45 +72,39 @@ fn execute(dry_run: bool) -> Result<()> {
     Ok(())
 }
 
-fn convert_yaml_to_json<S: AsRef<str>>(yaml: S) -> Result<Value> {
-    let json: Value = serde_saphyr::from_str(yaml.as_ref())?;
-    Ok(json)
-}
-
-fn parse_languages<S: AsRef<str>>(yaml: S) -> Result<Vec<Language>> {
+fn parse_languages<S: AsRef<str>>(yaml: S) -> Result<Vec<Language>, Box<dyn Error>> {
     let mut languages = Vec::new();
-    let json = convert_yaml_to_json(yaml)?;
-    let language_map = json.as_object().context("Invalid JSON")?;
+    let json: Value = serde_saphyr::from_str(yaml.as_ref())?;
+    let language_map = json.as_object().ok_or("Invalid JSON")?;
 
     for (name, language) in language_map {
-        let language = language.as_object().context("Invalid language map")?;
+        let language = language.as_object().ok_or("Invalid language map")?;
         let id = language
             .get("language_id")
             .and_then(Value::as_u64)
-            .context("Invalid language id")?;
+            .ok_or("Invalid language id")?;
         let mime_type = match language.get("codemirror_mime_type") {
-            Some(mime_type) => mime_type.as_str().context("Invalid mime type")?.to_string(),
+            Some(mime_type) => mime_type.as_str().ok_or("Invalid mime type")?.to_string(),
             None => String::new(),
         };
         let mut extensions = match language.get("extensions") {
             Some(Value::Array(extensions)) => extensions
                 .iter()
                 .map(|extension| {
-                    let extension = extension.as_str().context("Invalid extension")?;
+                    let extension = extension.as_str().ok_or("Invalid extension")?;
                     Ok(extension.trim_start_matches('.').to_string())
                 })
-                .collect::<Result<Vec<_>>>()?,
+                .collect::<Result<Vec<_>, &str>>()?,
             _ => Vec::new(),
         };
         extensions.sort();
 
-        let language = Language {
+        languages.push(Language {
             id: usize::try_from(id)?,
             name: name.clone(),
             mime_type,
             extensions,
-        };
-        languages.push(language);
+        });
     }
 
     Ok(languages)
@@ -158,6 +152,28 @@ fn process_languages(languages: Vec<Language>) -> Vec<FileFormat> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_invalid_language_metadata() {
+        for (yaml, expected) in [
+            ("[]", "Invalid JSON"),
+            ("Rust: null", "Invalid language map"),
+            ("Rust: {}", "Invalid language id"),
+            (
+                "Rust: {language_id: 1, codemirror_mime_type: 42}",
+                "Invalid mime type",
+            ),
+            (
+                "Rust: {language_id: 1, extensions: [42]}",
+                "Invalid extension",
+            ),
+        ] {
+            let error = parse_languages(yaml)
+                .err()
+                .expect("invalid language metadata");
+            assert_eq!(error.to_string(), expected);
+        }
+    }
 
     #[test]
     fn test_main() {

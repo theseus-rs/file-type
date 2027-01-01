@@ -1,10 +1,12 @@
-use anyhow::Result;
+//! Downloads IANA MIME type data and saves it to the `file_type` crate data directory.
+
 use csv::ReaderBuilder;
 use file_type::format::{FileFormat, SourceType};
 use reqwest::blocking::Client;
 use source_generator::generate;
 use std::collections::HashMap;
 use std::env;
+use std::error::Error;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::PathBuf;
 use std::time::Duration;
@@ -29,12 +31,10 @@ const CATEGORIES: &[&str] = &[
     "video",
 ];
 
-/// Downloads IANA mime type data and saves it to the `file_type` crate data directory.
-fn main() -> Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     initialize_tracing();
     let dry_run = env::var("DRY_RUN").is_ok();
-    execute(dry_run)?;
-    Ok(())
+    execute(dry_run)
 }
 
 fn initialize_tracing() {
@@ -56,7 +56,7 @@ fn initialize_tracing() {
         .init();
 }
 
-fn execute(dry_run: bool) -> Result<()> {
+fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
     let source_dir = PathBuf::from(CRATE_DIR)
         .join("..")
         .join("..")
@@ -86,10 +86,14 @@ fn execute(dry_run: bool) -> Result<()> {
     Ok(())
 }
 
+#[expect(
+    clippy::as_conversions,
+    reason = "Fold the hash into a 32-bit ID that fits every supported usize"
+)]
 fn parse_media_types<S: AsRef<str>>(
     data: S,
     file_formats: &mut HashMap<u32, FileFormat>,
-) -> Result<()> {
+) -> csv::Result<()> {
     let data = data.as_ref().as_bytes();
     let mut reader = ReaderBuilder::new().has_headers(true).from_reader(data);
     for result in reader.records() {
@@ -106,8 +110,11 @@ fn parse_media_types<S: AsRef<str>>(
         let mut hasher = DefaultHasher::new();
         media_type.hash(&mut hasher);
         let hash = hasher.finish();
-        let high = (hash >> 32) as u32;
-        #[expect(clippy::cast_possible_truncation)]
+        let high = (hash >> u32::BITS) as u32;
+        #[expect(
+            clippy::cast_possible_truncation,
+            reason = "Take the low half of the hash for XOR folding"
+        )]
         let low = hash as u32;
         let id = high ^ low;
 
