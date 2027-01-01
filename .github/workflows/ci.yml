@@ -81,6 +81,12 @@ jobs:
           rustup toolchain install --no-self-update
           rustup target add ${{ matrix.target }}
 
+      - name: Install libmagic
+        if: ${{ startsWith(matrix.platform, 'linux-') }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmagic-dev
+
       - name: Install cargo-llvm-cov
         if: ${{ startsWith(matrix.platform, 'linux-') }}
         uses: taiki-e/install-action@main
