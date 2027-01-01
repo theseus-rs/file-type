@@ -6,6 +6,7 @@ use sources::default::{DEFAULT_1, DEFAULT_2};
 
 /// Sort the file types without requiring a total order.
 #[expect(
+    clippy::arithmetic_side_effects,
     clippy::indexing_slicing,
     reason = "j starts at a valid index and stays in bounds while it is greater than zero"
 )]
@@ -25,6 +26,10 @@ where
 /// Compare the file types based on their priority; this is used to determine the most appropriate
 /// file type for a given file.  The order of the file types is determined by the relationship
 /// between the file formats.
+#[expect(
+    clippy::wildcard_enum_match_arm,
+    reason = "Only explicit priority relationships affect the sort order"
+)]
 fn cmp_file_types(a: &FileType, b: &FileType) -> Ordering {
     let a_file_format = a.file_format();
     let b_file_format = b.file_format();
@@ -155,7 +160,7 @@ mod tests {
     static LOWER_PRIORITY: FileType = FileType {
         file_format: &LOWER_PRIORITY_FORMAT,
     };
-    static HIGHER_PRIORITY_FORMAT: FileFormat = FileFormat {
+    const HIGHER_PRIORITY_FORMAT: FileFormat = FileFormat {
         id: 2,
         source_type: SourceType::Default,
         name: "Higher priority",
@@ -240,6 +245,11 @@ mod tests {
 
     #[test]
     fn test_cmp_file_types() {
+        assert_eq!(
+            cmp_file_types(&HIGHER_PRIORITY, &LOWER_PRIORITY),
+            Ordering::Less
+        );
+
         let mut file_types = [&LOWER_PRIORITY, &HIGHER_PRIORITY];
 
         sort_by(&mut file_types, cmp_file_types);
@@ -251,5 +261,38 @@ mod tests {
                 .collect::<Vec<_>>(),
             vec![2, 1]
         );
+    }
+
+    #[test]
+    fn test_priority_applies_only_to_the_related_format() {
+        static PREFERRED: FileType = FileType {
+            file_format: &FileFormat {
+                id: 3,
+                name: "Preferred",
+                related_formats: &[
+                    RelatedFormat {
+                        relationship_type: RelationshipType::HasPriorityOver,
+                        id: HIGHER_PRIORITY.id(),
+                    },
+                    RelatedFormat {
+                        relationship_type: RelationshipType::IsSubtypeOf,
+                        id: LOWER_PRIORITY.id(),
+                    },
+                ],
+                ..HIGHER_PRIORITY_FORMAT
+            },
+        };
+
+        assert_eq!(cmp_file_types(&PREFERRED, &HIGHER_PRIORITY), Ordering::Less);
+        assert_eq!(
+            cmp_file_types(&HIGHER_PRIORITY, &PREFERRED),
+            Ordering::Greater
+        );
+        // A subtype relationship leaves the default ID order intact.
+        assert_eq!(
+            cmp_file_types(&PREFERRED, &LOWER_PRIORITY),
+            Ordering::Greater
+        );
+        assert_eq!(cmp_file_types(&LOWER_PRIORITY, &PREFERRED), Ordering::Less);
     }
 }

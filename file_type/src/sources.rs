@@ -34,11 +34,9 @@ pub fn file_types() -> impl Iterator<Item = &'static FileType> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use alloc::vec::Vec;
 
     #[test]
     fn test_file_types() {
-        let file_formats: Vec<&FileType> = file_types().collect();
-        assert!(!file_formats.is_empty());
+        assert!(file_types().next().is_some());
     }
 }

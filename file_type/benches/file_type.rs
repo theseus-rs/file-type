@@ -1,5 +1,6 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 use file_type::FileType;
+use std::error::Error;
 use std::fs;
 use std::path::PathBuf;
 
@@ -7,12 +8,16 @@ const CRATE_DIR: &str = env!("CARGO_MANIFEST_DIR");
 const PNG_EXTENSION: &str = "png";
 const PNG_MEDIA_TYPE: &str = "image/png";
 
+#[expect(
+    clippy::expect_used,
+    reason = "Criterion cannot report setup errors through a Result"
+)]
 fn benchmarks(criterion: &mut Criterion) {
-    bench_lifecycle(criterion).ok();
+    bench_lifecycle(criterion).expect("failed to initialize file type benchmarks");
 }
 
 fn large_bytes() -> Vec<u8> {
-    let length = 1 << 31;
+    let length = 1_usize << 31_u32;
     let mut bytes = vec![0; length];
     if let Some(prefix) = bytes.get_mut(..6) {
         prefix.copy_from_slice(&[0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00]);
@@ -23,7 +28,7 @@ fn large_bytes() -> Vec<u8> {
     bytes
 }
 
-fn bench_lifecycle(criterion: &mut Criterion) -> anyhow::Result<()> {
+fn bench_lifecycle(criterion: &mut Criterion) -> Result<(), Box<dyn Error>> {
     let file = PathBuf::from(CRATE_DIR)
         .join("..")
         .join("test_data")
@@ -33,33 +38,24 @@ fn bench_lifecycle(criterion: &mut Criterion) -> anyhow::Result<()> {
     let large_bytes = large_bytes();
 
     criterion.bench_function("file_type::from_extension", |bencher| {
-        bencher.iter(|| {
-            let _ = FileType::from_extension(PNG_EXTENSION);
-        });
+        bencher.iter(|| FileType::from_extension(PNG_EXTENSION));
     });
 
     criterion.bench_function("file_type::from_media_type", |bencher| {
-        bencher.iter(|| {
-            let _ = FileType::from_media_type(PNG_MEDIA_TYPE);
-        });
+        bencher.iter(|| FileType::from_media_type(PNG_MEDIA_TYPE));
     });
 
     criterion.bench_function("file_type::from_bytes", |bencher| {
-        bencher.iter(|| {
-            let _ = FileType::from_bytes(&bytes);
-        });
+        bencher.iter(|| FileType::from_bytes(&bytes));
     });
 
+    #[cfg(feature = "std")]
     criterion.bench_function("file_type::try_from_file", |bencher| {
-        bencher.iter(|| {
-            let _ = FileType::try_from_file(&file);
-        });
+        bencher.iter(|| FileType::try_from_file(&file));
     });
 
     criterion.bench_function("file_type::from_bytes (2GiB)", |bencher| {
-        bencher.iter(|| {
-            let _ = FileType::from_bytes(&large_bytes);
-        });
+        bencher.iter(|| FileType::from_bytes(&large_bytes));
     });
 
     //
@@ -67,15 +63,11 @@ fn bench_lifecycle(criterion: &mut Criterion) -> anyhow::Result<()> {
     //
 
     criterion.bench_function("file-format::from_bytes", |bencher| {
-        bencher.iter(|| {
-            let _ = file_format::FileFormat::from_bytes(&bytes);
-        });
+        bencher.iter(|| file_format::FileFormat::from_bytes(&bytes));
     });
 
     criterion.bench_function("file-format::from_bytes (2GiB)", |bencher| {
-        bencher.iter(|| {
-            let _ = file_format::FileFormat::from_bytes(&large_bytes);
-        });
+        bencher.iter(|| file_format::FileFormat::from_bytes(&large_bytes));
     });
 
     //
@@ -83,15 +75,11 @@ fn bench_lifecycle(criterion: &mut Criterion) -> anyhow::Result<()> {
     //
 
     criterion.bench_function("infer::from_bytes", |bencher| {
-        bencher.iter(|| {
-            let _ = infer::get(&bytes);
-        });
+        bencher.iter(|| infer::get(&bytes));
     });
 
     criterion.bench_function("infer::from_bytes (2GiB)", |bencher| {
-        bencher.iter(|| {
-            let _ = infer::get(&large_bytes);
-        });
+        bencher.iter(|| infer::get(&large_bytes));
     });
 
     //
@@ -100,23 +88,21 @@ fn bench_lifecycle(criterion: &mut Criterion) -> anyhow::Result<()> {
     #[cfg(target_os = "linux")]
     {
         let cookie = magic::Cookie::open(magic::cookie::Flags::default())?;
-        let cookie = cookie
-            .load(&magic::cookie::DatabasePaths::default())
-            .map_err(|error| anyhow::anyhow!(error.to_string()))?;
+        let cookie = cookie.load(&magic::cookie::DatabasePaths::default())?;
 
         criterion.bench_function("magic::from_bytes", |bencher| {
-            bencher.iter(|| -> anyhow::Result<()> {
+            bencher.iter(|| -> Result<(), Box<dyn Error>> {
                 // human-readable description, more than a static name
                 cookie.set_flags(magic::cookie::Flags::ERROR)?;
-                let _ = cookie.buffer(&bytes)?;
+                cookie.buffer(&bytes)?;
 
                 // file type extensions
                 cookie.set_flags(magic::cookie::Flags::ERROR | magic::cookie::Flags::EXTENSION)?;
-                let _ = cookie.buffer(&bytes)?;
+                cookie.buffer(&bytes)?;
 
                 // media type
                 cookie.set_flags(magic::cookie::Flags::ERROR | magic::cookie::Flags::MIME_TYPE)?;
-                let _ = cookie.buffer(&bytes)?;
+                cookie.buffer(&bytes)?;
                 Ok(())
             });
         });
@@ -127,15 +113,11 @@ fn bench_lifecycle(criterion: &mut Criterion) -> anyhow::Result<()> {
     //
 
     criterion.bench_function("mime_guess::from_extension", |bencher| {
-        bencher.iter(|| {
-            let _ = mime_guess::get_mime_extensions_str(PNG_EXTENSION);
-        });
+        bencher.iter(|| mime_guess::get_mime_extensions_str(PNG_EXTENSION));
     });
 
     criterion.bench_function("mime_guess::from_media_type", |bencher| {
-        bencher.iter(|| {
-            let _ = mime_guess::get_mime_extensions_str(PNG_MEDIA_TYPE);
-        });
+        bencher.iter(|| mime_guess::get_mime_extensions_str(PNG_MEDIA_TYPE));
     });
 
     Ok(())

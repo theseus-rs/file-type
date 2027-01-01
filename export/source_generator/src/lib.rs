@@ -1,3 +1,5 @@
+//! Generate Rust file type definitions and lookup tables from registry data.
+
 mod generator;
 mod maps;
 mod source;
@@ -10,10 +12,10 @@ pub use source::Source;
 
 impl Source for ByteSequence {
     fn to_source(&self) -> String {
-        let offset = match &self.offset {
-            Some(offset) => format!("Some({})", offset.to_source()),
-            None => "None".to_string(),
-        };
+        let offset = self.offset.map_or_else(
+            || "None".to_string(),
+            |offset| format!("Some({})", offset.to_source()),
+        );
 
         format!(
             "ByteSequence {{ position_type: PositionType::{:?}, offset: {}, regex: {} }}",
@@ -97,7 +99,7 @@ impl Source for Signature {
 impl Source for Token {
     fn to_source(&self) -> String {
         match self {
-            Token::Any(any_tokens) => {
+            Self::Any(any_tokens) => {
                 let mut source_tokens = Vec::new();
                 for tokens in *any_tokens {
                     let tokens = tokens
@@ -109,28 +111,28 @@ impl Source for Token {
                 }
                 format!("Token::Any(&[{}])", source_tokens.join(", "))
             }
-            Token::AnyWildcard => "Token::AnyWildcard".to_string(),
-            Token::Literal(bytes) => {
+            Self::AnyWildcard => "Token::AnyWildcard".to_string(),
+            Self::Literal(bytes) => {
                 format!("Token::Literal(&{})", bytes.to_source())
             }
-            Token::NotLiteral(bytes) => {
+            Self::NotLiteral(bytes) => {
                 format!("Token::NotLiteral(&{})", bytes.to_source())
             }
-            Token::NotRange(start, end) => {
+            Self::NotRange(start, end) => {
                 format!(
                     "Token::NotRange(&{}, &{})",
                     start.to_source(),
                     end.to_source()
                 )
             }
-            Token::Range(start, end) => {
+            Self::Range(start, end) => {
                 format!("Token::Range(&{}, &{})", start.to_source(), end.to_source())
             }
-            Token::SingleWildcard => "Token::SingleWildcard".to_string(),
-            Token::WildcardCount(count) => {
+            Self::SingleWildcard => "Token::SingleWildcard".to_string(),
+            Self::WildcardCount(count) => {
                 format!("Token::WildcardCount({})", (*count).to_source())
             }
-            Token::WildcardCountRange(min, max) => {
+            Self::WildcardCountRange(min, max) => {
                 format!(
                     "Token::WildcardCountRange({}, {})",
                     (*min).to_source(),

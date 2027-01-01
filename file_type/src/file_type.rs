@@ -35,6 +35,10 @@ use std::io::Read;
 /// assert_eq!(file_type.extensions(), vec!["png"]);
 /// ```
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[expect(
+    clippy::field_scoped_visibility_modifiers,
+    reason = "Generated tables need internal access to the format"
+)]
 pub struct FileType {
     pub(crate) file_format: &'static FileFormat,
 }
@@ -42,13 +46,13 @@ pub struct FileType {
 impl FileType {
     /// Get the file type identifier.
     #[must_use]
-    pub fn id(&self) -> usize {
+    pub const fn id(&self) -> usize {
         self.file_format.id
     }
 
     /// Get the source for this file type.
     #[must_use]
-    pub fn source_type(&self) -> &SourceType {
+    pub const fn source_type(&self) -> &SourceType {
         &self.file_format.source_type
     }
 
@@ -63,7 +67,7 @@ impl FileType {
     /// assert!(file_type.name().contains("Portable Network Graphics"));
     /// ```
     #[must_use]
-    pub fn name(&self) -> &str {
+    pub const fn name(&self) -> &str {
         self.file_format.name
     }
 
@@ -78,7 +82,7 @@ impl FileType {
     /// assert_eq!(file_type.extensions(), vec!["png"]);
     /// ```
     #[must_use]
-    pub fn extensions(&self) -> &[&str] {
+    pub const fn extensions(&self) -> &[&str] {
         self.file_format.extensions
     }
 
@@ -93,14 +97,14 @@ impl FileType {
     /// assert_eq!(file_type.media_types(), vec!["image/png"]);
     /// ```
     #[must_use]
-    pub fn media_types(&self) -> &[&str] {
+    pub const fn media_types(&self) -> &[&str] {
         self.file_format.media_types
     }
 
     /// Get the file format information for this file type.
     #[doc(hidden)]
     #[must_use]
-    pub fn file_format(&self) -> &FileFormat {
+    pub const fn file_format(&self) -> &FileFormat {
         self.file_format
     }
 
@@ -228,7 +232,6 @@ impl PartialOrd for FileType {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::format::SourceType;
     use alloc::string::String;
     use alloc::vec;
     use alloc::vec::Vec;
@@ -332,8 +335,9 @@ mod tests {
         }));
     }
 
+    #[cfg(feature = "wikidata")]
     fn large_bytes() -> Vec<u8> {
-        let length = 1 << 31;
+        let length = 1_usize << 31_u32;
         let mut bytes = vec![0; length];
         if let Some(prefix) = bytes.get_mut(..6) {
             prefix.copy_from_slice(&[0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00]);

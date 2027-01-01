@@ -1,7 +1,7 @@
 use crate::{Error, Result};
 use alloc::boxed::Box;
 use alloc::format;
-use alloc::string::{String, ToString};
+use alloc::string::ToString;
 use alloc::vec::Vec;
 use core::fmt::Display;
 use core::str::from_utf8;
@@ -15,7 +15,7 @@ fn slice_at(bytes: &[u8], start: usize, length: usize) -> Option<&[u8]> {
 /// A token to match against a byte stream
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Token {
-    Any(&'static [&'static [Token]]),
+    Any(&'static [&'static [Self]]),
     AnyWildcard,
     Literal(&'static [u8]),
     NotLiteral(&'static [u8]),
@@ -26,10 +26,17 @@ pub enum Token {
     WildcardCountRange(usize, usize),
 }
 
+fn write_hex(f: &mut core::fmt::Formatter<'_>, bytes: &[u8]) -> core::fmt::Result {
+    for byte in bytes {
+        write!(f, "{byte:02X}")?;
+    }
+    Ok(())
+}
+
 impl Display for Token {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
-            Token::Any(any_tokens) => {
+            Self::Any(any_tokens) => {
                 write!(f, "(")?;
                 for (index, tokens) in any_tokens.iter().enumerate() {
                     if index > 0 {
@@ -41,46 +48,27 @@ impl Display for Token {
                 }
                 write!(f, ")")
             }
-            Token::AnyWildcard => write!(f, "*"),
-            Token::Literal(bytes) => {
-                write!(
-                    f,
-                    "{}",
-                    bytes
-                        .iter()
-                        .fold(String::new(), |acc, b| acc + &format!("{b:02X}"))
-                )
+            Self::AnyWildcard => write!(f, "*"),
+            Self::Literal(bytes) => write_hex(f, bytes),
+            Self::NotLiteral(bytes) => {
+                write!(f, "[!")?;
+                write_hex(f, bytes)?;
+                write!(f, "]")
             }
-            Token::NotLiteral(bytes) => {
-                write!(
-                    f,
-                    "[!{}]",
-                    bytes
-                        .iter()
-                        .fold(String::new(), |acc, b| acc + &format!("{b:02X}"))
-                )
+            Self::NotRange(start, end) | Self::Range(start, end) => {
+                if matches!(self, Self::NotRange(..)) {
+                    write!(f, "[!")?;
+                } else {
+                    write!(f, "[")?;
+                }
+                write_hex(f, start)?;
+                write!(f, ":")?;
+                write_hex(f, end)?;
+                write!(f, "]")
             }
-            Token::NotRange(start, end) => {
-                let start = start
-                    .iter()
-                    .fold(String::new(), |acc, b| acc + &format!("{b:02X}"));
-                let end = end
-                    .iter()
-                    .fold(String::new(), |acc, b| acc + &format!("{b:02X}"));
-                write!(f, "[!{start}:{end}]")
-            }
-            Token::Range(start, end) => {
-                let start = start
-                    .iter()
-                    .fold(String::new(), |acc, b| acc + &format!("{b:02X}"));
-                let end = end
-                    .iter()
-                    .fold(String::new(), |acc, b| acc + &format!("{b:02X}"));
-                write!(f, "[{start}:{end}]")
-            }
-            Token::SingleWildcard => write!(f, "??"),
-            Token::WildcardCount(count) => write!(f, "{{{count}}}"),
-            Token::WildcardCountRange(min, max) => {
+            Self::SingleWildcard => write!(f, "??"),
+            Self::WildcardCount(count) => write!(f, "{{{count}}}"),
+            Self::WildcardCountRange(min, max) => {
                 if *max == usize::MAX {
                     write!(f, "{{{min}-*}}")
                 } else {
@@ -174,8 +162,12 @@ impl Regex {
     /// Calculate a key from the byte sequence.  The key is the first 8 bytes of the sequence
     /// converted to a u64.
     #[must_use]
+    #[expect(
+        clippy::big_endian_bytes,
+        reason = "Signature keys preserve byte order on every platform"
+    )]
     pub fn key_from_bytes(bytes: &[u8]) -> u64 {
-        let mut array = [0u8; 8];
+        let mut array = [0_u8; 8];
         for (slot, byte) in array.iter_mut().zip(bytes.iter()) {
             *slot = *byte;
         }
@@ -186,7 +178,7 @@ impl Regex {
     #[must_use]
     pub fn key(&self) -> u64 {
         match self.tokens.first() {
-            Some(Token::Literal(bytes)) => Regex::key_from_bytes(bytes),
+            Some(Token::Literal(bytes)) => Self::key_from_bytes(bytes),
             _ => UNIDENTIFIED_KEY,
         }
     }
@@ -195,21 +187,30 @@ impl Regex {
     ///
     /// # Errors
     /// if there is a syntax error in the pattern
-    #[expect(clippy::too_many_lines)]
+    #[expect(
+        clippy::too_many_lines,
+        reason = "Keep all token rules in a single parsing loop"
+    )]
+    #[expect(
+        clippy::arithmetic_side_effects,
+        reason = "Indices advance within the pattern slice"
+    )]
     fn tokenize(bytes: &[u8], tokens: &mut Vec<Token>) -> Result<()> {
         let mut byte_index = 0;
 
-        while let Some(&byte) = bytes.get(byte_index) {
-            match byte {
+        while let Some(&current) = bytes.get(byte_index) {
+            match current {
                 b'(' => {
                     let start = byte_index + 1;
                     let mut remaining = bytes.iter().skip(start);
                     let end = remaining
                         .position(|b| *b == b')')
                         .map(|pos| start + pos)
-                        .ok_or(Error::new(format!(
-                            "Invalid pattern [{byte_index}]; expected ')' after '('"
-                        )))?;
+                        .ok_or_else(|| {
+                            Error::new(format!(
+                                "Invalid pattern [{byte_index}]; expected ')' after '('"
+                            ))
+                        })?;
                     let values = bytes
                         .get(start..end)
                         .ok_or_else(|| Error::new("Invalid alternatives range"))?
@@ -350,7 +351,7 @@ impl Regex {
                             from_utf8(max_range).map_err(|error| Error::new(error.to_string()))?;
                         let min_count = min_value
                             .parse()
-                            .map_err(|_| {
+                            .map_err(|_parse_error| {
                                 Error::new(format!(
                                     "Invalid pattern [{byte_index}]; expected integer between '{{' and '}}'"
                                 ))
@@ -360,7 +361,7 @@ impl Regex {
                         } else {
                             let max_count = max_value
                                 .parse()
-                                .map_err(|_| {
+                                .map_err(|_parse_error| {
                                     Error::new(format!(
                                         "Invalid pattern [{byte_index}]; expected integer between '{{' and '}}'"
                                     ))
@@ -372,7 +373,7 @@ impl Regex {
                             from_utf8(slice).map_err(|error| Error::new(error.to_string()))?;
                         let count = value
                             .parse()
-                            .map_err(|_| {
+                            .map_err(|_parse_error| {
                                 Error::new(format!(
                                     "Invalid pattern [{byte_index}]; expected integer between '(' and ')'"
                                 ))
@@ -382,7 +383,7 @@ impl Regex {
                 }
                 _ => {
                     return Err(Error::new(format!(
-                        "Invalid pattern [{byte_index}]; unexpected character [{byte}]"
+                        "Invalid pattern [{byte_index}]; unexpected character [{current}]"
                     )));
                 }
             }
@@ -405,7 +406,14 @@ impl Regex {
     }
 
     /// Check if the haystack matches the pattern at the given offset
-    #[expect(clippy::too_many_lines)]
+    #[expect(
+        clippy::too_many_lines,
+        reason = "All token cases share the matching cursor"
+    )]
+    #[expect(
+        clippy::arithmetic_side_effects,
+        reason = "Slice bounds guard cursor advances and variable counts use checked_add"
+    )]
     fn tokens_match_at(tokens: &[Token], haystack: &[u8], start_offset: usize) -> (bool, usize) {
         let mut token_index = 0;
         let mut haystack_index = start_offset;
@@ -544,12 +552,10 @@ impl Regex {
 /// ```
 fn hex_to_bytes(hex: &[u8]) -> &'static [u8] {
     let bytes = hex
-        .chunks_exact(2)
-        .filter_map(|chunk| {
-            from_utf8(chunk)
-                .ok()
-                .and_then(|s| u8::from_str_radix(s, 16).ok())
-        })
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .filter_map(|chunk| u8::from_str_radix(from_utf8(chunk).ok()?, 16).ok())
         .collect::<Vec<u8>>();
     Box::leak(bytes.into_boxed_slice())
 }
@@ -652,13 +658,13 @@ mod tests {
             ("", UNIDENTIFIED_KEY),
             ("00", 0),
             ("0000000000000001", 1),
-            ("01", 72_057_594_037_927_936),
+            ("01", 0x0100_0000_0000_0000),
             ("00000000000000FF", u64::from(u8::MAX)),
-            ("FF", 18_374_686_479_671_623_680),
+            ("FF", 0xFF00_0000_0000_0000),
             ("000000000000FFFF", u64::from(u16::MAX)),
-            ("FFFF", 18_446_462_598_732_840_960),
+            ("FFFF", 0xFFFF_0000_0000_0000),
             ("00000000FFFFFFFF", u64::from(u32::MAX)),
-            ("FFFFFFFF", 18_446_744_069_414_584_320),
+            ("FFFFFFFF", 0xFFFF_FFFF_0000_0000),
             ("FFFFFFFFFFFFFFFF", u64::MAX),
         ];
         for (pattern, expected) in cases {

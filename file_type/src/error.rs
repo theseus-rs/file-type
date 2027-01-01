@@ -10,8 +10,8 @@ pub struct Error {
 }
 
 impl Error {
-    pub(crate) fn new<S: AsRef<str>>(message: S) -> Error {
-        Error {
+    pub(crate) fn new<S: AsRef<str>>(message: S) -> Self {
+        Self {
             message: message.as_ref().to_string(),
         }
     }
@@ -21,7 +21,7 @@ impl Error {
 impl std::error::Error for Error {}
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         write!(f, "{}", self.message)
     }
 }

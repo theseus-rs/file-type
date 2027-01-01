@@ -1,12 +1,15 @@
 use crate::test_signature::TestSignature;
-use anyhow::Result;
 use file_type::FileType;
 use file_type::format::SourceType;
 use std::fs::File;
-use std::io::Write;
+use std::io::{self, Write};
 use std::path::PathBuf;
 
-pub(crate) fn generate(source_type: &SourceType, file_types: &[&FileType]) -> Result<()> {
+#[expect(
+    clippy::print_stderr,
+    reason = "The fixture generator reports skipped files to the terminal"
+)]
+pub(crate) fn generate(source_type: &SourceType, file_types: &[&FileType]) -> io::Result<()> {
     let crate_dir = env!("CARGO_MANIFEST_DIR");
     let source_type_name = format!("{source_type:?}").to_lowercase();
     let test_data_path = PathBuf::from(crate_dir).join(&source_type_name);

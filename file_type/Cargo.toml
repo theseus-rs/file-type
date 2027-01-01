@@ -3,7 +3,7 @@ authors.workspace = true
 categories.workspace = true
 description = "File type detector"
 edition.workspace = true
-keywords = ["file", "file-type", "format"]
+keywords.workspace = true
 license.workspace = true
 name = "file_type"
 repository.workspace = true
@@ -17,12 +17,13 @@ workspace = true
 phf = { workspace = true }
 
 [dev-dependencies]
-anyhow = { workspace = true }
 criterion = { workspace = true }
 file-format = { workspace = true }
 infer = { workspace = true }
-magic = { workspace = true }
 mime_guess = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+magic = { workspace = true }
 
 [features]
 all = ["httpd", "iana", "linguist", "std", "wikidata"]

@@ -15,9 +15,7 @@ impl Signature {
     #[must_use]
     pub fn key(&self) -> u64 {
         for byte_sequence in self.byte_sequences {
-            if byte_sequence.position_type == PositionType::BOF
-                && let Some(0) = byte_sequence.offset
-            {
+            if byte_sequence.position_type == PositionType::BOF && byte_sequence.offset == Some(0) {
                 let key = byte_sequence.regex.key();
                 if key != 0 {
                     return key;
@@ -42,5 +40,54 @@ impl Signature {
         self.byte_sequences
             .iter()
             .all(|byte_sequence| byte_sequence.is_match(bytes))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::format::{Regex, Token};
+
+    #[test]
+    fn test_empty_signature_key() {
+        assert_eq!(Signature::default().key(), 0);
+    }
+
+    #[test]
+    fn test_end_of_file_offset() {
+        let signature = Signature {
+            byte_sequences: &[ByteSequence {
+                position_type: PositionType::EOF,
+                offset: Some(1),
+                regex: Regex {
+                    tokens: &[Token::Literal(b"END")],
+                },
+            }],
+        };
+
+        assert_eq!(signature.key(), 0);
+        assert!(signature.is_match(b"dataEND\n"));
+        assert!(!signature.is_match(b"dataEND"));
+        assert!(!signature.is_match(b"dataEND\r\n"));
+        assert!(!signature.is_match(b"ND\n"));
+    }
+
+    #[test]
+    fn test_variable_position_starts_at_offset() {
+        let signature = Signature {
+            byte_sequences: &[ByteSequence {
+                position_type: PositionType::Variable,
+                offset: Some(2),
+                regex: Regex {
+                    tokens: &[Token::Literal(b"TAG")],
+                },
+            }],
+        };
+
+        assert_eq!(signature.key(), 0);
+        assert!(signature.is_match(b"abTAG"));
+        assert!(signature.is_match(b"abcdTAG"));
+        assert!(!signature.is_match(b"aTAG"));
+        assert!(!signature.is_match(b""));
     }
 }

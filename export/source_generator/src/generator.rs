@@ -1,11 +1,10 @@
 use crate::{Source, generate_maps};
-use anyhow::{Result, bail};
 use file_type::FileType;
 use file_type::format::FileFormat;
 use file_type::sources;
 use std::collections::BTreeSet;
 use std::fs::{self, File};
-use std::io::Write;
+use std::io::{self, Write};
 use std::path::Path;
 use tracing::{info, warn};
 
@@ -14,40 +13,43 @@ use tracing::{info, warn};
 /// # Errors
 /// Returns an error when no file formats are supplied or generated output cannot be read, removed,
 /// or written.
-pub fn generate(file_formats: &[FileFormat], source_dir: &Path, dry_run: bool) -> Result<()> {
+pub fn generate(file_formats: &[FileFormat], source_dir: &Path, dry_run: bool) -> io::Result<()> {
     let Some(first_file_format) = file_formats.first() else {
-        bail!("No file formats");
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "No file formats",
+        ));
     };
     let source = format!("{:?}", first_file_format.source_type).to_lowercase();
     remove_stale_source_files(file_formats, source_dir, &source, dry_run)?;
 
     // Generate the module file
-    let mut source_code = vec!["use crate::FileType;".to_string(), String::new()];
+    let mut module_code = vec!["use crate::FileType;".to_string(), String::new()];
     for file_format in file_formats {
         let name = format!("{source}_{}", file_format.id);
-        source_code.push(format!("pub(crate) mod {name};"));
+        module_code.push(format!("pub(crate) mod {name};"));
     }
-    source_code.push(String::new());
+    module_code.push(String::new());
     for file_format in file_formats {
         let name = format!("{source}_{}", file_format.id);
-        source_code.push(format!("pub(crate) use {name}::{};", name.to_uppercase()));
+        module_code.push(format!("pub(crate) use {name}::{};", name.to_uppercase()));
     }
-    source_code.push(String::new());
-    source_code.push("#[doc(hidden)]".to_string());
-    source_code.push("pub const FILE_TYPES: &[&FileType] = &[".to_string());
+    module_code.push(String::new());
+    module_code.push("#[doc(hidden)]".to_string());
+    module_code.push("pub const FILE_TYPES: &[&FileType] = &[".to_string());
     for file_format in file_formats {
         let name = format!("{source}_{}", file_format.id);
-        source_code.push(format!("    &{},", name.to_uppercase()));
+        module_code.push(format!("    &{},", name.to_uppercase()));
     }
-    source_code.push("];".to_string());
-    source_code.push(String::new());
-    let file_name = source_dir.with_extension("rs");
+    module_code.push("];".to_string());
+    module_code.push(String::new());
+    let module_path = source_dir.with_extension("rs");
     if dry_run {
-        warn!("[dry-run] Writing {}", file_name.to_string_lossy());
+        warn!("[dry-run] Writing {}", module_path.to_string_lossy());
     } else {
-        info!("Writing {}", file_name.to_string_lossy());
-        let mut source_file = File::create(file_name)?;
-        source_file.write_all(source_code.join("\n").as_bytes())?;
+        info!("Writing {}", module_path.to_string_lossy());
+        let mut source_file = File::create(module_path)?;
+        source_file.write_all(module_code.join("\n").as_bytes())?;
     }
 
     // Generate source files for each file format
@@ -92,7 +94,10 @@ pub fn generate(file_formats: &[FileFormat], source_dir: &Path, dry_run: bool) -
         }
     }
     let Some(map_source_dir) = source_dir.parent().and_then(Path::parent) else {
-        bail!("Invalid source directory: {}", source_dir.display());
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("Invalid source directory: {}", source_dir.display()),
+        ));
     };
     let source_type = &first_file_format.source_type;
     let mut all_file_formats = sources::file_types()
@@ -109,7 +114,7 @@ fn remove_stale_source_files(
     source_dir: &Path,
     source: &str,
     dry_run: bool,
-) -> Result<()> {
+) -> io::Result<()> {
     let expected_files = file_formats
         .iter()
         .map(|file_format| format!("{source}_{}.rs", file_format.id))
@@ -150,11 +155,21 @@ mod tests {
 
     #[test]
     fn test_generate_errors() {
-        assert!(generate(&[], Path::new("."), true).is_err());
-        assert!(generate_maps(&[], Path::new("."), true).is_err());
+        let dir = Path::new(".");
+        assert_eq!(
+            generate(&[], dir, true).unwrap_err().kind(),
+            io::ErrorKind::InvalidInput
+        );
+        assert_eq!(
+            generate_maps(&[], dir, true).unwrap_err().kind(),
+            io::ErrorKind::InvalidInput
+        );
 
         let file_format = FileFormat::default();
-        assert!(generate(&[file_format], Path::new("/tmp"), true).is_err());
+        assert_eq!(
+            generate(&[file_format], dir, true).unwrap_err().kind(),
+            io::ErrorKind::InvalidInput
+        );
     }
 
     #[test]
