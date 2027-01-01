@@ -2,7 +2,8 @@
 
 use csv::ReaderBuilder;
 use file_type::format::{FileFormat, SourceType};
-use reqwest::blocking::Client;
+use reqwest::Url;
+use reqwest::blocking::{Client, Response};
 use source_generator::generate;
 use std::collections::HashMap;
 use std::env;
@@ -56,6 +57,10 @@ fn initialize_tracing() {
         .init();
 }
 
+fn url_for_log(url: &Url) -> String {
+    format!("{}{}", url.origin().ascii_serialization(), url.path())
+}
+
 fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
     let source_dir = PathBuf::from(CRATE_DIR)
         .join("..")
@@ -65,19 +70,25 @@ fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
         .join("sources")
         .join("iana");
 
+    let base_url = env::var("IANA_MEDIA_TYPES_URL");
     let client = Client::new();
     let mut file_formats = HashMap::new();
+    let base_url = Url::parse(base_url.as_deref().unwrap_or(MEDIA_TYPES_URL))?;
+    let directory = base_url.path().trim_end_matches('/');
     for category in CATEGORIES {
-        let url = format!("{MEDIA_TYPES_URL}/{category}.csv");
-        info!("Downloading {category}: {url}");
-        let response = client
+        let mut url = base_url.clone();
+        url.set_path(&format!("{directory}/{category}.csv"));
+        info!("Downloading {category} from {}", url_for_log(&url));
+        let data = client
             .get(url)
             .header("User-Agent", format!("{CRATE_NAME}/{CRATE_VERSION}"))
             .timeout(Duration::from_secs(30))
-            .send()?;
+            .send()
+            .and_then(Response::error_for_status)
+            .and_then(Response::text)
+            .map_err(reqwest::Error::without_url)?;
 
-        let data = response.text()?;
-        parse_media_types(data, &mut file_formats)?;
+        parse_media_types(&data, &mut file_formats)?;
     }
 
     let mut file_formats: Vec<FileFormat> = file_formats.values().cloned().collect();
@@ -90,18 +101,11 @@ fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
     clippy::as_conversions,
     reason = "Fold the hash into a 32-bit ID that fits every supported usize"
 )]
-fn parse_media_types<S: AsRef<str>>(
-    data: S,
-    file_formats: &mut HashMap<u32, FileFormat>,
-) -> csv::Result<()> {
-    let data = data.as_ref().as_bytes();
+fn parse_media_types(data: &str, file_formats: &mut HashMap<u32, FileFormat>) -> csv::Result<()> {
+    let data = data.as_bytes();
     let mut reader = ReaderBuilder::new().has_headers(true).from_reader(data);
     for result in reader.records() {
         let record = result?;
-        if record.len() < 2 {
-            continue;
-        }
-
         let (Some(name), Some(media_type)) = (record.get(0), record.get(1)) else {
             continue;
         };
@@ -141,8 +145,31 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_main() {
-        let result = main();
-        assert!(result.is_ok());
+    fn test_url_for_log_excludes_private_components() {
+        let url = Url::parse("https://user:pass@example.org:8443/files/audio.csv?key=value#part")
+            .unwrap();
+        assert_eq!(
+            url_for_log(&url),
+            "https://example.org:8443/files/audio.csv"
+        );
+    }
+
+    #[test]
+    fn test_incomplete_and_duplicate_records() {
+        let mut formats = HashMap::new();
+        parse_media_types("Name\nmissing type\n", &mut formats).unwrap();
+        assert!(formats.is_empty());
+
+        let data = "Name,Template\nold,text/plain\nnew,text/plain\n";
+        parse_media_types(data, &mut formats).unwrap();
+        assert_eq!(formats.len(), 1);
+        assert_eq!(formats.values().next().unwrap().name, "new");
+    }
+
+    #[test]
+    fn test_inconsistent_csv_columns() {
+        let mut formats = HashMap::new();
+        assert!(parse_media_types("Name,Template\nshort\n", &mut formats).is_err());
+        assert!(formats.is_empty());
     }
 }

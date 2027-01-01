@@ -1,8 +1,8 @@
 use file_type::sources;
-use std::path::PathBuf;
+use std::path::Path;
 use std::{fs, io};
 
-pub(crate) fn generate() -> io::Result<()> {
+pub(crate) fn generate(file_name: &Path) -> io::Result<()> {
     let mut file_types = sources::file_types().collect::<Vec<_>>();
     file_types.sort();
 
@@ -27,7 +27,5 @@ pub(crate) fn generate() -> io::Result<()> {
     ]
     .join("\n");
 
-    let crate_dir = env!("CARGO_MANIFEST_DIR");
-    let file_name = PathBuf::from(crate_dir).join("..").join("FILETYPES.md");
     fs::write(file_name, file_type_table)
 }

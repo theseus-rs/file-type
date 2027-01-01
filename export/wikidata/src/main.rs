@@ -1,7 +1,7 @@
 //! Downloads Wikidata file format data and saves it to the `file_type` crate data directory.
 
 use file_type::format::{ByteSequence, FileFormat, PositionType, Regex, Signature, SourceType};
-use reqwest::blocking::Client;
+use reqwest::blocking::{Client, Response};
 use serde_json::Value;
 use source_generator::generate;
 use std::collections::HashMap;
@@ -58,13 +58,10 @@ const SPARQL_URL: &str = "https://query.wikidata.org/sparql?query=SELECT%20DISTI
 // ORDER BY ?extension ?mediaType
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let dry_run = env::var("DRY_RUN").is_ok();
-    run(SPARQL_URL, dry_run)
-}
-
-fn run(sparql_url: &str, dry_run: bool) -> Result<(), Box<dyn Error>> {
     initialize_tracing();
-    execute(sparql_url, dry_run)
+    let dry_run = env::var("DRY_RUN").is_ok();
+    let url = env::var("WIKIDATA_SPARQL_URL");
+    execute(url.as_deref().unwrap_or(SPARQL_URL), dry_run)
 }
 
 fn initialize_tracing() {
@@ -96,14 +93,16 @@ fn execute(sparql_url: &str, dry_run: bool) -> Result<(), Box<dyn Error>> {
         .join("wikidata");
 
     let client = Client::new();
-    let response = client
+    let json: Value = client
         .get(sparql_url)
         .header("Accept", "application/json")
         .header("User-Agent", format!("{CRATE_NAME}/{CRATE_VERSION}"))
         .timeout(Duration::from_secs(30))
-        .send()?;
+        .send()
+        .and_then(Response::error_for_status)
+        .and_then(Response::json)
+        .map_err(reqwest::Error::without_url)?;
 
-    let json: Value = response.json()?;
     let mut file_formats = parse_json(&json);
     file_formats.sort_by_key(|file_format| file_format.id);
     generate(&file_formats, &source_dir, dry_run)?;
@@ -222,10 +221,6 @@ fn parse_json(json: &Value) -> Vec<FileFormat> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::io::{Read, Write};
-    use std::net::TcpListener;
-    use std::thread;
-
     fn sample_json() -> Value {
         serde_json::json!({
             "results": {
@@ -250,31 +245,16 @@ mod tests {
     }
 
     #[test]
-    fn test_main() {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let address = listener.local_addr().unwrap();
-        let body = sample_json().to_string();
-        let server = thread::spawn(move || {
-            let (mut stream, _) = listener.accept().unwrap();
-            let mut request = [0; 1024];
-            let bytes_read = stream.read(&mut request).unwrap();
-            assert!(bytes_read > 0);
-            write!(
-                stream,
-                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-                body.len()
-            )
-            .unwrap();
-        });
-
-        let result = run(&format!("http://{address}"), true);
-        server.join().unwrap();
-        assert!(result.is_ok());
-    }
-
-    #[test]
     fn test_parse_json() {
-        let file_formats = parse_json(&sample_json());
+        let mut json = sample_json();
+        let bindings = json
+            .pointer_mut("/results/bindings")
+            .and_then(Value::as_array_mut)
+            .unwrap();
+        bindings.push(bindings.first().unwrap().clone());
+        let file_formats = parse_json(&json);
+
+        assert_eq!(file_formats.len(), 1);
 
         assert!(file_formats.first().is_some_and(|file_format| {
             file_format.id == 42

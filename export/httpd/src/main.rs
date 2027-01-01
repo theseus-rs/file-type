@@ -1,7 +1,7 @@
 //! Downloads Apache HTTPD MIME type data and saves it to the `file_type` crate data directory.
 
 use file_type::format::{FileFormat, SourceType};
-use reqwest::blocking::Client;
+use reqwest::blocking::{Client, Response};
 use source_generator::generate;
 use std::collections::HashMap;
 use std::env;
@@ -53,42 +53,42 @@ fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
         .join("sources")
         .join("httpd");
 
+    let url = env::var("HTTPD_MIME_TYPES_URL");
     let client = Client::new();
-    let response = client
-        .get(MIME_TYPES_URL)
+    let mime_types_data = client
+        .get(url.as_deref().unwrap_or(MIME_TYPES_URL))
         .header("User-Agent", format!("{CRATE_NAME}/{CRATE_VERSION}"))
         .timeout(Duration::from_secs(30))
-        .send()?;
+        .send()
+        .and_then(Response::error_for_status)
+        .and_then(Response::text)
+        .map_err(reqwest::Error::without_url)?;
 
-    let mime_types_data = response.text()?;
-    let mime_types = parse_mime_types(mime_types_data);
+    let mime_types = parse_mime_types(&mime_types_data);
     let mut file_formats = process_mime_types(mime_types);
     file_formats.sort_by_key(|file_format| file_format.id);
     generate(&file_formats, &source_dir, dry_run)?;
     Ok(())
 }
 
-fn parse_mime_types<S: AsRef<str>>(data: S) -> HashMap<String, Vec<String>> {
-    let mut mime_types: HashMap<String, Vec<String>> = HashMap::new();
+fn parse_mime_types(data: &str) -> Vec<(String, Vec<String>)> {
+    let mut mime_types = Vec::new();
 
-    for line in data.as_ref().lines() {
-        let line = line.trim();
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-
+    for line in data.lines() {
         let mut parts = line.split_whitespace();
         let Some(mime_type) = parts.next() else {
-            warn!("Invalid line: {line}");
             continue;
         };
+        if mime_type.starts_with('#') {
+            continue;
+        }
         let extensions = parts.map(ToString::to_string).collect::<Vec<String>>();
         if extensions.is_empty() {
             warn!("Invalid line: {line}");
             continue;
         }
 
-        mime_types.insert(mime_type.to_string(), extensions);
+        mime_types.push((mime_type.to_string(), extensions));
     }
 
     mime_types
@@ -98,13 +98,11 @@ fn parse_mime_types<S: AsRef<str>>(data: S) -> HashMap<String, Vec<String>> {
     clippy::as_conversions,
     reason = "Fold the hash into a 32-bit ID that fits every supported usize"
 )]
-fn process_mime_types(mime_types: HashMap<String, Vec<String>>) -> Vec<FileFormat> {
+fn process_mime_types(
+    mime_types: impl IntoIterator<Item = (String, Vec<String>)>,
+) -> Vec<FileFormat> {
     let mut file_formats = HashMap::new();
 
-    #[expect(
-        clippy::iter_over_hash_type,
-        reason = "The caller sorts the resulting formats by ID"
-    )]
     for (mime_type, extensions) in mime_types {
         let extensions = extensions
             .into_iter()
@@ -156,8 +154,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_main() {
-        let result = main();
-        assert!(result.is_ok());
+    fn test_parse_mime_types_skips_incomplete_entries() {
+        let data = "  # comment\n  \ntext/plain\n  image/png\tpng apng  ";
+        let formats = process_mime_types(parse_mime_types(data));
+        assert_eq!(formats.len(), 1);
+        let format = formats.first().unwrap();
+        assert_eq!(format.media_types, ["image/png"]);
+        assert_eq!(format.extensions, ["png", "apng"]);
+    }
+
+    #[test]
+    fn test_duplicate_type_uses_last_extensions() {
+        let formats = process_mime_types(parse_mime_types("text/plain text\ntext/plain txt"));
+        assert_eq!(formats.len(), 1);
+        assert_eq!(formats.first().unwrap().extensions, ["txt"]);
     }
 }

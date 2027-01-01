@@ -156,13 +156,13 @@ impl FileType {
     /// assert_eq!(file_type.extensions(), vec!["class"]);
     /// ```
     pub fn from_bytes<B: AsRef<[u8]>>(bytes: B) -> &'static Self {
-        file_types::from_bytes(bytes, None)
+        file_types::from_bytes(bytes.as_ref(), None)
     }
 
     /// Attempt to determine the `FileType` from a reader.
     ///
     /// # Errors
-    /// if the file type is unknown
+    /// Returns an error if reading the data fails.
     ///
     /// # Example
     /// ```
@@ -175,20 +175,26 @@ impl FileType {
     /// assert_eq!(file_type.extensions(), vec!["class"]);
     /// ```
     #[cfg(feature = "std")]
-    pub fn try_from_reader<R: Read>(mut reader: R) -> crate::Result<&'static Self> {
+    pub fn try_from_reader<R: Read>(reader: R) -> crate::Result<&'static Self> {
+        Self::read_with_extension(reader, None)
+    }
+
+    #[cfg(feature = "std")]
+    fn read_with_extension(
+        mut reader: impl Read,
+        extension: Option<&str>,
+    ) -> crate::Result<&'static Self> {
         let mut buffer = Vec::new();
         reader
             .read_to_end(&mut buffer)
             .map_err(|error| crate::Error::new(error.to_string()))?;
-        let bytes = buffer.as_slice();
-        let file_type = file_types::from_bytes(bytes, None);
-        Ok(file_type)
+        Ok(file_types::from_bytes(buffer.as_slice(), extension))
     }
 
     /// Attempt to determine the `FileType` from a file.
     ///
     /// # Errors
-    /// if the file type is unknown
+    /// Returns an error if opening or reading the file fails.
     ///
     /// # Example
     /// ```no_run
@@ -206,14 +212,7 @@ impl FileType {
         let extension = path.extension().and_then(|ext| ext.to_str());
         let file =
             std::fs::File::open(path).map_err(|error| crate::Error::new(error.to_string()))?;
-        let mut reader = std::io::BufReader::new(file);
-        let mut buffer = Vec::new();
-        reader
-            .read_to_end(&mut buffer)
-            .map_err(|error| crate::Error::new(error.to_string()))?;
-        let bytes = buffer.as_slice();
-        let file_type = file_types::from_bytes(bytes, extension);
-        Ok(file_type)
+        Self::read_with_extension(std::io::BufReader::new(file), extension)
     }
 }
 
@@ -254,6 +253,7 @@ mod tests {
         assert_eq!(0, file_types.len());
     }
 
+    #[cfg(any(feature = "wikidata", feature = "httpd"))]
     #[test]
     fn test_from_media_type() {
         let file_types = FileType::from_media_type("image/png");
@@ -312,11 +312,43 @@ mod tests {
     fn test_try_from_reader() {
         let bytes = b"\xCA\xFE\xBA\xBE";
         let reader = std::io::BufReader::new(&bytes[..]);
-        let file_type = FileType::try_from_reader(reader);
-        assert!(
-            file_type
-                .as_ref()
-                .is_ok_and(|file_type| file_type.extensions() == vec!["class"])
+        assert_eq!(
+            FileType::try_from_reader(reader).unwrap(),
+            FileType::from_bytes(bytes)
+        );
+    }
+
+    #[cfg(feature = "std")]
+    #[test]
+    fn test_read_error() {
+        struct FailingReader;
+
+        impl Read for FailingReader {
+            fn read(&mut self, _buffer: &mut [u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::other("reader failed"))
+            }
+        }
+
+        let header = b"\xCA\xFE\xBA\xBE";
+        let mut complete = header.as_slice().chain(std::io::empty());
+        let mut interrupted = header.as_slice().chain(FailingReader);
+        let complete_reader: &mut dyn Read = &mut complete;
+        let interrupted_reader: &mut dyn Read = &mut interrupted;
+        assert_eq!(
+            FileType::try_from_reader(complete_reader).unwrap(),
+            FileType::from_bytes(header)
+        );
+        let error = FileType::try_from_reader(interrupted_reader).unwrap_err();
+        assert_eq!(error.to_string(), "reader failed");
+    }
+
+    #[cfg(feature = "std")]
+    #[test]
+    fn test_file_open_error() {
+        let error = FileType::try_from_file(std::path::PathBuf::new()).unwrap_err();
+        assert_eq!(
+            error.to_string(),
+            std::fs::File::open("").unwrap_err().to_string()
         );
     }
 
@@ -329,22 +361,22 @@ mod tests {
             .join("test_data")
             .join("wikidata")
             .join("wikidata-178051-signature-0.png");
-        let file_type = FileType::try_from_file(file_path);
-        assert!(file_type.as_ref().is_ok_and(|file_type| {
-            file_type.extensions() == vec!["png"] && file_type.media_types() == vec!["image/png"]
-        }));
+        let file_type = FileType::try_from_file(file_path).unwrap();
+        #[cfg(any(feature = "wikidata", feature = "httpd"))]
+        {
+            assert_eq!(file_type.extensions(), ["png"]);
+            assert_eq!(file_type.media_types(), ["image/png"]);
+        }
+        #[cfg(not(any(feature = "wikidata", feature = "httpd")))]
+        assert_eq!(file_type, &crate::sources::default::DEFAULT_1);
     }
 
     #[cfg(feature = "wikidata")]
     fn large_bytes() -> Vec<u8> {
         let length = 1_usize << 31_u32;
         let mut bytes = vec![0; length];
-        if let Some(prefix) = bytes.get_mut(..6) {
-            prefix.copy_from_slice(&[0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00]);
-        }
-        if let Some(suffix) = bytes.get_mut(length - 2..) {
-            suffix.copy_from_slice(&[0x59, 0x5A]);
-        }
+        *bytes.first_chunk_mut().expect("XZ header") = [0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00];
+        *bytes.last_chunk_mut().expect("XZ footer") = [0x59, 0x5A];
         bytes
     }
 

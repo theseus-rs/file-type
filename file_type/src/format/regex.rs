@@ -1,7 +1,6 @@
 use crate::{Error, Result};
 use alloc::boxed::Box;
 use alloc::format;
-use alloc::string::ToString;
 use alloc::vec::Vec;
 use core::fmt::Display;
 use core::str::from_utf8;
@@ -150,10 +149,8 @@ impl Regex {
     /// # Errors
     /// if there is a syntax error in the pattern
     pub fn new<S: AsRef<str>>(pattern: S) -> Result<Self> {
-        let pattern = pattern.as_ref();
-        let bytes = pattern.as_bytes();
         let mut tokens = Vec::new();
-        Self::tokenize(bytes, &mut tokens)?;
+        Self::tokenize(pattern.as_ref(), &mut tokens)?;
         Ok(Self {
             tokens: Box::leak(tokens.into_boxed_slice()),
         })
@@ -188,198 +185,90 @@ impl Regex {
     /// # Errors
     /// if there is a syntax error in the pattern
     #[expect(
-        clippy::too_many_lines,
-        reason = "Keep all token rules in a single parsing loop"
-    )]
-    #[expect(
         clippy::arithmetic_side_effects,
-        reason = "Indices advance within the pattern slice"
+        reason = "The remaining pattern is always a suffix of the original string"
     )]
-    fn tokenize(bytes: &[u8], tokens: &mut Vec<Token>) -> Result<()> {
-        let mut byte_index = 0;
-
-        while let Some(&current) = bytes.get(byte_index) {
+    fn tokenize(pattern: &str, tokens: &mut Vec<Token>) -> Result<()> {
+        let mut remaining = pattern;
+        while let Some(&current) = remaining.as_bytes().first() {
+            let byte_index = pattern.len() - remaining.len();
             match current {
                 b'(' => {
-                    let start = byte_index + 1;
-                    let mut remaining = bytes.iter().skip(start);
-                    let end = remaining
-                        .position(|b| *b == b')')
-                        .map(|pos| start + pos)
-                        .ok_or_else(|| {
+                    let (values, tail) =
+                        remaining.trim_prefix('(').split_once(')').ok_or_else(|| {
                             Error::new(format!(
                                 "Invalid pattern [{byte_index}]; expected ')' after '('"
                             ))
                         })?;
-                    let values = bytes
-                        .get(start..end)
-                        .ok_or_else(|| Error::new("Invalid alternatives range"))?
-                        .split(|byte| *byte == b'|')
-                        .map(<[u8]>::to_vec)
-                        .collect::<Vec<Vec<u8>>>();
-                    let mut any_tokens: Vec<&[Token]> = Vec::new();
-                    for value in values {
-                        let mut token_holder = Vec::new();
-                        Self::tokenize(&value, &mut token_holder)?;
-                        any_tokens.push(Box::leak(token_holder.clone().into_boxed_slice()));
+                    let mut alternatives: Vec<&[Token]> = Vec::new();
+                    for value in values.split('|') {
+                        let mut alternative = Vec::new();
+                        Self::tokenize(value, &mut alternative)?;
+                        alternatives.push(Box::leak(alternative.into_boxed_slice()));
                     }
-                    tokens.push(Token::Any(Box::leak(any_tokens.into_boxed_slice())));
-                    byte_index = end;
+                    tokens.push(Token::Any(Box::leak(alternatives.into_boxed_slice())));
+                    remaining = tail;
                 }
-                b'*' => tokens.push(Token::AnyWildcard),
+                b'*' => {
+                    tokens.push(Token::AnyWildcard);
+                    remaining = remaining.trim_prefix('*');
+                }
                 b'0'..=b'9' | b'A'..=b'F' | b'a'..=b'f' => {
-                    let start = byte_index;
-                    let remaining = bytes
-                        .get(start..)
-                        .ok_or_else(|| Error::new("Invalid literal range"))?;
-                    let end = remaining
-                        .iter()
-                        .position(|b| !b.is_ascii_hexdigit())
-                        .map_or(bytes.len(), |pos| start + pos);
-                    byte_index = end - 1;
-                    let literal = bytes
-                        .get(start..end)
-                        .ok_or_else(|| Error::new("Invalid literal range"))?;
-                    let literal_bytes = hex_to_bytes(literal);
-                    tokens.push(Token::Literal(literal_bytes));
+                    let length = remaining.bytes().take_while(u8::is_ascii_hexdigit).count();
+                    let (literal, tail) = remaining.split_at(length);
+                    tokens.push(Token::Literal(hex_to_bytes(literal.as_bytes())));
+                    remaining = tail;
                 }
                 b'[' => {
-                    let mut start = byte_index + 1;
-                    let negated = if bytes.get(start).copied() == Some(b'!') {
-                        start += 1;
-                        true
-                    } else {
-                        false
-                    };
-
-                    let mut end = 0;
-                    let mut separator = 0;
-
-                    let remaining = bytes.iter().skip(start);
-                    for (index, byte) in remaining.enumerate() {
-                        if *byte == b':' {
-                            separator = index;
-                        } else if *byte == b']' {
-                            end = start + index;
-                            byte_index = end;
-                            break;
-                        }
-                    }
-                    if end == 0 {
-                        return Err(Error::new(format!(
-                            "Invalid pattern [{byte_index}]; expected ']' after '['"
-                        )));
-                    }
-                    let slice = bytes
-                        .get(start..end)
-                        .ok_or_else(|| Error::new("Invalid range bounds"))?;
-
-                    if negated {
-                        if separator > 0 {
-                            let start_range = slice
-                                .get(..separator)
-                                .ok_or_else(|| Error::new("Invalid range start"))?;
-                            let end_range = slice
-                                .get(separator + 1..)
-                                .ok_or_else(|| Error::new("Invalid range end"))?;
-                            let start_range = hex_to_bytes(start_range);
-                            let end_range = hex_to_bytes(end_range);
-                            tokens.push(Token::NotRange(start_range, end_range));
+                    let (value, tail) =
+                        remaining.trim_prefix('[').split_once(']').ok_or_else(|| {
+                            Error::new(format!(
+                                "Invalid pattern [{byte_index}]; expected ']' after '['"
+                            ))
+                        })?;
+                    let negated = value.starts_with('!');
+                    let value = value.trim_prefix('!');
+                    if let Some((start, end)) = value
+                        .rsplit_once(':')
+                        .filter(|(start, _)| !start.is_empty())
+                    {
+                        let start = hex_to_bytes(start.as_bytes());
+                        let end = hex_to_bytes(end.as_bytes());
+                        tokens.push(if negated {
+                            Token::NotRange(start, end)
                         } else {
-                            let literal_bytes = hex_to_bytes(slice);
-                            tokens.push(Token::NotLiteral(literal_bytes));
-                        }
-                    } else if separator > 0 {
-                        let start_range = slice
-                            .get(..separator)
-                            .ok_or_else(|| Error::new("Invalid range start"))?;
-                        let end_range = slice
-                            .get(separator + 1..)
-                            .ok_or_else(|| Error::new("Invalid range end"))?;
-                        let start_range = hex_to_bytes(start_range);
-                        let end_range = hex_to_bytes(end_range);
-                        tokens.push(Token::Range(start_range, end_range));
+                            Token::Range(start, end)
+                        });
+                    } else if negated {
+                        tokens.push(Token::NotLiteral(hex_to_bytes(value.as_bytes())));
                     } else {
+                        let end = pattern.len() - tail.len() - 1;
                         return Err(Error::new(format!(
-                            "Invalid pattern [{byte_index}]; expected two literals in range"
+                            "Invalid pattern [{end}]; expected two literals in range"
                         )));
                     }
+                    remaining = tail;
                 }
                 b'?' => {
-                    byte_index += 1;
-                    if bytes.get(byte_index).copied() != Some(b'?') {
+                    let Some(tail) = remaining.strip_prefix("??") else {
+                        let index = byte_index + 1;
                         return Err(Error::new(format!(
-                            "Invalid pattern [{byte_index}]; expected '?' after '?'"
+                            "Invalid pattern [{index}]; expected '?' after '?'"
                         )));
-                    }
+                    };
                     tokens.push(Token::SingleWildcard);
+                    remaining = tail;
                 }
                 b'{' => {
-                    let start = byte_index + 1;
-                    let mut end = 0;
-                    let mut separator = 0;
-
-                    let remaining = bytes.iter().skip(start);
-                    for (index, byte) in remaining.enumerate() {
-                        if *byte == b'-' {
-                            separator = index;
-                        } else if *byte == b'}' {
-                            end = start + index;
-                            byte_index = end;
-                            break;
-                        }
-                    }
-                    if end == 0 {
-                        return Err(Error::new(format!(
-                            "Invalid pattern [{byte_index}]; expected '}}' after '{{'"
-                        )));
-                    }
-                    let slice = bytes
-                        .get(start..end)
-                        .ok_or_else(|| Error::new("Invalid wildcard bounds"))?;
-
-                    if separator > 0 {
-                        let min_range = slice
-                            .get(..separator)
-                            .ok_or_else(|| Error::new("Invalid wildcard minimum"))?;
-                        let max_range = slice
-                            .get(separator + 1..)
-                            .ok_or_else(|| Error::new("Invalid wildcard maximum"))?;
-                        let min_value =
-                            from_utf8(min_range).map_err(|error| Error::new(error.to_string()))?;
-                        let max_value =
-                            from_utf8(max_range).map_err(|error| Error::new(error.to_string()))?;
-                        let min_count = min_value
-                            .parse()
-                            .map_err(|_parse_error| {
-                                Error::new(format!(
-                                    "Invalid pattern [{byte_index}]; expected integer between '{{' and '}}'"
-                                ))
-                            })?;
-                        if max_value == "*" {
-                            tokens.push(Token::WildcardCountRange(min_count, usize::MAX));
-                        } else {
-                            let max_count = max_value
-                                .parse()
-                                .map_err(|_parse_error| {
-                                    Error::new(format!(
-                                        "Invalid pattern [{byte_index}]; expected integer between '{{' and '}}'"
-                                    ))
-                                })?;
-                            tokens.push(Token::WildcardCountRange(min_count, max_count));
-                        }
-                    } else {
-                        let value =
-                            from_utf8(slice).map_err(|error| Error::new(error.to_string()))?;
-                        let count = value
-                            .parse()
-                            .map_err(|_parse_error| {
-                                Error::new(format!(
-                                    "Invalid pattern [{byte_index}]; expected integer between '(' and ')'"
-                                ))
-                            })?;
-                        tokens.push(Token::WildcardCount(count));
-                    }
+                    let (value, tail) =
+                        remaining.trim_prefix('{').split_once('}').ok_or_else(|| {
+                            Error::new(format!(
+                                "Invalid pattern [{byte_index}]; expected '}}' after '{{'"
+                            ))
+                        })?;
+                    let end = pattern.len() - tail.len() - 1;
+                    tokens.push(Self::parse_wildcard(value, end)?);
+                    remaining = tail;
                 }
                 _ => {
                     return Err(Error::new(format!(
@@ -387,9 +276,25 @@ impl Regex {
                     )));
                 }
             }
-            byte_index += 1;
         }
         Ok(())
+    }
+
+    fn parse_wildcard(value: &str, end: usize) -> Result<Token> {
+        let count = |number: &str| {
+            number.parse::<usize>().map_err(|_error| {
+                Error::new(format!(
+                    "Invalid pattern [{end}]; expected integer between '{{' and '}}'"
+                ))
+            })
+        };
+        if let Some((min, max)) = value.rsplit_once('-') {
+            let min = count(min)?;
+            let max = if max == "*" { usize::MAX } else { count(max)? };
+            Ok(Token::WildcardCountRange(min, max))
+        } else {
+            Ok(Token::WildcardCount(count(value)?))
+        }
     }
 
     /// Check if the haystack matches the pattern
@@ -572,6 +477,7 @@ impl Display for Regex {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn test_token_display_any() {
@@ -679,6 +585,43 @@ mod tests {
             Regex::new(pattern).map(|regex| regex.to_string()),
             Ok(pattern.to_string())
         );
+    }
+
+    #[test]
+    fn test_display_propagates_write_errors() {
+        use core::fmt::{self, Write};
+
+        struct LimitedWriter(usize);
+
+        impl Write for LimitedWriter {
+            fn write_str(&mut self, s: &str) -> fmt::Result {
+                self.0 = self.0.checked_sub(s.len()).ok_or(fmt::Error)?;
+                Ok(())
+            }
+        }
+
+        let pattern = "(01|02)[!AA][01:02][!03:04]";
+        let regex = Regex::new(pattern).unwrap();
+        for limit in 0..pattern.len() {
+            assert!(write!(LimitedWriter(limit), "{regex}").is_err());
+        }
+        assert!(write!(LimitedWriter(pattern.len()), "{regex}").is_ok());
+    }
+
+    #[test]
+    fn test_match_at_out_of_bounds() {
+        let regex = Regex::new("01").unwrap();
+        assert!(!regex.is_match_at(&[1], usize::MAX));
+    }
+
+    #[test]
+    fn test_invalid_alternative() {
+        assert!(matches_pattern("(AA|?)", "AA").is_err());
+    }
+
+    #[test]
+    fn test_hex_skips_invalid_byte_pairs() {
+        assert_eq!(hex_to_bytes(b"01\xFF\xFF02"), &[1, 2]);
     }
 
     fn matches_pattern(pattern: &str, data: &str) -> Result<bool> {

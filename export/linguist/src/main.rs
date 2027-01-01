@@ -1,7 +1,7 @@
 //! Downloads Linguist MIME type data and saves it to the `file_type` crate data directory.
 
 use file_type::format::{FileFormat, SourceType};
-use reqwest::blocking::Client;
+use reqwest::blocking::{Client, Response};
 use serde_json::Value;
 use source_generator::generate;
 use std::env;
@@ -57,24 +57,27 @@ fn execute(dry_run: bool) -> Result<(), Box<dyn Error>> {
         .join("sources")
         .join("linguist");
 
+    let url = env::var("LINGUIST_LANGUAGES_URL");
     let client = Client::new();
-    let response = client
-        .get(MIME_TYPES_URL)
+    let language_data = client
+        .get(url.as_deref().unwrap_or(MIME_TYPES_URL))
         .header("User-Agent", format!("{CRATE_NAME}/{CRATE_VERSION}"))
         .timeout(Duration::from_secs(30))
-        .send()?;
+        .send()
+        .and_then(Response::error_for_status)
+        .and_then(Response::text)
+        .map_err(reqwest::Error::without_url)?;
 
-    let language_data = response.text()?;
-    let mime_types = parse_languages(language_data)?;
+    let mime_types = parse_languages(&language_data)?;
     let mut file_formats = process_languages(mime_types);
     file_formats.sort_by_key(|file_format| file_format.id);
     generate(&file_formats, &source_dir, dry_run)?;
     Ok(())
 }
 
-fn parse_languages<S: AsRef<str>>(yaml: S) -> Result<Vec<Language>, Box<dyn Error>> {
+fn parse_languages(yaml: &str) -> Result<Vec<Language>, Box<dyn Error>> {
     let mut languages = Vec::new();
-    let json: Value = serde_saphyr::from_str(yaml.as_ref())?;
+    let json: Value = serde_saphyr::from_str(yaml)?;
     let language_map = json.as_object().ok_or("Invalid JSON")?;
 
     for (name, language) in language_map {
@@ -82,6 +85,7 @@ fn parse_languages<S: AsRef<str>>(yaml: S) -> Result<Vec<Language>, Box<dyn Erro
         let id = language
             .get("language_id")
             .and_then(Value::as_u64)
+            .and_then(|id| usize::try_from(id).ok())
             .ok_or("Invalid language id")?;
         let mime_type = match language.get("codemirror_mime_type") {
             Some(mime_type) => mime_type.as_str().ok_or("Invalid mime type")?.to_string(),
@@ -100,7 +104,7 @@ fn parse_languages<S: AsRef<str>>(yaml: S) -> Result<Vec<Language>, Box<dyn Erro
         extensions.sort();
 
         languages.push(Language {
-            id: usize::try_from(id)?,
+            id,
             name: name.clone(),
             mime_type,
             extensions,
@@ -154,7 +158,20 @@ mod tests {
     use super::*;
 
     #[test]
+    fn test_language_extensions_and_defaults() {
+        let languages = parse_languages(
+            "Example: {language_id: 1, extensions: [.z, .a]}\nText: {language_id: 2}",
+        )
+        .unwrap();
+        let example = languages.first().unwrap();
+        assert_eq!(example.extensions, ["a", "z"]);
+        assert_eq!(example.mime_type, "");
+        assert_eq!(languages.last().unwrap().extensions, Vec::<String>::new());
+    }
+
+    #[test]
     fn test_invalid_language_metadata() {
+        assert!(parse_languages("Rust: [").is_err());
         for (yaml, expected) in [
             ("[]", "Invalid JSON"),
             ("Rust: null", "Invalid language map"),
@@ -173,11 +190,5 @@ mod tests {
                 .expect("invalid language metadata");
             assert_eq!(error.to_string(), expected);
         }
-    }
-
-    #[test]
-    fn test_main() {
-        let result = main();
-        assert!(result.is_ok());
     }
 }

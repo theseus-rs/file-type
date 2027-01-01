@@ -1,16 +1,14 @@
+use crate::generator::write_source;
 use file_type::format::{FileFormat, Signature, SourceType};
-use std::collections::BTreeMap;
-use std::fs::File;
-use std::io::{self, BufWriter, Write};
+use std::collections::{BTreeMap, BTreeSet};
+use std::io;
 use std::path::Path;
-use tracing::{info, warn};
 
-const SIGNATURE_LINTS: &str = r#"#[expect(
+const SIGNATURE_LINTS: &str = r#"#![allow(
     clippy::decimal_literal_representation,
-    clippy::unreadable_literal,
-    reason = "phf_codegen emits signature keys as ungrouped decimal integers"
+    reason = "phf_codegen emits decimal keys, but only some signatures trigger this lint"
 )]"#;
-const STRING_LINTS: &str =
+const MAP_LINTS: &str =
     r#"#[expect(clippy::unreadable_literal, reason = "phf_codegen emits ungrouped integers")]"#;
 
 /// Generate the lookup maps used by the `file_type` crate.
@@ -48,20 +46,15 @@ fn generate_signatures_map(
         }
     }
 
+    let imports = imports_source(&signatures);
     let mut map = phf_codegen::Map::new();
     for (signature, matches) in signatures {
         let references = references_source(&matches);
         map.entry(signature, references);
     }
 
-    let imports = [
-        "use crate::FileType;",
-        "#[cfg(feature = \"wikidata\")]",
-        "use crate::sources::wikidata;",
-    ];
     let source = format!(
-        "{}\n\n{SIGNATURE_LINTS}\npub(crate) static MAP: phf::Map<u64, &'static [&'static FileType]> = {};\n",
-        imports.join("\n"),
+        "{SIGNATURE_LINTS}\n\n{imports}\n\n{MAP_LINTS}\npub(crate) static MAP: phf::Map<u64, &'static [&'static FileType]> = {};\n",
         map.build()
     );
     write_source(&source_dir.join("signatures.rs"), &source, dry_run)
@@ -81,24 +74,15 @@ fn generate_extension_map(
         }
     }
 
+    let imports = imports_source(&extensions);
     let mut map = phf_codegen::Map::new();
     for (extension, matches) in extensions {
         let references = references_source(&matches);
         map.entry(extension, references);
     }
 
-    let imports = [
-        "use crate::FileType;",
-        "#[cfg(feature = \"httpd\")]",
-        "use crate::sources::httpd;",
-        "#[cfg(feature = \"linguist\")]",
-        "use crate::sources::linguist;",
-        "#[cfg(feature = \"wikidata\")]",
-        "use crate::sources::wikidata;",
-    ];
     let source = format!(
-        "{}\n\n{STRING_LINTS}\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
-        imports.join("\n"),
+        "{imports}\n\n{MAP_LINTS}\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
         map.build()
     );
     write_source(&source_dir.join("extensions.rs"), &source, dry_run)
@@ -118,30 +102,42 @@ fn generate_media_types_map(
         }
     }
 
+    let imports = imports_source(&media_types);
     let mut map = phf_codegen::Map::new();
     for (media_type, matches) in media_types {
         let references = references_source(&matches);
         map.entry(media_type, references);
     }
 
-    let imports = [
-        "use crate::FileType;",
-        "use crate::sources::default;",
-        "#[cfg(feature = \"httpd\")]",
-        "use crate::sources::httpd;",
-        "#[cfg(feature = \"iana\")]",
-        "use crate::sources::iana;",
-        "#[cfg(feature = \"linguist\")]",
-        "use crate::sources::linguist;",
-        "#[cfg(feature = \"wikidata\")]",
-        "use crate::sources::wikidata;",
-    ];
     let source = format!(
-        "{}\n\n{STRING_LINTS}\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
-        imports.join("\n"),
+        "{imports}\n\n{MAP_LINTS}\npub(crate) static MAP: phf::Map<&'static str, &'static [&'static FileType]> = {};\n",
         map.build()
     );
     write_source(&source_dir.join("media_types.rs"), &source, dry_run)
+}
+
+fn imports_source<K>(entries: &BTreeMap<K, Vec<&FileFormat>>) -> String {
+    let mut sources = entries
+        .values()
+        .flatten()
+        .map(|format| &format.source_type)
+        .collect::<BTreeSet<_>>();
+    let mut imports = vec!["use crate::FileType;".to_string()];
+    if sources.remove(&SourceType::Default) {
+        imports.push("use crate::sources::default;".to_string());
+    }
+
+    // SourceType sorts by detection priority. Keep imports in module name order.
+    let mut modules = sources
+        .into_iter()
+        .map(|source| format!("{source:?}").to_lowercase())
+        .collect::<Vec<_>>();
+    modules.sort_unstable();
+    for module in modules {
+        imports.push(format!("#[cfg(feature = \"{module}\")]"));
+        imports.push(format!("use crate::sources::{module};"));
+    }
+    imports.join("\n")
 }
 
 fn references_source(file_formats: &[&FileFormat]) -> String {
@@ -163,17 +159,4 @@ fn file_format_reference(file_format: &FileFormat) -> String {
     } else {
         format!("\n#[cfg(feature = \"{source}\")]\n{reference}")
     }
-}
-
-fn write_source(path: &Path, source: &str, dry_run: bool) -> io::Result<()> {
-    if dry_run {
-        warn!("[dry-run] Writing {}", path.to_string_lossy());
-        return Ok(());
-    }
-
-    info!("Writing {}", path.to_string_lossy());
-    let file = File::create(path)?;
-    let mut file = BufWriter::new(file);
-    file.write_all(source.as_bytes())?;
-    Ok(())
 }
