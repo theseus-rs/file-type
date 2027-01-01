@@ -8,15 +8,26 @@ pub(crate) const WIKIDATA_1374976: FileType = FileType {
         name: "Progressive Graphics File",
         extensions: &["pgf"],
         media_types: &["image/x-pgf"],
-        signatures: &[Signature {
-            byte_sequences: &[ByteSequence {
-                position_type: PositionType::BOF,
-                offset: Some(0),
-                regex: Regex {
-                    tokens: &[Token::Literal(&[0x50, 0x47, 0x46, 0x01, 0x10, 0x00])],
-                },
-            }],
-        }],
+        signatures: &[
+            Signature {
+                byte_sequences: &[ByteSequence {
+                    position_type: PositionType::BOF,
+                    offset: Some(0),
+                    regex: Regex {
+                        tokens: &[Token::Literal(&[0x50, 0x47, 0x46, 0x01, 0x10, 0x00])],
+                    },
+                }],
+            },
+            Signature {
+                byte_sequences: &[ByteSequence {
+                    position_type: PositionType::BOF,
+                    offset: Some(0),
+                    regex: Regex {
+                        tokens: &[Token::Literal(&[0x50, 0x47, 0x46])],
+                    },
+                }],
+            },
+        ],
         related_formats: &[],
     },
 };

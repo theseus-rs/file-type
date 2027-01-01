@@ -13,6 +13,7 @@ pub(crate) const LINGUIST_346: FileType = FileType {
             "command",
             "fcgi",
             "ksh",
+            "pacscript",
             "sbatch",
             "sh",
             "sh.in",

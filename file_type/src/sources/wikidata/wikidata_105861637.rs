@@ -5,7 +5,7 @@ pub(crate) const WIKIDATA_105861637: FileType = FileType {
     file_format: &FileFormat {
         id: 105_861_637,
         source_type: SourceType::Wikidata,
-        name: "LUKS encrypted",
+        name: "LUKS encrypted volume",
         extensions: &[],
         media_types: &[],
         signatures: &[Signature {

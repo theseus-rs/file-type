@@ -7,7 +7,7 @@ pub(crate) const LINGUIST_55627273: FileType = FileType {
         source_type: SourceType::Linguist,
         name: "Carbon",
         extensions: &["carbon"],
-        media_types: &["text/x-go"],
+        media_types: &[],
         signatures: &[],
         related_formats: &[],
     },

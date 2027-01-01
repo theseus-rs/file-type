@@ -63,6 +63,7 @@ pub(crate) mod wikidata_102388354;
 pub(crate) mod wikidata_1027477;
 pub(crate) mod wikidata_1027882;
 pub(crate) mod wikidata_10287816;
+pub(crate) mod wikidata_10341092;
 pub(crate) mod wikidata_10352597;
 pub(crate) mod wikidata_1035647;
 pub(crate) mod wikidata_1036298;
@@ -7554,7 +7555,6 @@ pub(crate) mod wikidata_105864274;
 pub(crate) mod wikidata_105864278;
 pub(crate) mod wikidata_105864281;
 pub(crate) mod wikidata_105864290;
-pub(crate) mod wikidata_105864294;
 pub(crate) mod wikidata_105864296;
 pub(crate) mod wikidata_105864297;
 pub(crate) mod wikidata_105864300;
@@ -8892,6 +8892,7 @@ pub(crate) mod wikidata_112218888;
 pub(crate) mod wikidata_11222362;
 pub(crate) mod wikidata_11224899;
 pub(crate) mod wikidata_11231091;
+pub(crate) mod wikidata_11239558;
 pub(crate) mod wikidata_11240153;
 pub(crate) mod wikidata_11240154;
 pub(crate) mod wikidata_1124114;
@@ -9456,6 +9457,7 @@ pub(crate) mod wikidata_119496056;
 pub(crate) mod wikidata_119496138;
 pub(crate) mod wikidata_119519641;
 pub(crate) mod wikidata_119519667;
+pub(crate) mod wikidata_119522752;
 pub(crate) mod wikidata_119574681;
 pub(crate) mod wikidata_119582504;
 pub(crate) mod wikidata_1196084;
@@ -9986,7 +9988,7 @@ pub(crate) mod wikidata_127378446;
 pub(crate) mod wikidata_127380453;
 pub(crate) mod wikidata_127405566;
 pub(crate) mod wikidata_127411070;
-pub(crate) mod wikidata_127427530;
+pub(crate) mod wikidata_1274191;
 pub(crate) mod wikidata_127433402;
 pub(crate) mod wikidata_127514871;
 pub(crate) mod wikidata_127515018;
@@ -10143,7 +10145,6 @@ pub(crate) mod wikidata_130245180;
 pub(crate) mod wikidata_130265836;
 pub(crate) mod wikidata_130266674;
 pub(crate) mod wikidata_130266833;
-pub(crate) mod wikidata_130267688;
 pub(crate) mod wikidata_130271417;
 pub(crate) mod wikidata_130279787;
 pub(crate) mod wikidata_130280165;
@@ -10611,6 +10612,7 @@ pub(crate) mod wikidata_137496;
 pub(crate) mod wikidata_1374976;
 pub(crate) mod wikidata_137536492;
 pub(crate) mod wikidata_137556315;
+pub(crate) mod wikidata_137643749;
 pub(crate) mod wikidata_137654239;
 pub(crate) mod wikidata_137703953;
 pub(crate) mod wikidata_137704964;
@@ -10706,12 +10708,72 @@ pub(crate) mod wikidata_140370634;
 pub(crate) mod wikidata_140370703;
 pub(crate) mod wikidata_140447976;
 pub(crate) mod wikidata_140450058;
+pub(crate) mod wikidata_140644225;
+pub(crate) mod wikidata_140644421;
+pub(crate) mod wikidata_140664529;
+pub(crate) mod wikidata_140667082;
+pub(crate) mod wikidata_140667625;
+pub(crate) mod wikidata_140676832;
+pub(crate) mod wikidata_140684412;
+pub(crate) mod wikidata_140690163;
+pub(crate) mod wikidata_140720834;
+pub(crate) mod wikidata_140722248;
+pub(crate) mod wikidata_140998286;
+pub(crate) mod wikidata_141061677;
+pub(crate) mod wikidata_141066107;
+pub(crate) mod wikidata_141099637;
+pub(crate) mod wikidata_141109107;
+pub(crate) mod wikidata_141109140;
+pub(crate) mod wikidata_141109156;
+pub(crate) mod wikidata_141109182;
+pub(crate) mod wikidata_141109188;
 pub(crate) mod wikidata_1411109;
+pub(crate) mod wikidata_141256485;
+pub(crate) mod wikidata_141345899;
+pub(crate) mod wikidata_141366504;
+pub(crate) mod wikidata_141366564;
+pub(crate) mod wikidata_141388049;
+pub(crate) mod wikidata_141388607;
+pub(crate) mod wikidata_141410173;
+pub(crate) mod wikidata_141458993;
+pub(crate) mod wikidata_141460438;
+pub(crate) mod wikidata_141460541;
+pub(crate) mod wikidata_141461241;
+pub(crate) mod wikidata_141462264;
+pub(crate) mod wikidata_141465118;
+pub(crate) mod wikidata_141474996;
+pub(crate) mod wikidata_141475115;
+pub(crate) mod wikidata_141475212;
+pub(crate) mod wikidata_141493757;
+pub(crate) mod wikidata_141612034;
+pub(crate) mod wikidata_141612930;
+pub(crate) mod wikidata_141613075;
+pub(crate) mod wikidata_141613216;
+pub(crate) mod wikidata_141640713;
+pub(crate) mod wikidata_141673217;
+pub(crate) mod wikidata_141898239;
+pub(crate) mod wikidata_141898240;
+pub(crate) mod wikidata_141957807;
+pub(crate) mod wikidata_141960340;
+pub(crate) mod wikidata_141960342;
+pub(crate) mod wikidata_141986250;
+pub(crate) mod wikidata_141987095;
+pub(crate) mod wikidata_142142248;
+pub(crate) mod wikidata_142183271;
+pub(crate) mod wikidata_142203371;
+pub(crate) mod wikidata_142226855;
+pub(crate) mod wikidata_142260548;
 pub(crate) mod wikidata_1422842;
 pub(crate) mod wikidata_1422885;
+pub(crate) mod wikidata_142314280;
 pub(crate) mod wikidata_1424987;
+pub(crate) mod wikidata_142564625;
+pub(crate) mod wikidata_142641617;
+pub(crate) mod wikidata_142782183;
 pub(crate) mod wikidata_1428303;
 pub(crate) mod wikidata_1429108;
+pub(crate) mod wikidata_143048445;
+pub(crate) mod wikidata_143242460;
 pub(crate) mod wikidata_1437034;
 pub(crate) mod wikidata_1440353;
 pub(crate) mod wikidata_1461901;
@@ -10762,6 +10824,7 @@ pub(crate) mod wikidata_1676669;
 pub(crate) mod wikidata_1676678;
 pub(crate) mod wikidata_1690938;
 pub(crate) mod wikidata_16959607;
+pub(crate) mod wikidata_16963246;
 pub(crate) mod wikidata_16965621;
 pub(crate) mod wikidata_16976440;
 pub(crate) mod wikidata_16996920;
@@ -10778,7 +10841,6 @@ pub(crate) mod wikidata_171045;
 pub(crate) mod wikidata_17138473;
 pub(crate) mod wikidata_17141186;
 pub(crate) mod wikidata_17144293;
-pub(crate) mod wikidata_17149623;
 pub(crate) mod wikidata_17149857;
 pub(crate) mod wikidata_17164376;
 pub(crate) mod wikidata_17175739;
@@ -10916,6 +10978,7 @@ pub(crate) mod wikidata_25099931;
 pub(crate) mod wikidata_25100386;
 pub(crate) mod wikidata_25101636;
 pub(crate) mod wikidata_25110402;
+pub(crate) mod wikidata_25203000;
 pub(crate) mod wikidata_25305144;
 pub(crate) mod wikidata_25313036;
 pub(crate) mod wikidata_25339304;
@@ -10999,7 +11062,6 @@ pub(crate) mod wikidata_26211983;
 pub(crate) mod wikidata_26218267;
 pub(crate) mod wikidata_26218335;
 pub(crate) mod wikidata_26218390;
-pub(crate) mod wikidata_2623363;
 pub(crate) mod wikidata_2627217;
 pub(crate) mod wikidata_26329648;
 pub(crate) mod wikidata_26385770;
@@ -11630,7 +11692,6 @@ pub(crate) mod wikidata_28057842;
 pub(crate) mod wikidata_28058372;
 pub(crate) mod wikidata_28106114;
 pub(crate) mod wikidata_28106121;
-pub(crate) mod wikidata_28106135;
 pub(crate) mod wikidata_28106149;
 pub(crate) mod wikidata_28106155;
 pub(crate) mod wikidata_28106166;
@@ -11707,6 +11768,7 @@ pub(crate) mod wikidata_28205649;
 pub(crate) mod wikidata_28205653;
 pub(crate) mod wikidata_28205659;
 pub(crate) mod wikidata_28205661;
+pub(crate) mod wikidata_28205665;
 pub(crate) mod wikidata_28205667;
 pub(crate) mod wikidata_28205670;
 pub(crate) mod wikidata_28205674;
@@ -11898,7 +11960,6 @@ pub(crate) mod wikidata_28206679;
 pub(crate) mod wikidata_28206683;
 pub(crate) mod wikidata_28206695;
 pub(crate) mod wikidata_28206700;
-pub(crate) mod wikidata_28206708;
 pub(crate) mod wikidata_28206714;
 pub(crate) mod wikidata_28206726;
 pub(crate) mod wikidata_28206733;
@@ -12356,7 +12417,6 @@ pub(crate) mod wikidata_28975912;
 pub(crate) mod wikidata_28975915;
 pub(crate) mod wikidata_29000485;
 pub(crate) mod wikidata_29000498;
-pub(crate) mod wikidata_29000499;
 pub(crate) mod wikidata_29000561;
 pub(crate) mod wikidata_29000565;
 pub(crate) mod wikidata_29000568;
@@ -12383,6 +12443,7 @@ pub(crate) mod wikidata_29000677;
 pub(crate) mod wikidata_29000681;
 pub(crate) mod wikidata_29000684;
 pub(crate) mod wikidata_29000691;
+pub(crate) mod wikidata_29000710;
 pub(crate) mod wikidata_29000711;
 pub(crate) mod wikidata_29000712;
 pub(crate) mod wikidata_29000715;
@@ -12693,7 +12754,6 @@ pub(crate) mod wikidata_34303434;
 pub(crate) mod wikidata_34303668;
 pub(crate) mod wikidata_3430428;
 pub(crate) mod wikidata_34305098;
-pub(crate) mod wikidata_34305425;
 pub(crate) mod wikidata_34305583;
 pub(crate) mod wikidata_34306495;
 pub(crate) mod wikidata_34306592;
@@ -12848,7 +12908,6 @@ pub(crate) mod wikidata_43976633;
 pub(crate) mod wikidata_43989331;
 pub(crate) mod wikidata_43989854;
 pub(crate) mod wikidata_43992098;
-pub(crate) mod wikidata_43992376;
 pub(crate) mod wikidata_44044;
 pub(crate) mod wikidata_44069213;
 pub(crate) mod wikidata_44069463;
@@ -12863,6 +12922,7 @@ pub(crate) mod wikidata_4450230;
 pub(crate) mod wikidata_4450815;
 pub(crate) mod wikidata_4489412;
 pub(crate) mod wikidata_44933672;
+pub(crate) mod wikidata_44933965;
 pub(crate) mod wikidata_44934917;
 pub(crate) mod wikidata_44935116;
 pub(crate) mod wikidata_44935377;
@@ -12908,7 +12968,6 @@ pub(crate) mod wikidata_46979481;
 pub(crate) mod wikidata_47012412;
 pub(crate) mod wikidata_47012425;
 pub(crate) mod wikidata_47012439;
-pub(crate) mod wikidata_47012446;
 pub(crate) mod wikidata_47012486;
 pub(crate) mod wikidata_47012492;
 pub(crate) mod wikidata_47012501;
@@ -13424,7 +13483,6 @@ pub(crate) mod wikidata_55758993;
 pub(crate) mod wikidata_55832374;
 pub(crate) mod wikidata_5616826;
 pub(crate) mod wikidata_56291707;
-pub(crate) mod wikidata_56315514;
 pub(crate) mod wikidata_5636096;
 pub(crate) mod wikidata_5639159;
 pub(crate) mod wikidata_56653770;
@@ -13591,7 +13649,6 @@ pub(crate) mod wikidata_60886160;
 pub(crate) mod wikidata_60886323;
 pub(crate) mod wikidata_60886472;
 pub(crate) mod wikidata_60887256;
-pub(crate) mod wikidata_61047486;
 pub(crate) mod wikidata_61053201;
 pub(crate) mod wikidata_61053371;
 pub(crate) mod wikidata_61080677;
@@ -13928,7 +13985,6 @@ pub(crate) mod wikidata_7095768;
 pub(crate) mod wikidata_7095914;
 pub(crate) mod wikidata_7096031;
 pub(crate) mod wikidata_71000970;
-pub(crate) mod wikidata_71001254;
 pub(crate) mod wikidata_71178742;
 pub(crate) mod wikidata_7118753;
 pub(crate) mod wikidata_7119344;
@@ -14707,6 +14763,7 @@ pub(crate) use wikidata_1250383::WIKIDATA_1250383;
 pub(crate) use wikidata_1258721::WIKIDATA_1258721;
 pub(crate) use wikidata_1260547::WIKIDATA_1260547;
 pub(crate) use wikidata_1269709::WIKIDATA_1269709;
+pub(crate) use wikidata_1274191::WIKIDATA_1274191;
 pub(crate) use wikidata_1294021::WIKIDATA_1294021;
 pub(crate) use wikidata_1312725::WIKIDATA_1312725;
 pub(crate) use wikidata_1315297::WIKIDATA_1315297;
@@ -14827,7 +14884,6 @@ pub(crate) use wikidata_2389386::WIKIDATA_2389386;
 pub(crate) use wikidata_2451637::WIKIDATA_2451637;
 pub(crate) use wikidata_2461500::WIKIDATA_2461500;
 pub(crate) use wikidata_2609791::WIKIDATA_2609791;
-pub(crate) use wikidata_2623363::WIKIDATA_2623363;
 pub(crate) use wikidata_2627217::WIKIDATA_2627217;
 pub(crate) use wikidata_2658179::WIKIDATA_2658179;
 pub(crate) use wikidata_2661480::WIKIDATA_2661480;
@@ -15090,6 +15146,7 @@ pub(crate) use wikidata_9332294::WIKIDATA_9332294;
 pub(crate) use wikidata_9353810::WIKIDATA_9353810;
 pub(crate) use wikidata_9368515::WIKIDATA_9368515;
 pub(crate) use wikidata_10287816::WIKIDATA_10287816;
+pub(crate) use wikidata_10341092::WIKIDATA_10341092;
 pub(crate) use wikidata_10352597::WIKIDATA_10352597;
 pub(crate) use wikidata_10376670::WIKIDATA_10376670;
 pub(crate) use wikidata_10387757::WIKIDATA_10387757;
@@ -15107,6 +15164,7 @@ pub(crate) use wikidata_11201061::WIKIDATA_11201061;
 pub(crate) use wikidata_11222362::WIKIDATA_11222362;
 pub(crate) use wikidata_11224899::WIKIDATA_11224899;
 pub(crate) use wikidata_11231091::WIKIDATA_11231091;
+pub(crate) use wikidata_11239558::WIKIDATA_11239558;
 pub(crate) use wikidata_11240153::WIKIDATA_11240153;
 pub(crate) use wikidata_11240154::WIKIDATA_11240154;
 pub(crate) use wikidata_11241282::WIKIDATA_11241282;
@@ -15136,6 +15194,7 @@ pub(crate) use wikidata_16251944::WIKIDATA_16251944;
 pub(crate) use wikidata_16530692::WIKIDATA_16530692;
 pub(crate) use wikidata_16683501::WIKIDATA_16683501;
 pub(crate) use wikidata_16959607::WIKIDATA_16959607;
+pub(crate) use wikidata_16963246::WIKIDATA_16963246;
 pub(crate) use wikidata_16965621::WIKIDATA_16965621;
 pub(crate) use wikidata_16976440::WIKIDATA_16976440;
 pub(crate) use wikidata_16996920::WIKIDATA_16996920;
@@ -15151,7 +15210,6 @@ pub(crate) use wikidata_17092932::WIKIDATA_17092932;
 pub(crate) use wikidata_17138473::WIKIDATA_17138473;
 pub(crate) use wikidata_17141186::WIKIDATA_17141186;
 pub(crate) use wikidata_17144293::WIKIDATA_17144293;
-pub(crate) use wikidata_17149623::WIKIDATA_17149623;
 pub(crate) use wikidata_17149857::WIKIDATA_17149857;
 pub(crate) use wikidata_17164376::WIKIDATA_17164376;
 pub(crate) use wikidata_17175739::WIKIDATA_17175739;
@@ -15202,6 +15260,7 @@ pub(crate) use wikidata_25099931::WIKIDATA_25099931;
 pub(crate) use wikidata_25100386::WIKIDATA_25100386;
 pub(crate) use wikidata_25101636::WIKIDATA_25101636;
 pub(crate) use wikidata_25110402::WIKIDATA_25110402;
+pub(crate) use wikidata_25203000::WIKIDATA_25203000;
 pub(crate) use wikidata_25305144::WIKIDATA_25305144;
 pub(crate) use wikidata_25313036::WIKIDATA_25313036;
 pub(crate) use wikidata_25339304::WIKIDATA_25339304;
@@ -15897,7 +15956,6 @@ pub(crate) use wikidata_28057842::WIKIDATA_28057842;
 pub(crate) use wikidata_28058372::WIKIDATA_28058372;
 pub(crate) use wikidata_28106114::WIKIDATA_28106114;
 pub(crate) use wikidata_28106121::WIKIDATA_28106121;
-pub(crate) use wikidata_28106135::WIKIDATA_28106135;
 pub(crate) use wikidata_28106149::WIKIDATA_28106149;
 pub(crate) use wikidata_28106155::WIKIDATA_28106155;
 pub(crate) use wikidata_28106166::WIKIDATA_28106166;
@@ -15971,6 +16029,7 @@ pub(crate) use wikidata_28205649::WIKIDATA_28205649;
 pub(crate) use wikidata_28205653::WIKIDATA_28205653;
 pub(crate) use wikidata_28205659::WIKIDATA_28205659;
 pub(crate) use wikidata_28205661::WIKIDATA_28205661;
+pub(crate) use wikidata_28205665::WIKIDATA_28205665;
 pub(crate) use wikidata_28205667::WIKIDATA_28205667;
 pub(crate) use wikidata_28205670::WIKIDATA_28205670;
 pub(crate) use wikidata_28205674::WIKIDATA_28205674;
@@ -16162,7 +16221,6 @@ pub(crate) use wikidata_28206679::WIKIDATA_28206679;
 pub(crate) use wikidata_28206683::WIKIDATA_28206683;
 pub(crate) use wikidata_28206695::WIKIDATA_28206695;
 pub(crate) use wikidata_28206700::WIKIDATA_28206700;
-pub(crate) use wikidata_28206708::WIKIDATA_28206708;
 pub(crate) use wikidata_28206714::WIKIDATA_28206714;
 pub(crate) use wikidata_28206726::WIKIDATA_28206726;
 pub(crate) use wikidata_28206733::WIKIDATA_28206733;
@@ -16612,7 +16670,6 @@ pub(crate) use wikidata_28975912::WIKIDATA_28975912;
 pub(crate) use wikidata_28975915::WIKIDATA_28975915;
 pub(crate) use wikidata_29000485::WIKIDATA_29000485;
 pub(crate) use wikidata_29000498::WIKIDATA_29000498;
-pub(crate) use wikidata_29000499::WIKIDATA_29000499;
 pub(crate) use wikidata_29000561::WIKIDATA_29000561;
 pub(crate) use wikidata_29000565::WIKIDATA_29000565;
 pub(crate) use wikidata_29000568::WIKIDATA_29000568;
@@ -16639,6 +16696,7 @@ pub(crate) use wikidata_29000677::WIKIDATA_29000677;
 pub(crate) use wikidata_29000681::WIKIDATA_29000681;
 pub(crate) use wikidata_29000684::WIKIDATA_29000684;
 pub(crate) use wikidata_29000691::WIKIDATA_29000691;
+pub(crate) use wikidata_29000710::WIKIDATA_29000710;
 pub(crate) use wikidata_29000711::WIKIDATA_29000711;
 pub(crate) use wikidata_29000712::WIKIDATA_29000712;
 pub(crate) use wikidata_29000715::WIKIDATA_29000715;
@@ -16904,7 +16962,6 @@ pub(crate) use wikidata_34290760::WIKIDATA_34290760;
 pub(crate) use wikidata_34303434::WIKIDATA_34303434;
 pub(crate) use wikidata_34303668::WIKIDATA_34303668;
 pub(crate) use wikidata_34305098::WIKIDATA_34305098;
-pub(crate) use wikidata_34305425::WIKIDATA_34305425;
 pub(crate) use wikidata_34305583::WIKIDATA_34305583;
 pub(crate) use wikidata_34306495::WIKIDATA_34306495;
 pub(crate) use wikidata_34306592::WIKIDATA_34306592;
@@ -16988,7 +17045,6 @@ pub(crate) use wikidata_43976633::WIKIDATA_43976633;
 pub(crate) use wikidata_43989331::WIKIDATA_43989331;
 pub(crate) use wikidata_43989854::WIKIDATA_43989854;
 pub(crate) use wikidata_43992098::WIKIDATA_43992098;
-pub(crate) use wikidata_43992376::WIKIDATA_43992376;
 pub(crate) use wikidata_44069213::WIKIDATA_44069213;
 pub(crate) use wikidata_44069463::WIKIDATA_44069463;
 pub(crate) use wikidata_44069766::WIKIDATA_44069766;
@@ -16998,6 +17054,7 @@ pub(crate) use wikidata_44070571::WIKIDATA_44070571;
 pub(crate) use wikidata_44071250::WIKIDATA_44071250;
 pub(crate) use wikidata_44071424::WIKIDATA_44071424;
 pub(crate) use wikidata_44933672::WIKIDATA_44933672;
+pub(crate) use wikidata_44933965::WIKIDATA_44933965;
 pub(crate) use wikidata_44934917::WIKIDATA_44934917;
 pub(crate) use wikidata_44935116::WIKIDATA_44935116;
 pub(crate) use wikidata_44935377::WIKIDATA_44935377;
@@ -17028,7 +17085,6 @@ pub(crate) use wikidata_46979481::WIKIDATA_46979481;
 pub(crate) use wikidata_47012412::WIKIDATA_47012412;
 pub(crate) use wikidata_47012425::WIKIDATA_47012425;
 pub(crate) use wikidata_47012439::WIKIDATA_47012439;
-pub(crate) use wikidata_47012446::WIKIDATA_47012446;
 pub(crate) use wikidata_47012486::WIKIDATA_47012486;
 pub(crate) use wikidata_47012492::WIKIDATA_47012492;
 pub(crate) use wikidata_47012501::WIKIDATA_47012501;
@@ -17485,7 +17541,6 @@ pub(crate) use wikidata_55758988::WIKIDATA_55758988;
 pub(crate) use wikidata_55758993::WIKIDATA_55758993;
 pub(crate) use wikidata_55832374::WIKIDATA_55832374;
 pub(crate) use wikidata_56291707::WIKIDATA_56291707;
-pub(crate) use wikidata_56315514::WIKIDATA_56315514;
 pub(crate) use wikidata_56653770::WIKIDATA_56653770;
 pub(crate) use wikidata_56655440::WIKIDATA_56655440;
 pub(crate) use wikidata_56827096::WIKIDATA_56827096;
@@ -17634,7 +17689,6 @@ pub(crate) use wikidata_60886160::WIKIDATA_60886160;
 pub(crate) use wikidata_60886323::WIKIDATA_60886323;
 pub(crate) use wikidata_60886472::WIKIDATA_60886472;
 pub(crate) use wikidata_60887256::WIKIDATA_60887256;
-pub(crate) use wikidata_61047486::WIKIDATA_61047486;
 pub(crate) use wikidata_61053201::WIKIDATA_61053201;
 pub(crate) use wikidata_61053371::WIKIDATA_61053371;
 pub(crate) use wikidata_61080677::WIKIDATA_61080677;
@@ -17927,7 +17981,6 @@ pub(crate) use wikidata_70472728::WIKIDATA_70472728;
 pub(crate) use wikidata_70477993::WIKIDATA_70477993;
 pub(crate) use wikidata_70892998::WIKIDATA_70892998;
 pub(crate) use wikidata_71000970::WIKIDATA_71000970;
-pub(crate) use wikidata_71001254::WIKIDATA_71001254;
 pub(crate) use wikidata_71178742::WIKIDATA_71178742;
 pub(crate) use wikidata_71264063::WIKIDATA_71264063;
 pub(crate) use wikidata_71264369::WIKIDATA_71264369;
@@ -25858,7 +25911,6 @@ pub(crate) use wikidata_105864274::WIKIDATA_105864274;
 pub(crate) use wikidata_105864278::WIKIDATA_105864278;
 pub(crate) use wikidata_105864281::WIKIDATA_105864281;
 pub(crate) use wikidata_105864290::WIKIDATA_105864290;
-pub(crate) use wikidata_105864294::WIKIDATA_105864294;
 pub(crate) use wikidata_105864296::WIKIDATA_105864296;
 pub(crate) use wikidata_105864297::WIKIDATA_105864297;
 pub(crate) use wikidata_105864300::WIKIDATA_105864300;
@@ -27711,6 +27763,7 @@ pub(crate) use wikidata_119496056::WIKIDATA_119496056;
 pub(crate) use wikidata_119496138::WIKIDATA_119496138;
 pub(crate) use wikidata_119519641::WIKIDATA_119519641;
 pub(crate) use wikidata_119519667::WIKIDATA_119519667;
+pub(crate) use wikidata_119522752::WIKIDATA_119522752;
 pub(crate) use wikidata_119574681::WIKIDATA_119574681;
 pub(crate) use wikidata_119582504::WIKIDATA_119582504;
 pub(crate) use wikidata_119781139::WIKIDATA_119781139;
@@ -28220,7 +28273,6 @@ pub(crate) use wikidata_127378446::WIKIDATA_127378446;
 pub(crate) use wikidata_127380453::WIKIDATA_127380453;
 pub(crate) use wikidata_127405566::WIKIDATA_127405566;
 pub(crate) use wikidata_127411070::WIKIDATA_127411070;
-pub(crate) use wikidata_127427530::WIKIDATA_127427530;
 pub(crate) use wikidata_127433402::WIKIDATA_127433402;
 pub(crate) use wikidata_127514871::WIKIDATA_127514871;
 pub(crate) use wikidata_127515018::WIKIDATA_127515018;
@@ -28375,7 +28427,6 @@ pub(crate) use wikidata_130245180::WIKIDATA_130245180;
 pub(crate) use wikidata_130265836::WIKIDATA_130265836;
 pub(crate) use wikidata_130266674::WIKIDATA_130266674;
 pub(crate) use wikidata_130266833::WIKIDATA_130266833;
-pub(crate) use wikidata_130267688::WIKIDATA_130267688;
 pub(crate) use wikidata_130271417::WIKIDATA_130271417;
 pub(crate) use wikidata_130279787::WIKIDATA_130279787;
 pub(crate) use wikidata_130280165::WIKIDATA_130280165;
@@ -28823,6 +28874,7 @@ pub(crate) use wikidata_137295873::WIKIDATA_137295873;
 pub(crate) use wikidata_137440805::WIKIDATA_137440805;
 pub(crate) use wikidata_137536492::WIKIDATA_137536492;
 pub(crate) use wikidata_137556315::WIKIDATA_137556315;
+pub(crate) use wikidata_137643749::WIKIDATA_137643749;
 pub(crate) use wikidata_137654239::WIKIDATA_137654239;
 pub(crate) use wikidata_137703953::WIKIDATA_137703953;
 pub(crate) use wikidata_137704964::WIKIDATA_137704964;
@@ -28915,6 +28967,66 @@ pub(crate) use wikidata_140370634::WIKIDATA_140370634;
 pub(crate) use wikidata_140370703::WIKIDATA_140370703;
 pub(crate) use wikidata_140447976::WIKIDATA_140447976;
 pub(crate) use wikidata_140450058::WIKIDATA_140450058;
+pub(crate) use wikidata_140644225::WIKIDATA_140644225;
+pub(crate) use wikidata_140644421::WIKIDATA_140644421;
+pub(crate) use wikidata_140664529::WIKIDATA_140664529;
+pub(crate) use wikidata_140667082::WIKIDATA_140667082;
+pub(crate) use wikidata_140667625::WIKIDATA_140667625;
+pub(crate) use wikidata_140676832::WIKIDATA_140676832;
+pub(crate) use wikidata_140684412::WIKIDATA_140684412;
+pub(crate) use wikidata_140690163::WIKIDATA_140690163;
+pub(crate) use wikidata_140720834::WIKIDATA_140720834;
+pub(crate) use wikidata_140722248::WIKIDATA_140722248;
+pub(crate) use wikidata_140998286::WIKIDATA_140998286;
+pub(crate) use wikidata_141061677::WIKIDATA_141061677;
+pub(crate) use wikidata_141066107::WIKIDATA_141066107;
+pub(crate) use wikidata_141099637::WIKIDATA_141099637;
+pub(crate) use wikidata_141109107::WIKIDATA_141109107;
+pub(crate) use wikidata_141109140::WIKIDATA_141109140;
+pub(crate) use wikidata_141109156::WIKIDATA_141109156;
+pub(crate) use wikidata_141109182::WIKIDATA_141109182;
+pub(crate) use wikidata_141109188::WIKIDATA_141109188;
+pub(crate) use wikidata_141256485::WIKIDATA_141256485;
+pub(crate) use wikidata_141345899::WIKIDATA_141345899;
+pub(crate) use wikidata_141366504::WIKIDATA_141366504;
+pub(crate) use wikidata_141366564::WIKIDATA_141366564;
+pub(crate) use wikidata_141388049::WIKIDATA_141388049;
+pub(crate) use wikidata_141388607::WIKIDATA_141388607;
+pub(crate) use wikidata_141410173::WIKIDATA_141410173;
+pub(crate) use wikidata_141458993::WIKIDATA_141458993;
+pub(crate) use wikidata_141460438::WIKIDATA_141460438;
+pub(crate) use wikidata_141460541::WIKIDATA_141460541;
+pub(crate) use wikidata_141461241::WIKIDATA_141461241;
+pub(crate) use wikidata_141462264::WIKIDATA_141462264;
+pub(crate) use wikidata_141465118::WIKIDATA_141465118;
+pub(crate) use wikidata_141474996::WIKIDATA_141474996;
+pub(crate) use wikidata_141475115::WIKIDATA_141475115;
+pub(crate) use wikidata_141475212::WIKIDATA_141475212;
+pub(crate) use wikidata_141493757::WIKIDATA_141493757;
+pub(crate) use wikidata_141612034::WIKIDATA_141612034;
+pub(crate) use wikidata_141612930::WIKIDATA_141612930;
+pub(crate) use wikidata_141613075::WIKIDATA_141613075;
+pub(crate) use wikidata_141613216::WIKIDATA_141613216;
+pub(crate) use wikidata_141640713::WIKIDATA_141640713;
+pub(crate) use wikidata_141673217::WIKIDATA_141673217;
+pub(crate) use wikidata_141898239::WIKIDATA_141898239;
+pub(crate) use wikidata_141898240::WIKIDATA_141898240;
+pub(crate) use wikidata_141957807::WIKIDATA_141957807;
+pub(crate) use wikidata_141960340::WIKIDATA_141960340;
+pub(crate) use wikidata_141960342::WIKIDATA_141960342;
+pub(crate) use wikidata_141986250::WIKIDATA_141986250;
+pub(crate) use wikidata_141987095::WIKIDATA_141987095;
+pub(crate) use wikidata_142142248::WIKIDATA_142142248;
+pub(crate) use wikidata_142183271::WIKIDATA_142183271;
+pub(crate) use wikidata_142203371::WIKIDATA_142203371;
+pub(crate) use wikidata_142226855::WIKIDATA_142226855;
+pub(crate) use wikidata_142260548::WIKIDATA_142260548;
+pub(crate) use wikidata_142314280::WIKIDATA_142314280;
+pub(crate) use wikidata_142564625::WIKIDATA_142564625;
+pub(crate) use wikidata_142641617::WIKIDATA_142641617;
+pub(crate) use wikidata_142782183::WIKIDATA_142782183;
+pub(crate) use wikidata_143048445::WIKIDATA_143048445;
+pub(crate) use wikidata_143242460::WIKIDATA_143242460;
 
 #[doc(hidden)]
 pub const FILE_TYPES: &[&FileType] = &[
@@ -29167,6 +29279,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_1258721,
     &WIKIDATA_1260547,
     &WIKIDATA_1269709,
+    &WIKIDATA_1274191,
     &WIKIDATA_1294021,
     &WIKIDATA_1312725,
     &WIKIDATA_1315297,
@@ -29287,7 +29400,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_2451637,
     &WIKIDATA_2461500,
     &WIKIDATA_2609791,
-    &WIKIDATA_2623363,
     &WIKIDATA_2627217,
     &WIKIDATA_2658179,
     &WIKIDATA_2661480,
@@ -29550,6 +29662,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_9353810,
     &WIKIDATA_9368515,
     &WIKIDATA_10287816,
+    &WIKIDATA_10341092,
     &WIKIDATA_10352597,
     &WIKIDATA_10376670,
     &WIKIDATA_10387757,
@@ -29567,6 +29680,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_11222362,
     &WIKIDATA_11224899,
     &WIKIDATA_11231091,
+    &WIKIDATA_11239558,
     &WIKIDATA_11240153,
     &WIKIDATA_11240154,
     &WIKIDATA_11241282,
@@ -29596,6 +29710,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_16530692,
     &WIKIDATA_16683501,
     &WIKIDATA_16959607,
+    &WIKIDATA_16963246,
     &WIKIDATA_16965621,
     &WIKIDATA_16976440,
     &WIKIDATA_16996920,
@@ -29611,7 +29726,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_17138473,
     &WIKIDATA_17141186,
     &WIKIDATA_17144293,
-    &WIKIDATA_17149623,
     &WIKIDATA_17149857,
     &WIKIDATA_17164376,
     &WIKIDATA_17175739,
@@ -29662,6 +29776,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_25100386,
     &WIKIDATA_25101636,
     &WIKIDATA_25110402,
+    &WIKIDATA_25203000,
     &WIKIDATA_25305144,
     &WIKIDATA_25313036,
     &WIKIDATA_25339304,
@@ -30357,7 +30472,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_28058372,
     &WIKIDATA_28106114,
     &WIKIDATA_28106121,
-    &WIKIDATA_28106135,
     &WIKIDATA_28106149,
     &WIKIDATA_28106155,
     &WIKIDATA_28106166,
@@ -30431,6 +30545,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_28205653,
     &WIKIDATA_28205659,
     &WIKIDATA_28205661,
+    &WIKIDATA_28205665,
     &WIKIDATA_28205667,
     &WIKIDATA_28205670,
     &WIKIDATA_28205674,
@@ -30622,7 +30737,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_28206683,
     &WIKIDATA_28206695,
     &WIKIDATA_28206700,
-    &WIKIDATA_28206708,
     &WIKIDATA_28206714,
     &WIKIDATA_28206726,
     &WIKIDATA_28206733,
@@ -31072,7 +31186,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_28975915,
     &WIKIDATA_29000485,
     &WIKIDATA_29000498,
-    &WIKIDATA_29000499,
     &WIKIDATA_29000561,
     &WIKIDATA_29000565,
     &WIKIDATA_29000568,
@@ -31099,6 +31212,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_29000681,
     &WIKIDATA_29000684,
     &WIKIDATA_29000691,
+    &WIKIDATA_29000710,
     &WIKIDATA_29000711,
     &WIKIDATA_29000712,
     &WIKIDATA_29000715,
@@ -31364,7 +31478,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_34303434,
     &WIKIDATA_34303668,
     &WIKIDATA_34305098,
-    &WIKIDATA_34305425,
     &WIKIDATA_34305583,
     &WIKIDATA_34306495,
     &WIKIDATA_34306592,
@@ -31448,7 +31561,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_43989331,
     &WIKIDATA_43989854,
     &WIKIDATA_43992098,
-    &WIKIDATA_43992376,
     &WIKIDATA_44069213,
     &WIKIDATA_44069463,
     &WIKIDATA_44069766,
@@ -31458,6 +31570,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_44071250,
     &WIKIDATA_44071424,
     &WIKIDATA_44933672,
+    &WIKIDATA_44933965,
     &WIKIDATA_44934917,
     &WIKIDATA_44935116,
     &WIKIDATA_44935377,
@@ -31488,7 +31601,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_47012412,
     &WIKIDATA_47012425,
     &WIKIDATA_47012439,
-    &WIKIDATA_47012446,
     &WIKIDATA_47012486,
     &WIKIDATA_47012492,
     &WIKIDATA_47012501,
@@ -31945,7 +32057,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_55758993,
     &WIKIDATA_55832374,
     &WIKIDATA_56291707,
-    &WIKIDATA_56315514,
     &WIKIDATA_56653770,
     &WIKIDATA_56655440,
     &WIKIDATA_56827096,
@@ -32094,7 +32205,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_60886323,
     &WIKIDATA_60886472,
     &WIKIDATA_60887256,
-    &WIKIDATA_61047486,
     &WIKIDATA_61053201,
     &WIKIDATA_61053371,
     &WIKIDATA_61080677,
@@ -32387,7 +32497,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_70477993,
     &WIKIDATA_70892998,
     &WIKIDATA_71000970,
-    &WIKIDATA_71001254,
     &WIKIDATA_71178742,
     &WIKIDATA_71264063,
     &WIKIDATA_71264369,
@@ -40318,7 +40427,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_105864278,
     &WIKIDATA_105864281,
     &WIKIDATA_105864290,
-    &WIKIDATA_105864294,
     &WIKIDATA_105864296,
     &WIKIDATA_105864297,
     &WIKIDATA_105864300,
@@ -42171,6 +42279,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_119496138,
     &WIKIDATA_119519641,
     &WIKIDATA_119519667,
+    &WIKIDATA_119522752,
     &WIKIDATA_119574681,
     &WIKIDATA_119582504,
     &WIKIDATA_119781139,
@@ -42680,7 +42789,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_127380453,
     &WIKIDATA_127405566,
     &WIKIDATA_127411070,
-    &WIKIDATA_127427530,
     &WIKIDATA_127433402,
     &WIKIDATA_127514871,
     &WIKIDATA_127515018,
@@ -42835,7 +42943,6 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_130265836,
     &WIKIDATA_130266674,
     &WIKIDATA_130266833,
-    &WIKIDATA_130267688,
     &WIKIDATA_130271417,
     &WIKIDATA_130279787,
     &WIKIDATA_130280165,
@@ -43283,6 +43390,7 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_137440805,
     &WIKIDATA_137536492,
     &WIKIDATA_137556315,
+    &WIKIDATA_137643749,
     &WIKIDATA_137654239,
     &WIKIDATA_137703953,
     &WIKIDATA_137704964,
@@ -43375,4 +43483,64 @@ pub const FILE_TYPES: &[&FileType] = &[
     &WIKIDATA_140370703,
     &WIKIDATA_140447976,
     &WIKIDATA_140450058,
+    &WIKIDATA_140644225,
+    &WIKIDATA_140644421,
+    &WIKIDATA_140664529,
+    &WIKIDATA_140667082,
+    &WIKIDATA_140667625,
+    &WIKIDATA_140676832,
+    &WIKIDATA_140684412,
+    &WIKIDATA_140690163,
+    &WIKIDATA_140720834,
+    &WIKIDATA_140722248,
+    &WIKIDATA_140998286,
+    &WIKIDATA_141061677,
+    &WIKIDATA_141066107,
+    &WIKIDATA_141099637,
+    &WIKIDATA_141109107,
+    &WIKIDATA_141109140,
+    &WIKIDATA_141109156,
+    &WIKIDATA_141109182,
+    &WIKIDATA_141109188,
+    &WIKIDATA_141256485,
+    &WIKIDATA_141345899,
+    &WIKIDATA_141366504,
+    &WIKIDATA_141366564,
+    &WIKIDATA_141388049,
+    &WIKIDATA_141388607,
+    &WIKIDATA_141410173,
+    &WIKIDATA_141458993,
+    &WIKIDATA_141460438,
+    &WIKIDATA_141460541,
+    &WIKIDATA_141461241,
+    &WIKIDATA_141462264,
+    &WIKIDATA_141465118,
+    &WIKIDATA_141474996,
+    &WIKIDATA_141475115,
+    &WIKIDATA_141475212,
+    &WIKIDATA_141493757,
+    &WIKIDATA_141612034,
+    &WIKIDATA_141612930,
+    &WIKIDATA_141613075,
+    &WIKIDATA_141613216,
+    &WIKIDATA_141640713,
+    &WIKIDATA_141673217,
+    &WIKIDATA_141898239,
+    &WIKIDATA_141898240,
+    &WIKIDATA_141957807,
+    &WIKIDATA_141960340,
+    &WIKIDATA_141960342,
+    &WIKIDATA_141986250,
+    &WIKIDATA_141987095,
+    &WIKIDATA_142142248,
+    &WIKIDATA_142183271,
+    &WIKIDATA_142203371,
+    &WIKIDATA_142226855,
+    &WIKIDATA_142260548,
+    &WIKIDATA_142314280,
+    &WIKIDATA_142564625,
+    &WIKIDATA_142641617,
+    &WIKIDATA_142782183,
+    &WIKIDATA_143048445,
+    &WIKIDATA_143242460,
 ];

@@ -6,7 +6,7 @@ pub(crate) const WIKIDATA_260180: FileType = FileType {
         id: 260_180,
         source_type: SourceType::Wikidata,
         name: "Q260180",
-        extensions: &["otc", "otf", "ttc", "ttf"],
+        extensions: &["ttf"],
         media_types: &["font/otf"],
         signatures: &[Signature {
             byte_sequences: &[ByteSequence {

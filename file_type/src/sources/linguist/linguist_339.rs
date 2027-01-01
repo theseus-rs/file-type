@@ -5,7 +5,7 @@ pub(crate) const LINGUIST_339: FileType = FileType {
     file_format: &FileFormat {
         id: 339,
         source_type: SourceType::Linguist,
-        name: "SaltStack",
+        name: "Salt",
         extensions: &["sls"],
         media_types: &["text/x-yaml"],
         signatures: &[],

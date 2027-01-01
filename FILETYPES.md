@@ -1,4 +1,4 @@
-# File Types (18369)
+# File Types (18562)
 
 | Source | Id | Name | Extensions | Media Types |
 | ---- | ---- | ---- | ----------- | ---------- |
@@ -18,13 +18,13 @@
 | Wikidata | 32061 | XSL | xsl, xslt | application/xslt+xml |
 | Wikidata | 32110 | XSLT | xsl, xslt | application/xslt+xml, text/xsl |
 | Wikidata | 42332 | PDF | pdf | application/pdf |
-| Wikidata | 42591 | Q42591 | mp3 | audio/mpeg |
+| Wikidata | 42591 | MP3 Audio | mp3 | audio/mpeg |
 | Wikidata | 43664 | High Efficiency Video Coding |  | video/H265 |
 | Wikidata | 44044 | N-Triples | nt | application/n-triples |
 | Wikidata | 45432 | RSS | rss, xml | application/rss+xml |
 | Wikidata | 46441 | Cascading Style Sheets | css | text/css |
 | Wikidata | 48940 | RDF/XML | rdf | application/rdf+xml |
-| Wikidata | 79587 | paul et maelia couple goal | kkk, kml | application/vnd.google-earth.kml+xml, application/vnd.google-earth.kmz |
+| Wikidata | 79587 | Keyhole Markup Language | kml, kmz | application/vnd.google-earth.kml+xml, application/vnd.google-earth.kmz |
 | Wikidata | 86920 | text file | text, txt | text/plain |
 | Wikidata | 114409 | Turtle | ttl | text/turtle |
 | Wikidata | 126685 | Call Control eXtensible Markup Language | ccxml | application/ccxml+xml |
@@ -54,7 +54,7 @@
 | Wikidata | 219983 | Zoo | zoo | application/x-zoo |
 | Wikidata | 223535 | Matroska | mk3d, mka, mks, mkv | application/x-matroska |
 | Wikidata | 258778 | Extensible Application Markup Language | xaml | application/xaml+xml |
-| Wikidata | 260180 | Q260180 | otc, otf, ttc, ttf | font/otf |
+| Wikidata | 260180 | Q260180 | ttf | font/otf |
 | Wikidata | 261907 | eXperimental Computing Facility | xcf | image/x-xcf, image/xcf |
 | Wikidata | 264627 | Glulx | blb, blorb, gblorb, glb, ulx | application/x-glulx |
 | Wikidata | 267956 | Q267956 | atom | application/atom+xml |
@@ -107,7 +107,7 @@
 | Wikidata | 474112 | JHTML | jhtml | java-internal/java-html |
 | Wikidata | 475488 | Q475488 | epub | application/epub+zip |
 | Wikidata | 478705 | proxy auto-config | pac | application/x-javascript-config, application/x-ns-proxy-autoconfig |
-| Wikidata | 479833 | batch file | bat, btm, cmd | application/x-bat |
+| Wikidata | 479833 | batch file | apk | application/x-bat |
 | Wikidata | 507339 | Web Application Description Language | wadl |  |
 | Wikidata | 524090 | MT9 | mt9 |  |
 | Wikidata | 535473 | PCX file format family | pcc, pcx | image/vnd.zbrush.pcx |
@@ -253,6 +253,7 @@
 | Wikidata | 1258721 | NFO | nfo | text/x-nfo |
 | Wikidata | 1260547 | LyRiCs | lrc |  |
 | Wikidata | 1269709 | PHP Archive | phar |  |
+| Wikidata | 1274191 | INTERLIS | ili, itf, xtf | text/plain, text/xml |
 | Wikidata | 1294021 | OpenSearch |  | application/opensearchdescription+xml |
 | Wikidata | 1312725 | local shared object | sol |  |
 | Wikidata | 1315297 | QuickTime VR | qtvr | video/quicktime |
@@ -346,7 +347,7 @@
 | Wikidata | 2043942 | Portable Document Format for Engineering | pdf | application/pdf |
 | Wikidata | 2044200 | PICT | pct, pict | image/x-pict |
 | Wikidata | 2099055 | Playstation Patch File | ppf |  |
-| Wikidata | 2104918 | Portable Sound Format | minipsf, psf, psflib |  |
+| Wikidata | 2104918 | Portable Sound Format | minipsf, psf, psflib | application/octet-stream |
 | Wikidata | 2109446 | Dialogic ADPCM | vox |  |
 | Wikidata | 2119595 | Wavefront .obj file | object | model/obj, text/plain |
 | Wikidata | 2119856 | Wireless Application Protocol Bitmap Format | wbmp | image/vnd.wap.wbmp |
@@ -361,7 +362,7 @@
 | Wikidata | 2297620 | Software Package Data Exchange |  | application/spdx+json, text/spdx |
 | Wikidata | 2303036 | WWF, unprintable PDF | wwf |  |
 | Wikidata | 2304584 | Windows Imaging Format | rwm, swm, wim | application/x-ms-wim |
-| Wikidata | 2307314 | Direct Access Archive | daa |  |
+| Wikidata | 2307314 | Direct Access Archive | daa | application/x-daa |
 | Wikidata | 2313301 | SpreadsheetML | xml |  |
 | Wikidata | 2328734 | JISP | jisp | application/vnd.jisp |
 | Wikidata | 2332937 | Windows Media Player Playlist | wpl | application/vnd.ms-wpl |
@@ -373,7 +374,6 @@
 | Wikidata | 2451637 | torrent file | torrent | application/x-bittorrent |
 | Wikidata | 2461500 | iOS application archive | ipa |  |
 | Wikidata | 2609791 | Blu-ray Disc Audio-Video MPEG-2 Transport Stream container file format | MTS, m2ts | video/MP2T |
-| Wikidata | 2623363 | ANSI art | ans | text/x-ansi |
 | Wikidata | 2627217 | Mach-O | bundle, dylib, o |  |
 | Wikidata | 2658179 | Virtual Machine Disk | vmdk | application/x-virtualbox-vmdk, application/x-vmdk-disk |
 | Wikidata | 2661480 | Q2661480 | bson | application/bson |
@@ -397,7 +397,7 @@
 | Wikidata | 3063041 | Filmbox | fbx | application/octet-stream |
 | Wikidata | 3077345 | Polygon File Format | ply | application/octet-stream |
 | Wikidata | 3091333 | Flash XML Graphics |  | text/xml |
-| Wikidata | 3146723 | Raw disk image | img | application/vnd.efi.img |
+| Wikidata | 3146723 | raw disk image | img | application/vnd.efi.img |
 | Wikidata | 3176050 | SubStation Alpha | ass, ssa |  |
 | Wikidata | 3217181 | Emotion Markup Language |  | application/emotionml+xml |
 | Wikidata | 3256475 | Tiny Tafel | tt | text/plain |
@@ -420,7 +420,7 @@
 | Wikidata | 3513566 | tab-separated values | tab, tsv | text/tab-separated-values |
 | Wikidata | 3547199 | UHARC archive | uha | application/x-uha-compressed |
 | Wikidata | 3551300 | Universal Subtitle Format | xml |  |
-| Wikidata | 3552930 | VGM | vgm, vgz | application/octet-stream |
+| Wikidata | 3552930 | Q3552930 | vgm, vgm7z, vgz | application/octet-stream |
 | Wikidata | 3555199 | VEG | veg | application/octet-stream |
 | Wikidata | 3563777 | MicroDVD | sub | text/plain |
 | Wikidata | 3564764 | Word Perfect Graphic 1.0 | wpg | application/x-wpg |
@@ -620,7 +620,7 @@
 | Wikidata | 7978630 | Webarchive | webarchive | application/x-webarchive |
 | Wikidata | 8024450 | Windows Script File | wsf | text/xml |
 | Wikidata | 8041702 | eXtended Binary | xb |  |
-| Wikidata | 8041715 | XCOFF | o |  |
+| Wikidata | 8041715 | XCoff | o |  |
 | Wikidata | 8041961 | eXtensible Graph Markup and Modeling Language | XGMML |  |
 | Wikidata | 8042305 | Extensible Music Format | xmf | audio/mobile-xmf, audio/vnd.nokia.mobile-xmf |
 | Wikidata | 8042316 | XML Data Package | xdp | application/vnd.adobe.xdp+xml |
@@ -636,6 +636,7 @@
 | Wikidata | 9353810 | Oracle Database Trace File | trc |  |
 | Wikidata | 9368515 | MFS | mfs |  |
 | Wikidata | 10287816 | GZIP | gz, gzip, tgz | application/gzip |
+| Wikidata | 10341092 | OpenFlight |  | model/flt |
 | Wikidata | 10352597 | 602Text Document | 602 | application/octet-stream |
 | Wikidata | 10376670 | tar.bz2 | tar.bz2 |  |
 | Wikidata | 10387757 | Universal Image Format | uif |  |
@@ -653,6 +654,7 @@
 | Wikidata | 11222362 | HD Photo | wdp | image/vnd.ms-photo |
 | Wikidata | 11224899 | ish | ish |  |
 | Wikidata | 11231091 | MASL | Msl |  |
+| Wikidata | 11239558 | Pi | pi | application/octet-stream |
 | Wikidata | 11240153 | Q0 Bitmap | q0, rgb |  |
 | Wikidata | 11240154 | XLD4 Q4 | q4 |  |
 | Wikidata | 11241282 | RPM | rpm | application/x-redhat-package-manager, application/x-rpm |
@@ -682,6 +684,7 @@
 | Wikidata | 16530692 | BED | bed | text/plain |
 | Wikidata | 16683501 | OpenXML Spreadsheet Macro-Enabled | xlsm | application/vnd.ms-excel.sheet.macroEnabled.12 |
 | Wikidata | 16959607 | MBM | mbm | application/octet-stream, image/x-epoc-mbm |
+| Wikidata | 16963246 | Inside Outside Beginning | txt |  |
 | Wikidata | 16965621 | Video Image Communication And Retrieval | img, vic, vicar | image/vicar |
 | Wikidata | 16976440 | Segmented Hyper Graphics | shg | application/octet-stream |
 | Wikidata | 16996920 | Windows Setup Information File | inf | application/inf, application/x-setupscript, application/x-wine-extension-inf, text/x-inf |
@@ -696,8 +699,7 @@
 | Wikidata | 17092932 | Q17092932 | jpeg, jpg |  |
 | Wikidata | 17138473 | Sun Raster | im1, im24, im32, im8, ras, rast, rs, scr, sr, sun | image/x-sun-raster |
 | Wikidata | 17141186 | Microsoft Help 2 | hxs |  |
-| Wikidata | 17144293 | UBJSON | ubj | application/ubjson |
-| Wikidata | 17149623 | OpenFlight |  | model/flt |
+| Wikidata | 17144293 | Q17144293 | ubj | application/ubjson |
 | Wikidata | 17149857 | zone file | zone | text/dns |
 | Wikidata | 17164376 | Scalable Vector Graphics Compressed | svgz | image/svg+xml |
 | Wikidata | 17175739 | comic book archive, RAR container | cbr | application/vnd.comicbook-rar |
@@ -741,13 +743,14 @@
 | Wikidata | 22908624 | GeoPackage | gpkg | application/geopackage+sqlite3, application/octet-stream |
 | Wikidata | 23014810 | chr | chr |  |
 | Wikidata | 24073549 | SFZ | sfz |  |
-| Wikidata | 24907733 | High Efficiency Image File Format | heic, heif | image/heic, image/heic-sequence, image/heif, image/heif-sequence |
+| Wikidata | 24907733 | High Efficiency Image File Format | heif, heifs | image/heic-sequence, image/heif, image/heif-sequence |
 | Wikidata | 25038455 | Advanced Scientific Data Format |  | application/octet-stream |
 | Wikidata | 25098907 | PC Screen Font | psf, psfu | application/x-font-linux-psf |
 | Wikidata | 25099931 | Scratch Project SB2 | sb2 |  |
 | Wikidata | 25100386 | NeXML | nexml |  |
 | Wikidata | 25101636 | IVUE | ivue |  |
 | Wikidata | 25110402 | Personal Filing Cabinet | pfc |  |
+| Wikidata | 25203000 | .sch | sch, scm, ss | application/x-scheme, text/x-scheme |
 | Wikidata | 25305144 | ShrinkIt | shk |  |
 | Wikidata | 25313036 | Extensible Data Notation | edn |  |
 | Wikidata | 25339304 | Timed Text Markup Language | dxfp, ttml, xml | application/ttml+xml |
@@ -1439,11 +1442,10 @@
 | Wikidata | 28052851 | RePub | epub | application/epub+zip |
 | Wikidata | 28052884 | RRDC | rdc |  |
 | Wikidata | 28055391 | Printfox bitmap | bin, bs, gb, pg |  |
-| Wikidata | 28057842 | Axon Raw Format | arf |  |
+| Wikidata | 28057842 | Axon Raw Format | arf | application/octet-stream |
 | Wikidata | 28058372 | IFF-FAXX | faxx | image/x-faxx |
 | Wikidata | 28106114 | GRASP font | fnt, set |  |
 | Wikidata | 28106121 | PXM | pxm | application/octet-stream |
-| Wikidata | 28106135 | Pi | pi | application/octet-stream |
 | Wikidata | 28106149 | PIC | pic |  |
 | Wikidata | 28106155 | PIC2 | p2 | application/octet-stream |
 | Wikidata | 28106166 | Psion PIC | pic |  |
@@ -1517,6 +1519,7 @@
 | Wikidata | 28205653 | Abekas YUV | yuv |  |
 | Wikidata | 28205659 | Ability Office PhotoPaint | apx | application/octet-stream |
 | Wikidata | 28205661 | Acorn Sprite | acorn | image/x-riscos-sprite |
+| Wikidata | 28205665 | AIPD | aipd | application/octet-stream |
 | Wikidata | 28205667 | Public Key Cryptography Standard 10 | csr, p10, pem | application/pkcs10 |
 | Wikidata | 28205670 | Alias PIX | als, img, pix | image/x-alias-pix |
 | Wikidata | 28205674 | Alpha Microsystems BMP | bmp | application/octet-stream |
@@ -1708,7 +1711,6 @@
 | Wikidata | 28206683 | Portable Graymap, text variant | pgm, pnm | image/x-portable-anymap, image/x-portable-graymap |
 | Wikidata | 28206695 | Portable Graymap, binary variant | pgm, pnm | image/x-portable-anymap, image/x-portable-graymap |
 | Wikidata | 28206700 | Portable Pixmap, text variant | pnm, ppm | image/x-portable-anymap, image/x-portable-pixmap |
-| Wikidata | 28206708 | Portable Pixmap, binary variant | pnm, ppm | image/x-portable-anymap, image/x-portable-pixmap |
 | Wikidata | 28206714 | Portable Anymap | pnm | image/x-portable-anymap |
 | Wikidata | 28206726 | Portable Arbitrary Map | pam | image/x-portable-arbitrarymap |
 | Wikidata | 28206733 | Newsroom | nsr |  |
@@ -1876,7 +1878,7 @@
 | Wikidata | 28455556 | CBOR | cbor | application/cbor |
 | Wikidata | 28517914 | Sony SR2 | sr2 | image/x-sony-sr2 |
 | Wikidata | 28530466 | HyperChem Input File | hin |  |
-| Wikidata | 28530510 | Structure-data file | sdf | chemical/x-mdl-sdfile |
+| Wikidata | 28530510 | Structure-data file | sd, sdf | chemical/x-mdl-sdfile |
 | Wikidata | 28532079 | Alchemy Format | alc | chemical/x-alchemy |
 | Wikidata | 28532082 | CAChe MolStruct | cac, cache | chemical/x-cache |
 | Wikidata | 28551228 | Adobe Action File | atn | application/x-photoshop |
@@ -2158,7 +2160,6 @@
 | Wikidata | 28975915 | ZPR | zpr |  |
 | Wikidata | 29000485 | 010 Editor Binary Template | bt |  |
 | Wikidata | 29000498 | OrCAD library | lib |  |
-| Wikidata | 29000499 | OrCAD schematic | sch |  |
 | Wikidata | 29000561 | Kryoflux Stream | raw |  |
 | Wikidata | 29000565 | SuperCard Pro dump | scp | application/octet-stream |
 | Wikidata | 29000568 | Tacx Fortius | caf, imf, mrlv, pgmf, rlv |  |
@@ -2185,6 +2186,7 @@
 | Wikidata | 29000681 | quick3D object file | q3o | application/octet-stream |
 | Wikidata | 29000684 | quick3D scene file | q3s | application/octet-stream |
 | Wikidata | 29000691 | RayShade Scene Format | ray |  |
+| Wikidata | 29000710 | Triangular Irregular Network | tin |  |
 | Wikidata | 29000711 | TM | tm |  |
 | Wikidata | 29000712 | TecPlot ASCII | tp |  |
 | Wikidata | 29000715 | Unreal model data file | 3d |  |
@@ -2324,7 +2326,7 @@
 | Wikidata | 29651319 | PixieScript | pxs |  |
 | Wikidata | 29651336 | PmDraw | pmd | application/octet-stream |
 | Wikidata | 29876949 | Clustal W | aln | text/plain |
-| Wikidata | 29896310 | ABIF | ab1 |  |
+| Wikidata | 29896310 | Q29896310 | ab1, abif |  |
 | Wikidata | 29896356 | EMBL file format | embl | text/plain |
 | Wikidata | 29904449 | Psion Series 3 Word | wrd | application/octet-stream |
 | Wikidata | 29904450 | Presentation Manager Metafile | met |  |
@@ -2450,7 +2452,6 @@
 | Wikidata | 34303434 | SYSDOOM script | doom |  |
 | Wikidata | 34303668 | Syntactically Awesome StyleSheet | sass | text/x-sass |
 | Wikidata | 34305098 | Sassy Cascading Style Sheets | scss | text/x-scss |
-| Wikidata | 34305425 | Scheme script | sch, scm, ss | application/x-scheme, text/x-scheme |
 | Wikidata | 34305583 | Racket script | rkt, rktd, rktl | application/x-racket, text/x-racket |
 | Wikidata | 34306495 | Scifer archive | sen |  |
 | Wikidata | 34306592 | Scifer archive binary header | ba |  |
@@ -2534,7 +2535,6 @@
 | Wikidata | 43989331 | Quicken Data Format | qdf |  |
 | Wikidata | 43989854 | ATCO-CIF | cif |  |
 | Wikidata | 43992098 | Extensible Metadata Platform Packet | xmp |  |
-| Wikidata | 43992376 | ABIF file format | abif |  |
 | Wikidata | 44069213 | STATA Data File Format, version 104 | dta | application/octet-stream |
 | Wikidata | 44069463 | STATA Data File Format, version 105 | dta | application/octet-stream |
 | Wikidata | 44069766 | STATA Data File Format, version 110 | dta | application/octet-stream |
@@ -2543,7 +2543,8 @@
 | Wikidata | 44070571 | STATA Data File Format, version 114 | dta | application/octet-stream |
 | Wikidata | 44071250 | STATA Data File Format, version 115 | dta | application/octet-stream |
 | Wikidata | 44071424 | STATA Data File Format, version 117 | dta | application/octet-stream |
-| Wikidata | 44933672 | dBASE IV file format | dbf |  |
+| Wikidata | 44933672 | dBASE IV file format | dbf | application/dbase |
+| Wikidata | 44933965 | dBASE II file format | dbf |  |
 | Wikidata | 44934917 | Macintosh Text File |  | text/plain |
 | Wikidata | 44935116 | MS-DOS text file |  | text/plain |
 | Wikidata | 44935377 | Microsoft Excel Template 97-2003 | xlt |  |
@@ -2574,7 +2575,6 @@
 | Wikidata | 47012412 | FoxPro Memo file format | fpt, frt, pjt, vct |  |
 | Wikidata | 47012425 | Microsoft Visual FoxPro Table file format | dbx |  |
 | Wikidata | 47012439 | Microsoft Works Document file format | bps |  |
-| Wikidata | 47012446 | Microstation CAD Drawing file format | dgn |  |
 | Wikidata | 47012486 | MultiMate Text File | dox, fnx, pat |  |
 | Wikidata | 47012492 | Nota Bene Text file format | nb |  |
 | Wikidata | 47012501 | OmniPage Pro Document file format | met, opd |  |
@@ -3031,7 +3031,6 @@
 | Wikidata | 55758993 | Microsoft Program Database file format, version 7 | pdb |  |
 | Wikidata | 55832374 | Event Trace Log file format | etl | application/x-ms-etl |
 | Wikidata | 56291707 | Common Workflow Language | cwl | application/cwl, application/cwl+json |
-| Wikidata | 56315514 | UML diagram | uml |  |
 | Wikidata | 56653770 | Final Cut Pro Project | fcp |  |
 | Wikidata | 56655440 | HDT | hdt | application/vnd.hdt |
 | Wikidata | 56827096 | Web Assembly Binary Format | wasm | application/octet-stream, application/wasm |
@@ -3174,13 +3173,12 @@
 | Wikidata | 60767426 | Apache ORC | orc |  |
 | Wikidata | 60776453 | JPEG XS |  | image/jxs, image/jxsc, image/jxsi, image/jxss, video/jxsv |
 | Wikidata | 60806040 | Microsoft Excel 3.0 Worksheet (xls) | xls |  |
-| Wikidata | 60806257 | Microsoft Excel 4.0 Worksheet (xls) | xls |  |
+| Wikidata | 60806257 | Microsoft Excel 4.0 Worksheet (xls) | xls | application/vnd.ms-excel |
 | Wikidata | 60873199 | Excel 95 Workbook | xls |  |
 | Wikidata | 60886160 | Microsoft Excel 97 Workbook | xls, xlw |  |
 | Wikidata | 60886323 | Microsoft Excel 2000-2003 Workbook | xls, xlw |  |
 | Wikidata | 60886472 | Drawing Interchange File Format (ASCII), version 1 | dxf | image/vnd.dxf |
 | Wikidata | 60887256 | Drawing Interchange File Format (ASCII), version 1.1 | dxf | image/vnd.dxf |
-| Wikidata | 61047486 | Biological Expression Language | bel | text/plain |
 | Wikidata | 61053201 | Drawing Interchange File Format (ASCII), version 1.3 | dxf | image/vnd.dxf |
 | Wikidata | 61053371 | Drawing Interchange File Format (ASCII), version 1.4 | dxf | image/vnd.dxf |
 | Wikidata | 61080677 | HDF5 | h5, hdf, hdf5, he5 | application/vnd.hdfgroup.hdf5 |
@@ -3473,7 +3471,6 @@
 | Wikidata | 70477993 | LabSpec spectrometer | spc | application/octet-stream |
 | Wikidata | 70892998 | Altera Graphic Design File | gdf | application/octet-stream |
 | Wikidata | 71000970 | OmniGraffle Drawing | graffle |  |
-| Wikidata | 71001254 | Gameboy Sound Format | gsf, gsflib, minigsf |  |
 | Wikidata | 71178742 | PIPE2 file format | xml |  |
 | Wikidata | 71264063 | Hauptwerk copy-protected samples format | hbw | application/octet-stream |
 | Wikidata | 71264369 | Hippel COmpressed SOng module | hipc |  |
@@ -3809,7 +3806,7 @@
 | Wikidata | 95733139 | RealAudio version 3 | ra | audio/vnd.rn-realaudio |
 | Wikidata | 95733178 | RealAudio version 4 | ra |  |
 | Wikidata | 95733736 | RealAudio Metafile | ram | audio/vnd.rn-realaudio, audio/x-pn-realaudio |
-| Wikidata | 95985268 | Affymetrix CEL file format | cel | text/plain |
+| Wikidata | 95985268 | Affymetrix CEL file format version 3 | cel | text/plain |
 | Wikidata | 95985299 | Affymetrix CDF file format | cdf |  |
 | Wikidata | 95985389 | Affymetrix CHP file format | chp |  |
 | Wikidata | 95985447 | Affymetrix GIN file format | gin |  |
@@ -3941,7 +3938,7 @@
 | Wikidata | 104903124 | Web Archive Collection Zipped | wacz | application/x-wacz |
 | Wikidata | 105047785 | Binary Color Format | bcf |  |
 | Wikidata | 105099750 | .ipynb | ipynb | application/x-ipynb+json |
-| Wikidata | 105582538 | JavaScript modules | mjs |  |
+| Wikidata | 105582538 | JavaScript modules | mjs | text/html |
 | Wikidata | 105592581 | TuxGuitar | tg | application/octet-stream |
 | Wikidata | 105592678 | Guitar Pro 3 tablature | gp3 |  |
 | Wikidata | 105592679 | Guitar Pro 5 tablature | gp5 |  |
@@ -6654,7 +6651,7 @@
 | Wikidata | 105854668 | DJarc compressed archive | dja | application/octet-stream |
 | Wikidata | 105854669 | audfprint hash | afpt | application/octet-stream |
 | Wikidata | 105854674 | Alan v3 Compiled adventure | a3c | application/octet-stream |
-| Wikidata | 105854676 | Quake archive | pak |  |
+| Wikidata | 105854676 | Quake archive | pak | application/octet-stream |
 | Wikidata | 105854679 | ArcPad Stylesheet | aps | text/xml |
 | Wikidata | 105854686 | Aero Studio song | aero | application/octet-stream |
 | Wikidata | 105854688 | Adventure Game Toolkit game package | zip |  |
@@ -7067,13 +7064,13 @@
 | Wikidata | 105855346 | Foobar 2000 Columns UI settings | fcs |  |
 | Wikidata | 105855347 | form-Z compiled script | fsb | application/octet-stream |
 | Wikidata | 105855348 | Forge File System game data archive (v1.0) | ffs | application/octet-stream |
-| Wikidata | 105855349 | Flatpack Repo | flatpakrepo | text/plain |
+| Wikidata | 105855349 | Flatpak Repo | flatpakrepo | text/plain |
 | Wikidata | 105855350 | Sony FlashTool Firmware | ftf | application/octet-stream |
 | Wikidata | 105855351 | File Imploder compressed data (clone 2) |  | application/octet-stream |
 | Wikidata | 105855352 | VFONT Font | fnt | application/octet-stream |
 | Wikidata | 105855353 | Fiasco Database: print report definitions | fpr |  |
 | Wikidata | 105855355 | Family Tree Legends data | ftl |  |
-| Wikidata | 105855357 | Flatpack Reference (with rem) | flatpakref |  |
+| Wikidata | 105855357 | Flatpak Reference (with rem) | flatpakref |  |
 | Wikidata | 105855358 | Bleach game data archive | fpk | application/octet-stream |
 | Wikidata | 105855360 | Cumulate Draw's editable FMD format | fmd |  |
 | Wikidata | 105855362 | IKEA Kitchen Planner Document | fpf |  |
@@ -7117,7 +7114,7 @@
 | Wikidata | 105855421 | FinalBuilder Project (v4) / Automise Project (v1) | atp, fbp4 | text/xml |
 | Wikidata | 105855422 | Thrustmaster TARGET profile | fcf | text/xml |
 | Wikidata | 105855423 | AVG Antivirus Vault file | fil |  |
-| Wikidata | 105855425 | Flatpack Reference | flatpakref | application/vnd.flatpak.ref |
+| Wikidata | 105855425 | Flatpak Reference | flatpakref | application/vnd.flatpak.ref |
 | Wikidata | 105855426 | Frinika project | frinika | application/octet-stream |
 | Wikidata | 105855427 | Fast Find document List | ffl |  |
 | Wikidata | 105855429 | Gherkin Feature | feature | text/plain, text/x-gherkin |
@@ -8877,7 +8874,7 @@
 | Wikidata | 105857637 | PC-Fullbak volume disk image | dsk | application/octet-stream |
 | Wikidata | 105857638 | Art Icons Pro - IconProject | icpr |  |
 | Wikidata | 105857639 | CopyTape intermediate data format | img | application/octet-stream |
-| Wikidata | 105857640 | GNU Info document | info |  |
+| Wikidata | 105857640 | GNU Info document | info | application/x-info |
 | Wikidata | 105857641 | Borland C++ Project definition | ide |  |
 | Wikidata | 105857642 | Grand Theft Auto: San Andreas game data archive | img | application/octet-stream |
 | Wikidata | 105857643 | CP Backup disk image | dsk, img | application/octet-stream |
@@ -10782,7 +10779,7 @@
 | Wikidata | 105861622 | LaserDRW drawing | lyz | application/octet-stream |
 | Wikidata | 105861629 | Micro Focus COBOL Library | lbr | application/octet-stream |
 | Wikidata | 105861634 | Linux Software Map entry (v2) | lsm | text/plain |
-| Wikidata | 105861637 | LUKS encrypted |  |  |
+| Wikidata | 105861637 | LUKS encrypted volume |  |  |
 | Wikidata | 105861645 | Lego Digital Designer data | lif | application/octet-stream |
 | Wikidata | 105861649 | Logic Pro X project | logic, logicx | application/octet-stream |
 | Wikidata | 105861653 | CP/M-86 library | l86 | application/octet-stream |
@@ -11387,7 +11384,7 @@
 | Wikidata | 105864186 | PCB 3.0 Binary file | pcb |  |
 | Wikidata | 105864192 | Microsoft PhoneBook (UTF-8) | pbk | text/plain |
 | Wikidata | 105864196 | Test Drive PC shapes game data | pes | application/octet-stream |
-| Wikidata | 105864206 | PGP message | asc, pgp, txt | text/plain |
+| Wikidata | 105864206 | PGP message | asc, pgp, sig | application/pgp-encrypted, application/pgp-keys, application/pgp-signature |
 | Wikidata | 105864209 | Panasonic SD Voice Editor file | plm |  |
 | Wikidata | 105864216 | Professional Music Driver P86 samples pack | p86 | application/octet-stream |
 | Wikidata | 105864225 | PIM Backup | pib | application/octet-stream |
@@ -11404,7 +11401,6 @@
 | Wikidata | 105864278 | World Construction Set Project | proj | text/plain |
 | Wikidata | 105864281 | The Print Shop Deluxe Banner | pdb | application/octet-stream |
 | Wikidata | 105864290 | Novalogic game data archive (PFF3) | pff | application/octet-stream |
-| Wikidata | 105864294 | PSF Playstation Sound Format rip | psf, psflib | application/octet-stream |
 | Wikidata | 105864296 | Picozu Image (v1.0.0) | pzi | text/json |
 | Wikidata | 105864297 | Pro/ENGINEER drawing file | drw |  |
 | Wikidata | 105864300 | Turtle Beach Pinnacle Bank File | pbf | application/octet-stream |
@@ -12866,7 +12862,7 @@
 | Wikidata | 113578334 | Music Maker Arrangement File | mmm |  |
 | Wikidata | 113578349 | MAGIX Video File | mxv |  |
 | Wikidata | 113578632 | MAGIX photo album | alb |  |
-| Wikidata | 113579493 | Justfile | just, justfile |  |
+| Wikidata | 113579493 | Q113579493 | just, justfile |  |
 | Wikidata | 113584320 | Viscosity file | vsc |  |
 | Wikidata | 113584996 | VideoFactory Project File | vf |  |
 | Wikidata | 113621480 | LoadRunner Analysis file | lra |  |
@@ -12927,7 +12923,7 @@
 | Wikidata | 114237015 | Dialog Script | dlg |  |
 | Wikidata | 114237069 | Visual C++ Definition format | def |  |
 | Wikidata | 114237297 | Visual C++ Project file | mak |  |
-| Wikidata | 114238104 | Netscape packetized audio | la, lma |  |
+| Wikidata | 114238104 | Netscape packetized audio | la, lma | audio/x-nspaudio |
 | Wikidata | 114238261 | Streaming Audio Metafile | lam |  |
 | Wikidata | 114455376 | Apache Avro Schema file format | avsc |  |
 | Wikidata | 114455550 | Apache Avro IDL Data | avdl |  |
@@ -13062,7 +13058,7 @@
 | Wikidata | 117035605 | VRML geography data | geo |  |
 | Wikidata | 117035677 | TurboCAD for Windows Metafile | wmf |  |
 | Wikidata | 117035683 | FloorPlan file | bmf |  |
-| Wikidata | 117104232 | Picture it! Publishing File | php |  |
+| Wikidata | 117104232 | Microsoft Picture It! | mix | image/vnd.mix |
 | Wikidata | 117155307 | Picture It! PNG Plus | png |  |
 | Wikidata | 117156375 | Pyro data disc project file | cwd |  |
 | Wikidata | 117156378 | Pyro audio CD project | cwa |  |
@@ -13075,7 +13071,7 @@
 | Wikidata | 117222357 | AutoCAD Drawing, version 12 | dwg | image/vnd.dwg |
 | Wikidata | 117223274 | LDB File | ldb |  |
 | Wikidata | 117224387 | TurboCAD for DOS 3.0 file | tcd |  |
-| Wikidata | 117230205 | PostScript file | ps |  |
+| Wikidata | 117230205 | PostScript file | ps | application/postscript |
 | Wikidata | 117234171 | TurboCAD for Windows 3D Model File | mdi |  |
 | Wikidata | 117259797 | TurboCAD 3D Model file | mdl |  |
 | Wikidata | 117276362 | Ultimate Business Planner File | bp1 |  |
@@ -13257,6 +13253,7 @@
 | Wikidata | 119496138 | WinFax format | wfx |  |
 | Wikidata | 119519641 | Windows Spelling Dictionary Identifier | dub |  |
 | Wikidata | 119519667 | DubIt Project | dub |  |
+| Wikidata | 119522752 | High Efficiency Image Coding | heic | image/heic |
 | Wikidata | 119574681 | Kid Pix File | kpx |  |
 | Wikidata | 119582504 | EMLX | emlx |  |
 | Wikidata | 119781139 | Street Atlas USA File | saf |  |
@@ -13540,7 +13537,7 @@
 | Wikidata | 123693374 | Pascal unit file | pas |  |
 | Wikidata | 123693494 | Module Definition file | def |  |
 | Wikidata | 124080600 | Citation Style Language JSON | json | application/json, application/vnd.citationstyles.csl+json |
-| Wikidata | 124097900 | .txt file | txt | text/plain |
+| Wikidata | 124097900 | Q124097900 | txt | text/plain |
 | Wikidata | 124158014 | Drawing Interchange File Format (ASCII), version 2007-2008-2009 | dxf | image/vnd.dxf |
 | Wikidata | 124429367 | Pyramix Media File | pmf |  |
 | Wikidata | 124622467 | TEI/XML | odd, xml | application/tei+xml |
@@ -13766,7 +13763,6 @@
 | Wikidata | 127380453 | Vulnerability Exploitability eXchange file | vex |  |
 | Wikidata | 127405566 | Julia source code file | jl | application/x-julia, text/x-julia |
 | Wikidata | 127411070 | Nim source code file | nim, nimrod | text/x-nim |
-| Wikidata | 127427530 | GGUF | gguf |  |
 | Wikidata | 127433402 | Smalltalk Source Code | st | text/x-smalltalk |
 | Wikidata | 127514871 | Text2tags file | t2t |  |
 | Wikidata | 127515018 | Typescript implementation file | ts | application/x-typescript, text/x-typescript |
@@ -13921,7 +13917,6 @@
 | Wikidata | 130265836 | Linden Scripting Language source code file | lsl | text/x-lsl |
 | Wikidata | 130266674 | Luau source code file | luau |  |
 | Wikidata | 130266833 | Macaulay2 file format | m2 |  |
-| Wikidata | 130267688 | STL file format | stl | model/stl |
 | Wikidata | 130271417 | Mako file format | mao | application/x-mako |
 | Wikidata | 130279787 | MAQL script file | maql | application/x-gooddata-maql, text/x-gooddata-maql |
 | Wikidata | 130280165 | Mask file format | mask | text/x-mask |
@@ -14321,7 +14316,7 @@
 | Wikidata | 136526352 | Q136526352 | bs |  |
 | Wikidata | 136536178 | Microsoft Paint Project File | paint |  |
 | Wikidata | 136539560 | MIX | mix |  |
-| Wikidata | 136539755 | Q136539755 | GRAPHITE |  |
+| Wikidata | 136539755 | Q136539755 | GRAPHITE, graphite |  |
 | Wikidata | 136543231 | Westwood Studios Animation | wsa |  |
 | Wikidata | 136555875 | iNES | nes | application/x-nes-rom |
 | Wikidata | 136555932 | NES 2.0 | nes | application/x-nes-rom |
@@ -14369,6 +14364,7 @@
 | Wikidata | 137440805 | Dendroscope file format | dendro |  |
 | Wikidata | 137536492 | Stellarium script file | ssc |  |
 | Wikidata | 137556315 | JMulTi data file | dta |  |
+| Wikidata | 137643749 | AppleScript script bundle | scptd |  |
 | Wikidata | 137654239 | Token-Oriented Object Notation | toon | text/toon |
 | Wikidata | 137703953 | ANTLR4 grammar file | g4 |  |
 | Wikidata | 137704964 | Server Response File | srf |  |
@@ -14461,6 +14457,66 @@
 | Wikidata | 140370703 | OpenOffice.org 1.0 Formula Document | sxm | application/vnd.sun.xml.math |
 | Wikidata | 140447976 | Ancestral Quest file format | aq |  |
 | Wikidata | 140450058 | My Family Tree DSR file format | tre |  |
+| Wikidata | 140644225 | Canadian Avalanche Association Markup Language file format | caaml | application/xml |
+| Wikidata | 140644421 | ROS Bag Format 2.0 | bag |  |
+| Wikidata | 140664529 | GGML Universal File (GGUF) 1 | gguf |  |
+| Wikidata | 140667082 | GGML Universal File (GGUF) 2 | gguf |  |
+| Wikidata | 140667625 | GGML Universal File (GGUF) 3 | gguf |  |
+| Wikidata | 140676832 | Visualization Toolkit 4.0 file | vtk |  |
+| Wikidata | 140684412 | ChemStation Gas Chromatography/Mass Spectrum (GC/MS) Data File 2 | ms |  |
+| Wikidata | 140690163 | Pixi file | pixi |  |
+| Wikidata | 140720834 | Discus Project File 2-3 | cdl |  |
+| Wikidata | 140722248 | Discus Project File 4 | cd4 |  |
+| Wikidata | 140998286 | Skrooge file | skg |  |
+| Wikidata | 141061677 | U3-HDXV | hdxv |  |
+| Wikidata | 141066107 | Ant Movie Catalog file format | amc |  |
+| Wikidata | 141099637 | ADEX IMG | img, rle | http://www.wikidata.org/.well-known/genid/bf72714df3e61208088e53b62528b589 |
+| Wikidata | 141109107 | UTAU Sequence Text | ust | text/plain |
+| Wikidata | 141109140 | Vocaloid Sequence | vsq, vsqx | application/octet-stream, application/vnd.vocaloid.vsq |
+| Wikidata | 141109156 | Phoneme configuration | oto.ini | application/ini, text/plain |
+| Wikidata | 141109182 | frequency analysis file | frq | application/octet-stream |
+| Wikidata | 141109188 | Q141109188 | character.txt | text/plain |
+| Wikidata | 141256485 | Vellum Solids file format | vs |  |
+| Wikidata | 141345899 | CADSoftTools Drawing Template | dxt |  |
+| Wikidata | 141366504 | Autodesk Inventor Stress Analysis FSAT Data file | fsat |  |
+| Wikidata | 141366564 | Autodesk Shape Manager Text File | smt |  |
+| Wikidata | 141388049 | Ghoul Animation file | gla |  |
+| Wikidata | 141388607 | NormalMapper File | nmf |  |
+| Wikidata | 141410173 | Web Application Manifest | webmanifest | application/manifest+json |
+| Wikidata | 141458993 | High Level Interface file format | hli |  |
+| Wikidata | 141460438 | Tekla Collaboration file format | tczip |  |
+| Wikidata | 141460541 | Tekla PowerFab compressed package file format | tczip |  |
+| Wikidata | 141461241 | Tekla-FabTrol Report file format | xsr |  |
+| Wikidata | 141462264 | Tekla Structures Designer file format | tsmd |  |
+| Wikidata | 141465118 | MacPublisher Document |  |  |
+| Wikidata | 141474996 | Tekla Structural Designer neutral file format | cxl |  |
+| Wikidata | 141475115 | Tekla Structures shape file format | tsc |  |
+| Wikidata | 141475212 | Trimble Field Link file format | tfl |  |
+| Wikidata | 141493757 | 1-Step Backup | 1-Step |  |
+| Wikidata | 141612034 | multi-sheet tab-separated values | mtsv | text/prs.mtsv |
+| Wikidata | 141612930 | Abaqus input file | inp |  |
+| Wikidata | 141613075 | MED file format | med |  |
+| Wikidata | 141613216 | Nastran geometry file | bdf |  |
+| Wikidata | 141640713 | INTERLIS Model File, version 2.4 | ili | text/plain |
+| Wikidata | 141673217 | SolveSpace file format | slvs | text/plain |
+| Wikidata | 141898239 | ABook audiobook file | abook | application/vnd.ngdtuanh.abook+zip |
+| Wikidata | 141898240 | ABook project file | abookproj | application/vnd.ngdtuanh.abookproj+zip |
+| Wikidata | 141957807 | Amadeus Pro Document | amad |  |
+| Wikidata | 141960340 | DGN v7 | dgn |  |
+| Wikidata | 141960342 | DGN v8 | dgn |  |
+| Wikidata | 141986250 | Substance 3D asset file | sbsar |  |
+| Wikidata | 141987095 | Image Based Light file format | ibl |  |
+| Wikidata | 142142248 | RealAudio plugin file | rpm | audio/x-pn-realaudio-plugin |
+| Wikidata | 142183271 | FutureSplash movie file | spl |  |
+| Wikidata | 142203371 | SPOTView GIS-GEOSPOT image format | bil, blw, clr, flt, hdr, rep |  |
+| Wikidata | 142226855 | MiniCAD 3D Drawing | mcd |  |
+| Wikidata | 142260548 | IBM InfoSphere Blueprint Director Document format | bpt |  |
+| Wikidata | 142314280 | SOG | sog |  |
+| Wikidata | 142564625 | Q142564625 | pmd |  |
+| Wikidata | 142641617 | Score Perfect Song (v5-7) | son |  |
+| Wikidata | 142782183 | Q142782183 | imzML | text/xml |
+| Wikidata | 143048445 | Antix Game Player component | atx | application/vnd.antix.game-component |
+| Wikidata | 143242460 | Slipcase | slpc | application/vnd.excelano.slipcase+zip |
 | Linguist | 0 | 1C Enterprise | bsl, os |  |
 | Linguist | 1 | ABAP | abap |  |
 | Linguist | 2 | AGS Script | asc, ash | text/x-c++src |
@@ -14486,7 +14542,7 @@
 | Linguist | 23 | AspectJ | aj |  |
 | Linguist | 24 | Assembly | a51, asm, i, inc, nas, nasm, s |  |
 | Linguist | 25 | Augeas | aug |  |
-| Linguist | 26 | AutoHotkey | ahk, ahkl |  |
+| Linguist | 26 | AutoHotkey | ah1, ah2, ahk, ahkl |  |
 | Linguist | 27 | AutoIt | au3 |  |
 | Linguist | 28 | Awk | auk, awk, gawk, mawk, nawk |  |
 | Linguist | 29 | Batchfile | bat, cmd |  |
@@ -14523,7 +14579,7 @@
 | Linguist | 60 | Clean | dcl, icl |  |
 | Linguist | 61 | Click | click |  |
 | Linguist | 62 | Clojure | bb, boot, cl2, clj, cljc, cljs, cljs.hl, cljscm, cljx, hic | text/x-clojure |
-| Linguist | 63 | CoffeeScript | _coffee, cake, cjsx, coffee, iced | text/x-coffeescript |
+| Linguist | 63 | CoffeeScript | _coffee, cake, cjsx, coffee, coffee.erb, iced | text/x-coffeescript |
 | Linguist | 64 | ColdFusion | cfm, cfml |  |
 | Linguist | 65 | ColdFusion CFC | cfc |  |
 | Linguist | 66 | Common Lisp | asd, cl, l, lisp, lsp, ny, podsl, sexp | text/x-common-lisp |
@@ -14562,7 +14618,7 @@
 | Linguist | 99 | Eiffel | e | text/x-eiffel |
 | Linguist | 100 | Elixir | ex, exs |  |
 | Linguist | 101 | Elm | elm | text/x-elm |
-| Linguist | 102 | Emacs Lisp | el, emacs, emacs.desktop | text/x-common-lisp |
+| Linguist | 102 | Emacs Lisp | el, eld, emacs, emacs.desktop | text/x-common-lisp |
 | Linguist | 103 | EmberScript | em, emberscript | text/x-coffeescript |
 | Linguist | 104 | Erlang | app, app.src, erl, es, escript, hrl, xrl, yrl | text/x-erlang |
 | Linguist | 105 | F# | fs, fsi, fsx | text/x-fsharp |
@@ -14762,11 +14818,11 @@
 | Linguist | 300 | Pure Data | pd |  |
 | Linguist | 301 | PureBasic | pb, pbi |  |
 | Linguist | 302 | PureScript | purs | text/x-haskell |
-| Linguist | 303 | Python | cgi, fcgi, gyp, gypi, lmi, py, py3, pyde, pyi, pyp, pyt, pyw, rpy, spec, tac, wsgi, xpy | text/x-python |
+| Linguist | 303 | Python | cgi, fcgi, gyp, gypi, lmi, py, py3, pyde, pyi, pyp, pyt, pyw, rpy, spec, tac, vpy, wsgi, xpy | text/x-python |
 | Linguist | 304 | Python traceback | pytb |  |
 | Linguist | 305 | QML | qbs, qml |  |
 | Linguist | 306 | QMake | pri, pro |  |
-| Linguist | 307 | R | r, rd, rsx | text/x-rsrc |
+| Linguist | 307 | R | r, rd, rhistory, rsx | text/x-rsrc |
 | Linguist | 308 | RAML | raml | text/x-yaml |
 | Linguist | 309 | RDoc | rdoc |  |
 | Linguist | 310 | REALbasic | rbbas, rbfrm, rbmnu, rbres, rbtbar, rbuistate |  |
@@ -14797,14 +14853,14 @@
 | Linguist | 336 | STON | ston |  |
 | Linguist | 337 | SVG | svg | text/xml |
 | Linguist | 338 | Sage | sage, sagews | text/x-python |
-| Linguist | 339 | SaltStack | sls | text/x-yaml |
+| Linguist | 339 | Salt | sls | text/x-yaml |
 | Linguist | 340 | Sass | sass | text/x-sass |
-| Linguist | 341 | Scala | kojo, sbt, sc, scala | text/x-scala |
+| Linguist | 341 | Scala | kojo, mill, sbt, sc, scala | text/x-scala |
 | Linguist | 342 | Scaml | scaml |  |
 | Linguist | 343 | Scheme | sch, scm, sld, sls, sps, ss | text/x-scheme |
 | Linguist | 344 | Scilab | sce, sci, tst |  |
 | Linguist | 345 | Self | self |  |
-| Linguist | 346 | Shell | bash, bats, cgi, command, fcgi, ksh, sbatch, sh, sh.in, slurm, tmux, tool, trigger, zsh, zsh-theme | text/x-sh |
+| Linguist | 346 | Shell | bash, bats, cgi, command, fcgi, ksh, pacscript, sbatch, sh, sh.in, slurm, tmux, tool, trigger, zsh, zsh-theme | text/x-sh |
 | Linguist | 347 | ShellSession | sh-session | text/x-sh |
 | Linguist | 348 | Shen | shen |  |
 | Linguist | 349 | Slash | sl |  |
@@ -14830,7 +14886,7 @@
 | Linguist | 369 | TeX | aux, bbx, cbx, cls, dtx, ins, lbx, ltx, mkii, mkiv, mkvi, sty, tex, toc | text/x-stex |
 | Linguist | 370 | Tea | tea |  |
 | Linguist | 371 | Terra | t | text/x-lua |
-| Linguist | 372 | Text | fr, nb, ncl, no, txt |  |
+| Linguist | 372 | Text | fr, nb, ncl, no, txt | text/plain |
 | Linguist | 373 | Textile | textile | text/x-textile |
 | Linguist | 374 | Thrift | thrift |  |
 | Linguist | 375 | Turing | t, tu |  |
@@ -14838,7 +14894,7 @@
 | Linguist | 377 | Twig | twig | text/x-twig |
 | Linguist | 378 | TypeScript | cts, mts, ts | application/typescript |
 | Linguist | 379 | Unified Parallel C | upc | text/x-csrc |
-| Linguist | 380 | Unity3D Asset | anim, asset, mask, mat, meta, prefab, unity | text/x-yaml |
+| Linguist | 380 | Unity3D Asset | anim, asset, mask, mat, meta, prefab, unity, wlt | text/x-yaml |
 | Linguist | 381 | Uno | uno | text/x-csharp |
 | Linguist | 382 | UnrealScript | uc | text/x-java |
 | Linguist | 383 | UrWeb | ur, urs |  |
@@ -14846,7 +14902,7 @@
 | Linguist | 385 | VHDL | vhd, vhdl, vhf, vhi, vho, vhs, vht, vhw | text/x-vhdl |
 | Linguist | 386 | Vala | vala, vapi |  |
 | Linguist | 387 | Verilog | v, veo | text/x-verilog |
-| Linguist | 388 | Vim Script | vba, vim, vimrc, vmb |  |
+| Linguist | 388 | Vim script | vba, vim, vimrc, vmb |  |
 | Linguist | 389 | Visual Basic .NET | vb, vbhtml | text/x-vb |
 | Linguist | 390 | Volt | volt | text/x-d |
 | Linguist | 391 | Vue | vue | text/x-vue |
@@ -14857,7 +14913,7 @@
 | Linguist | 396 | World of Warcraft Addon Data | toc |  |
 | Linguist | 397 | X10 | x10 |  |
 | Linguist | 398 | XC | xc | text/x-csrc |
-| Linguist | 399 | XML | adml, admx, ant, axaml, axml, builds, ccproj, ccxml, clixml, cproject, cscfg, csdef, csl, csproj, ct, depproj, dita, ditamap, ditaval, dll.config, dotsettings, filters, fsproj, fxml, glade, gml, gmx, gpx, grxml, gst, hzp, icls, iml, ivy, jelly, jsproj, kml, launch, mdpolicy, mjml, mm, mod, mojo, mxml, natvis, ncl, ndproj, nproj, nuspec, odd, osm, pkgproj, pluginspec, proj, props, ps1xml, psc1, pt, pubxml, qhelp, rdf, res, resx, rs, rss, sch, scxml, sfproj, shproj, slnx, srdf, storyboard, sublime-snippet, sw, targets, tml, ts, tsx, typ, ui, urdf, ux, vbproj, vcxproj, vsixmanifest, vssettings, vstemplate, vxml, wixproj, workflow, wsdl, wsf, wxi, wxl, wxs, x3d, xacro, xaml, xib, xlf, xliff, xmi, xml, xml.dist, xmp, xproj, xsd, xspec, xul, zcml | text/xml |
+| Linguist | 399 | XML | adml, admx, ant, axaml, axml, builds, ccproj, ccxml, clixml, cproject, cscfg, csdef, csl, csproj, ct, depproj, dita, ditamap, ditaval, dll.config, dotsettings, filters, fsproj, fxml, glade, gml, gmx, gpx, grxml, gst, hzp, icls, iml, ivy, jelly, jsproj, kml, launch, mdpolicy, meta4, mjml, mm, mod, mojo, mxml, natvis, ncl, ndproj, nproj, nuspec, odd, osm, pkgproj, pluginspec, proj, props, ps1xml, psc1, pt, pubxml, qhelp, rbxmx, rdf, res, resx, rs, rss, sch, scxml, sfproj, shproj, slnx, srdf, storyboard, sublime-snippet, sw, targets, tml, ts, tsx, typ, ui, urdf, ux, vbproj, vcxproj, vsixmanifest, vssettings, vstemplate, vxml, wixproj, workflow, wsb, wsdl, wsf, wxi, wxl, wxs, x3d, xacro, xaml, xib, xlf, xliff, xmi, xml, xml.dist, xmp, xproj, xsd, xspec, xul, zcml | text/xml |
 | Linguist | 400 | XPages | xsp-config, xsp.metadata | text/xml |
 | Linguist | 401 | XProc | xpl, xproc | text/xml |
 | Linguist | 402 | XQuery | xq, xql, xqm, xquery, xqy | application/xquery |
@@ -14881,7 +14937,7 @@
 | Linguist | 420 | wisp | wisp | text/x-clojure |
 | Linguist | 421 | xBase | ch, prg, prw |  |
 | Linguist | 422 | TI Program | 8xp, 8xp.txt |  |
-| Linguist | 423 | JSON with Comments | code-snippets, code-workspace, jsonc, sublime-build, sublime-color-scheme, sublime-commands, sublime-completions, sublime-keymap, sublime-macro, sublime-menu, sublime-mousemap, sublime-project, sublime-settings, sublime-theme, sublime-workspace, sublime_metrics, sublime_session, tsconfig.json | text/javascript |
+| Linguist | 423 | JSON with Comments | code-snippets, code-workspace, hujson, jsonc, sublime-build, sublime-color-scheme, sublime-commands, sublime-completions, sublime-keymap, sublime-macro, sublime-menu, sublime-mousemap, sublime-project, sublime-settings, sublime-theme, sublime-workspace, sublime_metrics, sublime_session, tsconfig.json | text/javascript |
 | Linguist | 424 | CSON | cson | text/x-coffeescript |
 | Linguist | 425 | Pic | chem, pic | text/troff |
 | Linguist | 426 | MQL4 | mq4, mqh |  |
@@ -14898,17 +14954,21 @@
 | Linguist | 24470517 | Survex data | svx |  |
 | Linguist | 28923963 | BASIC | bas |  |
 | Linguist | 29176339 | CIL | cil |  |
+| Linguist | 32760317 | STEP | step, stp |  |
 | Linguist | 34167825 | Macaulay2 | m2 |  |
 | Linguist | 37496382 | Power Query | pq |  |
 | Linguist | 37531557 | D2 | d2 |  |
 | Linguist | 51239111 | OASv3-yaml | yaml, yml | text/x-yaml |
 | Linguist | 51601661 | Rich Text Format | rtf |  |
-| Linguist | 55627273 | Carbon | carbon | text/x-go |
+| Linguist | 52486065 | Uiua | ua |  |
+| Linguist | 55627273 | Carbon | carbon |  |
+| Linguist | 56341321 | ArkTS | ets | application/typescript |
 | Linguist | 59716426 | KerboScript | ks |  |
 | Linguist | 70127133 | Jai | jai |  |
 | Linguist | 71155397 | CQL | cql |  |
 | Linguist | 74444240 | Ignore List | gitignore | text/x-sh |
 | Linguist | 75622871 | XML Property List | plist, stTheme, tmCommand, tmLanguage, tmPreferences, tmSnippet, tmTheme | text/xml |
+| Linguist | 78087571 | PL/I | pl1, pli |  |
 | Linguist | 79217948 | ALGOL | alg | text/x-pascal |
 | Linguist | 81265970 | Vim Snippet | snip, snippet, snippets |  |
 | Linguist | 81442128 | PEG.js | peggy, pegjs | text/javascript |
@@ -14922,6 +14982,7 @@
 | Linguist | 96139566 | EditorConfig | editorconfig | text/x-properties |
 | Linguist | 96642275 | B4X | bas | text/x-vb |
 | Linguist | 97358117 | Futhark | fut |  |
+| Linguist | 97814729 | ARM Assembly | s |  |
 | Linguist | 98384424 | iCalendar | ical, ics | text/x-properties |
 | Linguist | 105187618 | OASv2-yaml | yaml, yml | text/x-yaml |
 | Linguist | 106029007 | Praat | praat |  |
@@ -14929,13 +14990,16 @@
 | Linguist | 118656070 | TL-Verilog | tlv |  |
 | Linguist | 119900149 | Slint | slint |  |
 | Linguist | 121855308 | Berry | be |  |
+| Linguist | 124121082 | env-spec |  |  |
 | Linguist | 124996147 | ASL | asl, dsl |  |
 | Linguist | 128447695 | Just | just |  |
+| Linguist | 128466777 | CLLE | clle, clp |  |
 | Linguist | 131750475 | Git Commit |  |  |
 | Linguist | 134534086 | WebAssembly Interface Type | wit | text/x-webidl |
 | Linguist | 136456478 | NMODL | mod |  |
 | Linguist | 140848857 | KiCad Legacy Layout | brd |  |
 | Linguist | 147198098 | Adobe Font Metrics | afm |  |
+| Linguist | 150469806 | Compact | compact |  |
 | Linguist | 151241392 | Snakemake | smk, snakefile | text/x-python |
 | Linguist | 153503348 | Browserslist |  |  |
 | Linguist | 153739399 | OpenQASM | qasm |  |
@@ -14945,14 +15009,18 @@
 | Linguist | 171666519 | NASL | inc, nasl |  |
 | Linguist | 173616037 | Rascal | rsc |  |
 | Linguist | 178322513 | Nasal | nas |  |
+| Linguist | 180832205 | Verse | verse |  |
 | Linguist | 181453007 | MoonBit | mbt |  |
+| Linguist | 184265095 | LLVM TableGen | td |  |
 | Linguist | 187772328 | Altium Designer | OutJob, PcbDoc, PrjPCB, SchDoc |  |
 | Linguist | 201049282 | DirectX 3D File | x |  |
 | Linguist | 202735509 | ObjectScript | cls |  |
 | Linguist | 202937027 | Motoko | mo |  |
 | Linguist | 206353404 | Fluent | ftl |  |
+| Linguist | 206921123 | BBCode | bbcode |  |
 | Linguist | 208700028 | X Font Directory Index |  |  |
 | Linguist | 208976687 | Sieve | sieve | application/sieve |
+| Linguist | 214100541 | Lumerical Script | lsf |  |
 | Linguist | 220689142 | Julia REPL |  |  |
 | Linguist | 222900098 | Soong |  |  |
 | Linguist | 225167241 | XCompose |  |  |
@@ -14967,11 +15035,15 @@
 | Linguist | 239357863 | Slang | slang |  |
 | Linguist | 239946126 | Fennel | fnl |  |
 | Linguist | 247918769 | Go Template | gohtml, gotmpl, html.tmpl, tmpl, tpl |  |
+| Linguist | 252360067 | FPP | fpp, fppi |  |
 | Linguist | 252961827 | Pyret | arr |  |
+| Linguist | 254551626 | Artistic Style Configuration |  | text/x-properties |
 | Linguist | 257856279 | GSC | csc, gsc, gsh | text/x-csrc |
 | Linguist | 262764437 | PostCSS | pcss, postcss |  |
+| Linguist | 266785623 | HLASM | asm |  |
 | Linguist | 270184138 | Cadence | cdc |  |
 | Linguist | 271471144 | Sway | sw | text/x-rustsrc |
+| Linguist | 279301301 | Gno | gno | text/x-go |
 | Linguist | 284531423 | Jison | jison |  |
 | Linguist | 288822799 | Pkl | pkl |  |
 | Linguist | 290345951 | GAML | gaml |  |
@@ -14984,6 +15056,8 @@
 | Linguist | 321200902 | Bicep | bicep, bicepparam |  |
 | Linguist | 321684729 | CODEOWNERS |  |  |
 | Linguist | 330386870 | BQN | bqn |  |
+| Linguist | 330845793 | MetaPost | mp |  |
+| Linguist | 332108002 | Silverstripe Templates | ss |  |
 | Linguist | 336943375 | F* | fst, fsti |  |
 | Linguist | 342840477 | Easybuild | eb | text/x-python |
 | Linguist | 342840478 | Edje Data Collection | edc | text/x-c++src |
@@ -14993,6 +15067,7 @@
 | Linguist | 357046146 | Closure Templates | soy | text/x-soy |
 | Linguist | 363378884 | Regular Expression | regex, regexp |  |
 | Linguist | 365050359 | Luau | luau | text/x-lua |
+| Linguist | 365454253 | ucode | uc | text/javascript |
 | Linguist | 366607477 | HAProxy | cfg |  |
 | Linguist | 372063053 | Checksums | crc32, md2, md4, md5, sha1, sha2, sha224, sha256, sha256sum, sha3, sha384, sha512 |  |
 | Linguist | 374317347 | OpenType Feature File | fea |  |
@@ -15010,13 +15085,15 @@
 | Linguist | 407996372 | Cloud Firestore Security Rules |  | text/css |
 | Linguist | 408016005 | VBScript | vbs | text/vbscript |
 | Linguist | 421026389 | CoNLL-U | conll, conllu |  |
+| Linguist | 423304113 | IFC | ifc |  |
 | Linguist | 424259634 | CodeQL | ql, qll |  |
 | Linguist | 424510560 | STAR | star |  |
 | Linguist | 429002699 | Mathematical Programming System | mps |  |
 | Linguist | 432600901 | Gradle Kotlin DSL | gradle.kts |  |
 | Linguist | 433009171 | Answer Set Programming | lp |  |
 | Linguist | 435000929 | DenizenScript | dsc | text/x-yaml |
-| Linguist | 436081647 | Tree-sitter Query | scm |  |
+| Linguist | 435722551 | KerML | kerml |  |
+| Linguist | 436081647 | Tree-sitter Query | scm | text/x-scheme |
 | Linguist | 436568854 | Protocol Buffer Text Format | pbt, pbtxt, textproto, txtpb |  |
 | Linguist | 439829048 | Curry | curry |  |
 | Linguist | 440182480 | Roc | roc |  |
@@ -15049,14 +15126,17 @@
 | Linguist | 499933428 | Prisma | prisma |  |
 | Linguist | 501875647 | ReScript | res, resi | text/x-rustsrc |
 | Linguist | 502521509 | BAML | baml | text/x-styl |
+| Linguist | 504860504 | JASS | j |  |
 | Linguist | 506780613 | Nextflow | nf |  |
 | Linguist | 508563686 | Vim Help File | txt |  |
 | Linguist | 512838272 | MDX | mdx | text/x-gfm |
+| Linguist | 516874200 | Tape | tape |  |
 | Linguist | 517654727 | mIRC Script | mrc |  |
 | Linguist | 519377561 | Java Properties | properties | text/x-properties |
 | Linguist | 521429430 | Nearley | ne, nearley |  |
 | Linguist | 527438264 | Debian Package Control File | dsc |  |
 | Linguist | 529653389 | E-mail | eml, mbox | application/mbox |
+| Linguist | 534204182 | Vim9 Script | vim, vim9 |  |
 | Linguist | 538732839 | Readline Config |  |  |
 | Linguist | 544060961 | Valve Data Format | vdf, vmf |  |
 | Linguist | 545626333 | Beef | bf | text/x-csharp |
@@ -15070,13 +15150,18 @@
 | Linguist | 564186416 | ASP.NET | asax, ascx, ashx, asmx, aspx, axd | application/x-aspx |
 | Linguist | 564743864 | Modula-3 | i3, ig, m3, mg |  |
 | Linguist | 566198445 | mdsvex | svx | text/x-gfm |
+| Linguist | 566431048 | Aleo | aleo |  |
 | Linguist | 570996448 | Elvish | elv |  |
+| Linguist | 571794812 | Bend | bend |  |
+| Linguist | 574768600 | Skip | sk |  |
 | Linguist | 575143428 | ImageJ Macro | ijm |  |
 | Linguist | 577529595 | 4D | 4dm |  |
 | Linguist | 577640576 | FlatBuffers | fbs |  |
 | Linguist | 578209015 | Astro | astro | text/jsx |
 | Linguist | 581895317 | Cangjie | cj | text/x-swift |
+| Linguist | 584191811 | BIRD2 |  |  |
 | Linguist | 587855233 | RON | ron |  |
+| Linguist | 587879709 | Vespa Schema Definition | sd |  |
 | Linguist | 591605007 | Asymptote | asy | text/x-kotlin |
 | Linguist | 592065806 | IL Assembly | il |  |
 | Linguist | 592853203 | RouterOS Script | rsc |  |
@@ -15087,6 +15172,7 @@
 | Linguist | 601118790 | RAScript | rascript |  |
 | Linguist | 603336474 | KakouneScript | kak |  |
 | Linguist | 603371597 | V | v | text/x-go |
+| Linguist | 605847501 | Maple | maple, mpl |  |
 | Linguist | 606708469 | Tact | tact |  |
 | Linguist | 609977990 | RPGLE | rpgle, sqlrpgle |  |
 | Linguist | 612669833 | Roff Manpage | 1, 1in, 1m, 1x, 2, 3, 3in, 3m, 3p, 3pm, 3qt, 3x, 4, 5, 6, 7, 8, 9, man, mdoc | text/troff |
@@ -15097,14 +15183,17 @@
 | Linguist | 620599567 | Cairo | cairo |  |
 | Linguist | 622447435 | KiCad Schematic | kicad_sch, kicad_sym, sch |  |
 | Linguist | 622529198 | Faust | dsp |  |
+| Linguist | 627066216 | SysML | sysml |  |
 | Linguist | 632745969 | Wollok | wlk |  |
 | Linguist | 632765617 | Type Language | tl |  |
 | Linguist | 638334590 | Mustache | mustache | text/x-smarty |
 | Linguist | 638334599 | Move | move |  |
 | Linguist | 641580358 | Bluespec BH | bs | text/x-haskell |
 | Linguist | 646424281 | Zig | zig, zig.zon |  |
+| Linguist | 647519071 | TSRX | tsrx |  |
 | Linguist | 648759486 | Daslang | das |  |
 | Linguist | 657332628 | CWeb | w |  |
+| Linguist | 658370221 | Cedar | cedar |  |
 | Linguist | 658679714 | WebVTT | vtt |  |
 | Linguist | 658971832 | AL | al |  |
 | Linguist | 664100008 | OMNeT++ MSG | msg |  |
@@ -15113,8 +15202,10 @@
 | Linguist | 668457123 | Wget Config |  |  |
 | Linguist | 674379998 | HIP | hip | text/x-c++src |
 | Linguist | 674736065 | Robots Exclusion Rules |  |  |
+| Linguist | 677000987 | DataFlex | pkg |  |
 | Linguist | 677095381 | Cabal Config | cabal | text/x-haskell |
 | Linguist | 677210597 | Oberon | ob2 |  |
+| Linguist | 678673060 | Tolk | tolk | text/x-styl |
 | Linguist | 679594952 | Visual Basic 6.0 | Dsr, bas, cls, ctl, frm | text/x-vb |
 | Linguist | 679725279 | HOCON | hocon |  |
 | Linguist | 684385621 | Pip Requirements |  |  |
@@ -15128,9 +15219,11 @@
 | Linguist | 692635484 | Kickstart | ks |  |
 | Linguist | 694638086 | GDShader | gdshader, gdshaderinc |  |
 | Linguist | 697448245 | Q# | qs |  |
-| Linguist | 700792152 | B (Formal Method) | mch |  |
+| Linguist | 700792152 | B | b |  |
+| Linguist | 704299647 | MiniScript | ms |  |
 | Linguist | 704730682 | Typst | typ |  |
 | Linguist | 705203557 | crontab |  |  |
+| Linguist | 713228814 | Rhai | rhai |  |
 | Linguist | 713580619 | Wren | wren |  |
 | Linguist | 716513858 | Proguard | pro |  |
 | Linguist | 719038619 | Teal | tl | text/x-lua |
@@ -15139,9 +15232,12 @@
 | Linguist | 731233819 | NWScript | nss | text/x-csrc |
 | Linguist | 735141027 | SurrealQL | surql |  |
 | Linguist | 735623761 | Simple File Verification | sfv | text/x-properties |
+| Linguist | 735748450 | Veryl | veryl |  |
 | Linguist | 736235603 | PDDL | pddl |  |
 | Linguist | 738107771 | Godot Resource | gdnlib, gdns, tres, tscn |  |
+| Linguist | 738602892 | lsFusion | lsf |  |
 | Linguist | 754574151 | Dune |  |  |
+| Linguist | 754733364 | Skript | sk |  |
 | Linguist | 756774415 | Pact | pact |  |
 | Linguist | 757053899 | Vento | vto |  |
 | Linguist | 758480799 | Lark | lark | text/x-ebnf |
@@ -15154,23 +15250,29 @@
 | Linguist | 774635084 | Jest Snapshot | snap | application/javascript |
 | Linguist | 775996197 | nanorc | nanorc |  |
 | Linguist | 781846279 | X PixMap | pm, xpm | text/x-csrc |
+| Linguist | 781893374 | AviSynth | avs, avsi |  |
 | Linguist | 782911107 | X BitMap | xbm | text/x-csrc |
 | Linguist | 785497837 | Avro IDL | avdl |  |
 | Linguist | 786683730 | HXML | hxml | text/x-hxml |
 | Linguist | 788037493 | Cooklang | cook |  |
+| Linguist | 790066842 | Lobster | lobster |  |
 | Linguist | 792408528 | Genie | gs |  |
 | Linguist | 793969321 | Dhall | dhall | text/x-haskell |
 | Linguist | 795579337 | templ | templ |  |
+| Linguist | 796891177 | SIP | sip | text/x-c++src |
 | Linguist | 799141244 | Meson |  |  |
 | Linguist | 800935960 | Flix | flix |  |
 | Linguist | 800983837 | Microsoft Developer Studio Project | dsp |  |
 | Linguist | 803760908 | Zmodel | zmodel |  |
 | Linguist | 805122868 | YARA | yar, yara |  |
+| Linguist | 805861688 | ImHex Pattern Language | hexpat | text/x-csrc |
+| Linguist | 806438883 | Device Modeling Language | dml |  |
 | Linguist | 807968997 | Git Config | gitconfig | text/x-properties |
 | Linguist | 809230569 | ROS Interface | action, msg, srv |  |
 | Linguist | 813068465 | Noir | nr | text/x-rustsrc |
 | Linguist | 818804755 | Kaitai Struct | ksy | text/x-yaml |
 | Linguist | 826404698 | SugarSS | sss |  |
+| Linguist | 828144309 | Quartus Simulation IP | sip | text/x-tcl |
 | Linguist | 829207807 | CameLIGO | mligo | text/x-ocaml |
 | Linguist | 832391833 | Portugol | por |  |
 | Linguist | 833504686 | PlantUML | iuml, plantuml, puml |  |
@@ -15188,6 +15290,7 @@
 | Linguist | 851476558 | vCard | vcf | text/x-properties |
 | Linguist | 852099832 | KoLmafia ASH | ash |  |
 | Linguist | 856832701 | Terraform Template | tftpl | text/x-ruby |
+| Linguist | 858810660 | WESL | wesl |  |
 | Linguist | 864005057 | SpiceDB Schema | zed |  |
 | Linguist | 865765202 | Record Jar |  | text/x-properties |
 | Linguist | 869538413 | Reason | re, rei | text/x-rustsrc |
@@ -15200,6 +15303,7 @@
 | Linguist | 889244082 | Odin | odin |  |
 | Linguist | 891399890 | Cairo Zero | cairo |  |
 | Linguist | 894641667 | Slice | ice |  |
+| Linguist | 897293049 | Goose | goose |  |
 | Linguist | 899227493 | RBS | rbs | text/x-ruby |
 | Linguist | 899409497 | Aiken | ak |  |
 | Linguist | 902995658 | Genero per | per |  |
@@ -15232,9 +15336,10 @@
 | Linguist | 956556503 | WebAssembly | wast, wat | text/webassembly |
 | Linguist | 959040217 | Hurl | hurl |  |
 | Linguist | 959889508 | Talon | talon |  |
-| Linguist | 960266174 | Starlark | bzl, star | text/x-python |
+| Linguist | 960266174 | Starlark | MODULE.bazel, bzl, star | text/x-python |
 | Linguist | 963512632 | Earthly |  |  |
 | Linguist | 965696054 | TextGrid | TextGrid |  |
+| Linguist | 968586875 | DAX | dax |  |
 | Linguist | 968740319 | Mint | mint |  |
 | Linguist | 969323346 | Dafny | dfy |  |
 | Linguist | 969674868 | Windows Registry Entries | reg | text/x-properties |
@@ -15243,6 +15348,7 @@
 | Linguist | 973483626 | ZIL | mud, zil |  |
 | Linguist | 974514097 | DataWeave | dwl |  |
 | Linguist | 980062566 | OASv3-json | json | application/json |
+| Linguist | 980104359 | BBC BASIC | bas |  |
 | Linguist | 981795023 | TextMate Properties |  | text/x-properties |
 | Linguist | 982188347 | BibTeX | bib, bibtex | text/x-stex |
 | Linguist | 985227236 | Object Data Instance Notation | odin |  |
@@ -15252,6 +15358,7 @@
 | Linguist | 988547172 | Common Workflow Language | cwl | text/x-yaml |
 | Linguist | 991047534 | Pro*C | pc | text/x-csrc |
 | Linguist | 992375436 | cURL Config |  |  |
+| Linguist | 993355937 | B (Formal Method) | mch |  |
 | Linguist | 997665271 | Glyph Bitmap Distribution Format | bdf |  |
 | Linguist | 998078858 | Jolie | iol, ol |  |
 | Linguist | 1013566805 | LTspice Symbol | asy | text/x-spreadsheet |
@@ -15261,6 +15368,7 @@
 | Linguist | 1028705371 | Janet | janet | text/x-scheme |
 | Linguist | 1029438153 | Sail | sail |  |
 | Linguist | 1031374237 | RPC | x |  |
+| Linguist | 1032978328 | EasyCrypt | ec |  |
 | Linguist | 1035892117 | TSV | tsv, vcf |  |
 | Linguist | 1037612668 | MeTTa | metta |  |
 | Linguist | 1040646257 | LigoLANG | ligo | text/x-pascal |
@@ -15272,7 +15380,9 @@
 | Linguist | 1055528081 | Bikeshed | bs | text/html |
 | Linguist | 1055641948 | Vyper | vy |  |
 | Linguist | 1057618448 | Imba | imba |  |
+| Linguist | 1058854440 | METAFONT | mf |  |
 | Linguist | 1061635506 | Untyped Plutus Core | uplc |  |
+| Linguist | 1064163815 | Indent Profile |  |  |
 | Linguist | 1066250075 | SWIG | i, swg, swig | text/x-c++src |
 | Linguist | 1067292663 | Antlers | antlers.html, antlers.php, antlers.xml |  |
 | Linguist | 1067292664 | Nickel | ncl |  |
@@ -16055,7 +16165,7 @@
 | Iana | 1300491 | vnd.3gpp.mcdata-payload |  | application/vnd.3gpp.mcdata-payload |
 | Iana | 1564781 | flexfec |  | application/flexfec |
 | Iana | 1690715 | vnd.iccprofile |  | application/vnd.iccprofile |
-| Iana | 1703232 | vnd.geo+json (OBSOLETED by [RFC7946] in favor of application/geo+json) |  | application/vnd.geo+json |
+| Iana | 1703232 | vnd.geo+json (OBSOLETED by [RFC 7946] in favor of application/geo+json) |  | application/vnd.geo+json |
 | Iana | 5301941 | vnd.faf+yaml |  | application/vnd.faf+yaml |
 | Iana | 5616180 | vnd.collabio.xodocuments.document-template |  | application/vnd.collabio.xodocuments.document-template |
 | Iana | 5639650 | vnd.pco.b16 |  | image/vnd.pco.b16 |
@@ -16086,7 +16196,9 @@
 | Iana | 53513821 | cose-x509 |  | application/cose-x509 |
 | Iana | 53912432 | vnd.uplanet.alert-wbxml |  | application/vnd.uplanet.alert-wbxml |
 | Iana | 55774012 | vec-package+zip |  | application/vec-package+zip |
+| Iana | 56612789 | vnd.ootmm.patch+zip |  | application/vnd.ootmm.patch+zip |
 | Iana | 60264007 | xcap-att+xml |  | application/xcap-att+xml |
+| Iana | 60289642 | vnd.geml |  | text/vnd.geml |
 | Iana | 64343561 | vnd.radisys.msml-audit-conn+xml |  | application/vnd.radisys.msml-audit-conn+xml |
 | Iana | 68397272 | vnd.fastbidsheet |  | image/vnd.fastbidsheet |
 | Iana | 70571009 | dssc+der |  | application/dssc+der |
@@ -16129,7 +16241,7 @@
 | Iana | 132065091 | iso.segment |  | video/iso.segment |
 | Iana | 132245930 | vnd.verimatrix.vcas |  | application/vnd.verimatrix.vcas |
 | Iana | 141898700 | vnd.3gpp.crs+xml |  | application/vnd.3gpp.crs+xml |
-| Iana | 144944673 | vnd.edulith.edux+json |  | application/vnd.edulith.edux+json |
+| Iana | 144944673 | vnd.edulith.edux+json (OBSOLETED by request) |  | application/vnd.edulith.edux+json |
 | Iana | 146500985 | vnd.psfs |  | application/vnd.psfs |
 | Iana | 148294950 | vnd.mdl-mbsdf |  | application/vnd.mdl-mbsdf |
 | Iana | 150129542 | vnd.nokia.conml+xml |  | application/vnd.nokia.conml+xml |
@@ -16146,8 +16258,10 @@
 | Iana | 170630255 | vnd.3gpp.pic-bw-var |  | application/vnd.3gpp.pic-bw-var |
 | Iana | 171816475 | vnd.lucent.voice |  | audio/vnd.lucent.voice |
 | Iana | 174520680 | TETRA_ACELP |  | audio/TETRA_ACELP |
+| Iana | 175968944 | vnd.agentmug.agent+json |  | application/vnd.agentmug.agent+json |
 | Iana | 182763210 | vnd.motorola.reflex |  | text/vnd.motorola.reflex |
 | Iana | 183454639 | vnd.ipld.car |  | application/vnd.ipld.car |
+| Iana | 184352158 | vnd.fiduswriter+zip |  | application/vnd.fiduswriter+zip |
 | Iana | 187452905 | vnd.openeye.oeb |  | application/vnd.openeye.oeb |
 | Iana | 187716829 | vnd.cluetrust.cartomobile-config |  | application/vnd.cluetrust.cartomobile-config |
 | Iana | 191439868 | cql |  | text/cql |
@@ -16205,6 +16319,7 @@
 | Iana | 307107080 | prs.sid |  | audio/prs.sid |
 | Iana | 307290489 | vnd.cisco.nse |  | audio/vnd.cisco.nse |
 | Iana | 307400137 | vnd.igloader |  | application/vnd.igloader |
+| Iana | 308317290 | vnd.excelano.slipcase+zip |  | application/vnd.excelano.slipcase+zip |
 | Iana | 309576543 | jxsi |  | image/jxsi |
 | Iana | 310539211 | ogg |  | audio/ogg |
 | Iana | 311323204 | vnd.nokia.iptv.config+xml |  | application/vnd.nokia.iptv.config+xml |
@@ -16212,10 +16327,12 @@
 | Iana | 315120870 | vnd.geogebra.tool |  | application/vnd.geogebra.tool |
 | Iana | 316075578 | vnd.dbf |  | application/vnd.dbf |
 | Iana | 316812874 | multilingual |  | multipart/multilingual |
+| Iana | 320159501 | prs.archive-markdown-format |  | application/prs.archive-markdown-format |
 | Iana | 320775819 | vnd.openxmlformats-officedocument.presentationml.slide |  | application/vnd.openxmlformats-officedocument.presentationml.slide |
 | Iana | 320775993 | vnd.dm.delegation+xml |  | application/vnd.dm.delegation+xml |
 | Iana | 324707210 | vnd.ms-powerpoint.slideshow.macroEnabled.12 |  | application/vnd.ms-powerpoint.slideshow.macroEnabled.12 |
 | Iana | 325264537 | vnd.radisys.msml-conf+xml |  | application/vnd.radisys.msml-conf+xml |
+| Iana | 326278566 | private-token-amortized-batch-response |  | application/private-token-amortized-batch-response |
 | Iana | 327994608 | vnd.gist.mx |  | text/vnd.gist.mx |
 | Iana | 330977383 | encaprtp |  | application/encaprtp |
 | Iana | 333915481 | enriched |  | text/enriched |
@@ -16245,6 +16362,7 @@
 | Iana | 363850190 | vnd.sealedmedia.softseal.jpg |  | image/vnd.sealedmedia.softseal.jpg |
 | Iana | 370260795 | vnd.oai.workflows |  | application/vnd.oai.workflows |
 | Iana | 371549797 | vnd.dece.video |  | video/vnd.dece.video |
+| Iana | 371571973 | vnd.codynamicslab.latchdoc |  | application/vnd.codynamicslab.latchdoc |
 | Iana | 372437491 | yang-patch+xml |  | application/yang-patch+xml |
 | Iana | 372858196 | shf+xml |  | application/shf+xml |
 | Iana | 374945877 | xcap-el+xml |  | application/xcap-el+xml |
@@ -16310,6 +16428,7 @@
 | Iana | 483127336 | mpeg |  | audio/mpeg |
 | Iana | 484148083 | vnd.muvee.style |  | application/vnd.muvee.style |
 | Iana | 484977096 | dns |  | text/dns |
+| Iana | 486984314 | vnd.ibus+json |  | application/vnd.ibus+json |
 | Iana | 489923641 | vnd.syncml.dmddf+wbxml |  | application/vnd.syncml.dmddf+wbxml |
 | Iana | 490847206 | cose-key-set |  | application/cose-key-set |
 | Iana | 495324254 | mpeg4-iod |  | application/mpeg4-iod |
@@ -16360,6 +16479,7 @@
 | Iana | 559288930 | vnd.ms-powerpoint.addin.macroEnabled.12 |  | application/vnd.ms-powerpoint.addin.macroEnabled.12 |
 | Iana | 560266554 | vnd.openxmlformats-officedocument.presentationml.slideUpdateInfo+xml |  | application/vnd.openxmlformats-officedocument.presentationml.slideUpdateInfo+xml |
 | Iana | 561111317 | vnd.3gpp-prose-pc3ch+xml |  | application/vnd.3gpp-prose-pc3ch+xml |
+| Iana | 561538170 | vnd.godot.gdshader |  | text/vnd.godot.gdshader |
 | Iana | 562569549 | vnd.openxmlformats-officedocument.drawingml.diagramColors+xml |  | application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml |
 | Iana | 564146210 | macwriteii |  | application/macwriteii |
 | Iana | 565406949 | vnd.intergeo |  | application/vnd.intergeo |
@@ -16410,6 +16530,7 @@
 | Iana | 650905327 | xcon-conference-info-diff+xml |  | application/xcon-conference-info-diff+xml |
 | Iana | 650915217 | UEMCLIP |  | audio/UEMCLIP |
 | Iana | 652990908 | vnd.openxmlformats-officedocument.presentationml.tags+xml |  | application/vnd.openxmlformats-officedocument.presentationml.tags+xml |
+| Iana | 657689393 | vnd.godot.scene.text |  | model/vnd.godot.scene.text |
 | Iana | 659177723 | vnd.3gpp.seal-user-profile-info+xml |  | application/vnd.3gpp.seal-user-profile-info+xml |
 | Iana | 660911672 | csvm+json |  | application/csvm+json |
 | Iana | 661875610 | vnd.belightsoft.lhzl+zip |  | application/vnd.belightsoft.lhzl+zip |
@@ -16437,6 +16558,7 @@
 | Iana | 689870117 | cea-2018+xml |  | application/cea-2018+xml |
 | Iana | 690981994 | vnd.artsquare |  | application/vnd.artsquare |
 | Iana | 692040152 | vnd.svf |  | image/vnd.svf |
+| Iana | 692078345 | private-token-generic-batch-response |  | application/private-token-generic-batch-response |
 | Iana | 694257130 | vnd.ficlab.flt |  | text/vnd.ficlab.flt |
 | Iana | 695876004 | vnd.sss-ntf |  | application/vnd.sss-ntf |
 | Iana | 698862642 | vnd.d3m-problem |  | application/vnd.d3m-problem |
@@ -16455,9 +16577,11 @@
 | Iana | 721217963 | vnd.neurolanguage.nlu |  | application/vnd.neurolanguage.nlu |
 | Iana | 723583282 | cdmi-object |  | application/cdmi-object |
 | Iana | 724433143 | ohttp-keys |  | application/ohttp-keys |
+| Iana | 726760514 | vnd.majikah.mjksmap |  | application/vnd.majikah.mjksmap |
 | Iana | 728656917 | G723 |  | audio/G723 |
 | Iana | 729770056 | vnd.blockfact.facts |  | application/vnd.blockfact.facts |
 | Iana | 730164878 | vnd.amazon.mobi8-ebook |  | application/vnd.amazon.mobi8-ebook |
+| Iana | 732120388 | prs.zbook |  | application/prs.zbook |
 | Iana | 733753614 | vnd.trid.tpt |  | application/vnd.trid.tpt |
 | Iana | 734796685 | jscontact+json |  | application/jscontact+json |
 | Iana | 734953880 | vorbis-config |  | audio/vorbis-config |
@@ -16478,6 +16602,7 @@
 | Iana | 758803624 | vnd.openxmlformats-officedocument.spreadsheetml.userNames+xml |  | application/vnd.openxmlformats-officedocument.spreadsheetml.userNames+xml |
 | Iana | 763411276 | vnd.ms-PrintDeviceCapabilities+xml |  | application/vnd.ms-PrintDeviceCapabilities+xml |
 | Iana | 766797499 | vnd.ufdl |  | application/vnd.ufdl |
+| Iana | 768241581 | rpki-aspa |  | application/rpki-aspa |
 | Iana | 769171922 | vnd.ascii-art |  | text/vnd.ascii-art |
 | Iana | 771348131 | jwk+json |  | application/jwk+json |
 | Iana | 775281352 | vnd.3gpp-prose-pc3a+xml |  | application/vnd.3gpp-prose-pc3a+xml |
@@ -16548,6 +16673,7 @@
 | Iana | 888323059 | vnd.seis+json |  | application/vnd.seis+json |
 | Iana | 891056696 | vnd.MFER |  | application/vnd.MFER |
 | Iana | 891511949 | vnd.ecip.rlp |  | application/vnd.ecip.rlp |
+| Iana | 891786902 | private-token-generic-batch-request |  | application/private-token-generic-batch-request |
 | Iana | 891857693 | vnd.minisoft-hp3000-save |  | application/vnd.minisoft-hp3000-save |
 | Iana | 896475446 | vnd.collabio.xodocuments.presentation |  | application/vnd.collabio.xodocuments.presentation |
 | Iana | 900299791 | kpml-response+xml |  | application/kpml-response+xml |
@@ -16600,6 +16726,7 @@
 | Iana | 981279644 | vnd.dvb.ait |  | application/vnd.dvb.ait |
 | Iana | 982533756 | vnd.openxmlformats-officedocument.custom-properties+xml |  | application/vnd.openxmlformats-officedocument.custom-properties+xml |
 | Iana | 982843725 | rdf+xml |  | application/rdf+xml |
+| Iana | 985080688 | vnd.emirian.blueprint |  | application/vnd.emirian.blueprint |
 | Iana | 985337350 | vnd.loom |  | application/vnd.loom |
 | Iana | 985613281 | vnd.SimTech-MindMapper |  | application/vnd.SimTech-MindMapper |
 | Iana | 988896440 | vnd.3gpp.seal-ue-config-info+xml |  | application/vnd.3gpp.seal-ue-config-info+xml |
@@ -16609,6 +16736,7 @@
 | Iana | 992891712 | vnd.3gpp.sms |  | application/vnd.3gpp.sms |
 | Iana | 993720141 | vnd.dvb.subtitle |  | text/vnd.dvb.subtitle |
 | Iana | 996033646 | vnd.mseq |  | application/vnd.mseq |
+| Iana | 998549498 | vnd.opennbs.nbs |  | audio/vnd.opennbs.nbs |
 | Iana | 998993833 | vnd.a |  | text/vnd.a |
 | Iana | 1003190918 | vnd.medcalcdata |  | application/vnd.medcalcdata |
 | Iana | 1004793834 | aac |  | audio/aac |
@@ -16617,6 +16745,7 @@
 | Iana | 1005764623 | roughtime-server+json |  | application/roughtime-server+json |
 | Iana | 1007674456 | vnd.sss-cod |  | application/vnd.sss-cod |
 | Iana | 1008820641 | PCMU-WB |  | audio/PCMU-WB |
+| Iana | 1009595216 | vnd.fiduswriter.template+zip |  | application/vnd.fiduswriter.template+zip |
 | Iana | 1011219020 | vnd.radisys.msml-dialog+xml |  | application/vnd.radisys.msml-dialog+xml |
 | Iana | 1013589051 | wordperfect5.1 |  | application/wordperfect5.1 |
 | Iana | 1013763948 | vnd.openblox.game+xml |  | application/vnd.openblox.game+xml |
@@ -16652,6 +16781,7 @@
 | Iana | 1071533059 | vnd.stepmania.package |  | application/vnd.stepmania.package |
 | Iana | 1071869234 | relax-ng-compact-syntax |  | application/relax-ng-compact-syntax |
 | Iana | 1072032137 | vnd.motorola.flexsuite.adsi |  | application/vnd.motorola.flexsuite.adsi |
+| Iana | 1075237882 | cose-c509-privkey+cbor |  | application/cose-c509-privkey+cbor |
 | Iana | 1075391890 | vnd.ezpix-album |  | application/vnd.ezpix-album |
 | Iana | 1078078001 | vnd.groove-help |  | application/vnd.groove-help |
 | Iana | 1078770558 | x-emf - DEPRECATED in favor of image/emf |  | image/x-emf |
@@ -16669,6 +16799,7 @@
 | Iana | 1091992668 | vnd.nuera.ecelp9600 |  | audio/vnd.nuera.ecelp9600 |
 | Iana | 1092520586 | vnd.vocalshaper.vsp4 |  | application/vnd.vocalshaper.vsp4 |
 | Iana | 1094271942 | mbms-register-response+xml |  | application/mbms-register-response+xml |
+| Iana | 1096262832 | vnd.dvb.dash-playlist+xml |  | application/vnd.dvb.dash-playlist+xml |
 | Iana | 1096262999 | avcs |  | image/avcs |
 | Iana | 1096371228 | vnd.IPTC.NITF |  | text/vnd.IPTC.NITF |
 | Iana | 1102824002 | vnd.vivo |  | video/vnd.vivo |
@@ -16682,15 +16813,18 @@
 | Iana | 1115896451 | vnd.keyman.kmp+zip |  | application/vnd.keyman.kmp+zip |
 | Iana | 1119094700 | odm+xml |  | application/odm+xml |
 | Iana | 1119995327 | vnd.vel+json |  | application/vnd.vel+json |
+| Iana | 1120763485 | vnd.idop+zip |  | application/vnd.idop+zip |
 | Iana | 1122188876 | vnd.dra |  | audio/vnd.dra |
 | Iana | 1122457956 | vnd.3gpp.seal-mbms-usage-info+xml |  | application/vnd.3gpp.seal-mbms-usage-info+xml |
 | Iana | 1125684053 | resource-lists-diff+xml |  | application/resource-lists-diff+xml |
 | Iana | 1127499818 | edhoc+cbor-seq |  | application/edhoc+cbor-seq |
 | Iana | 1128868476 | json-patch-query+json |  | application/json-patch-query+json |
+| Iana | 1130438912 | vnd.emilia.authorization-evidence-challenge+json |  | application/vnd.emilia.authorization-evidence-challenge+json |
 | Iana | 1132854721 | avci |  | image/avci |
 | Iana | 1133956420 | soap+fastinfoset |  | application/soap+fastinfoset |
 | Iana | 1139084425 | vnd.trolltech.linguist |  | text/vnd.trolltech.linguist |
 | Iana | 1141083706 | simpleSymbolContainer |  | application/simpleSymbolContainer |
+| Iana | 1141873070 | vnd.sdf3d.s3d |  | model/vnd.sdf3d.s3d |
 | Iana | 1142814227 | vnd.crick.clicker.palette |  | application/vnd.crick.clicker.palette |
 | Iana | 1146816463 | vnd.globalplatform.card-content-mgt |  | application/vnd.globalplatform.card-content-mgt |
 | Iana | 1147522885 | EDI-X12 |  | application/EDI-X12 |
@@ -16783,6 +16917,7 @@
 | Iana | 1294551089 | EVRC1 |  | audio/EVRC1 |
 | Iana | 1298535354 | vnd.jcp.javame.midlet-rms |  | application/vnd.jcp.javame.midlet-rms |
 | Iana | 1298869663 | vnd.think-cell.ppttc+json |  | application/vnd.think-cell.ppttc+json |
+| Iana | 1306853301 | vnd.krypteon.krpt |  | application/vnd.krypteon.krpt |
 | Iana | 1308395743 | basic |  | audio/basic |
 | Iana | 1308820138 | vnd.motorola.flexsuite.fis |  | application/vnd.motorola.flexsuite.fis |
 | Iana | 1309069369 | vnd.fgb |  | application/vnd.fgb |
@@ -16807,6 +16942,7 @@
 | Iana | 1337992840 | vnd.mix |  | image/vnd.mix |
 | Iana | 1341779795 | DV |  | video/DV |
 | Iana | 1345522184 | ppsp-tracker+json |  | application/ppsp-tracker+json |
+| Iana | 1346416526 | vnd.godot.project.text |  | application/vnd.godot.project.text |
 | Iana | 1346528962 | vnd.oai.workflows+yaml |  | application/vnd.oai.workflows+yaml |
 | Iana | 1347227717 | vnd.oma.bcast.associated-procedure-parameter+xml |  | application/vnd.oma.bcast.associated-procedure-parameter+xml |
 | Iana | 1347231439 | vnd.marlin.drm.license+xml |  | application/vnd.marlin.drm.license+xml |
@@ -16829,6 +16965,7 @@
 | Iana | 1378989873 | pvd+json |  | application/pvd+json |
 | Iana | 1386974738 | calendar+xml |  | application/calendar+xml |
 | Iana | 1389473401 | vnd.kde.kpresenter |  | application/vnd.kde.kpresenter |
+| Iana | 1392338328 | private-token-amortized-batch-request |  | application/private-token-amortized-batch-request |
 | Iana | 1392872326 | route-apd+xml |  | application/route-apd+xml |
 | Iana | 1393245079 | vnd.phbk+xml |  | application/vnd.phbk+xml |
 | Iana | 1393458892 | vnd.logipipe.circuit+zip |  | application/vnd.logipipe.circuit+zip |
@@ -16852,6 +16989,8 @@
 | Iana | 1413817025 | vnd.openxmlformats-officedocument.wordprocessingml.footer+xml |  | application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml |
 | Iana | 1414196563 | zip |  | application/zip |
 | Iana | 1414686593 | vnd.comicbook+zip |  | application/vnd.comicbook+zip |
+| Iana | 1415901390 | vnd.aep+zip |  | application/vnd.aep+zip |
+| Iana | 1416395992 | cose-certhash+cbor |  | application/cose-certhash+cbor |
 | Iana | 1416691203 | CDFX+XML |  | application/CDFX+XML |
 | Iana | 1419891179 | vnd.IPTC.NewsML |  | text/vnd.IPTC.NewsML |
 | Iana | 1423843955 | alto-tipsparams+json |  | application/alto-tipsparams+json |
@@ -16894,6 +17033,7 @@
 | Iana | 1485532216 | prs.cww |  | application/prs.cww |
 | Iana | 1489174872 | vnd.cryptomator.vault |  | application/vnd.cryptomator.vault |
 | Iana | 1490533465 | sensml+cbor |  | application/sensml+cbor |
+| Iana | 1494420922 | vnd.godot.scene.binary |  | model/vnd.godot.scene.binary |
 | Iana | 1495751075 | jpeg2000-scl |  | video/jpeg2000-scl |
 | Iana | 1504920749 | vnd.google-earth.kml+xml |  | application/vnd.google-earth.kml+xml |
 | Iana | 1505034774 | vnd.micrografx.flo |  | application/vnd.micrografx.flo |
@@ -16907,6 +17047,7 @@
 | Iana | 1537757002 | EDIFACT |  | application/EDIFACT |
 | Iana | 1537825499 | vnd.zoo.kcl |  | text/vnd.zoo.kcl |
 | Iana | 1541299051 | vnd.oasis.opendocument.image-template |  | application/vnd.oasis.opendocument.image-template |
+| Iana | 1545219995 | vnd.nanorix.auditproof+json |  | application/vnd.nanorix.auditproof+json |
 | Iana | 1550746427 | pkixcmp |  | application/pkixcmp |
 | Iana | 1553098306 | vnd.leap+json |  | application/vnd.leap+json |
 | Iana | 1553350424 | vnd.apache.parquet |  | application/vnd.apache.parquet |
@@ -16954,10 +17095,12 @@
 | Iana | 1628556655 | vnd.hyperdrive+json |  | application/vnd.hyperdrive+json |
 | Iana | 1629407822 | example |  | model/example |
 | Iana | 1630469437 | vnd.software602.filler.form-xml-zip |  | application/vnd.software602.filler.form-xml-zip |
+| Iana | 1631459494 | vnd.godot.project.binary |  | application/vnd.godot.project.binary |
 | Iana | 1631935144 | vnd.freelog.comic |  | application/vnd.freelog.comic |
 | Iana | 1632682905 | expect-ct-report+json |  | application/expect-ct-report+json |
 | Iana | 1632936163 | tamp-apex-update |  | application/tamp-apex-update |
 | Iana | 1633720624 | tlsrpt+json |  | application/tlsrpt+json |
+| Iana | 1634835551 | vnd.godot.resource.text |  | application/vnd.godot.resource.text |
 | Iana | 1637186388 | vnd.music-niff |  | application/vnd.music-niff |
 | Iana | 1637610671 | MPA |  | audio/MPA |
 | Iana | 1642725723 | CEA |  | application/CEA |
@@ -16969,7 +17112,7 @@
 | Iana | 1651655840 | vc1 |  | video/vc1 |
 | Iana | 1651757293 | vnd.ms-word.document.macroEnabled.12 |  | application/vnd.ms-word.document.macroEnabled.12 |
 | Iana | 1652132669 | geoxacml+xml |  | application/geoxacml+xml |
-| Iana | 1655456439 | news (OBSOLETED by [RFC5537]) |  | message/news |
+| Iana | 1655456439 | news (OBSOLETED by [RFC 5537]) |  | message/news |
 | Iana | 1660650536 | rtx |  | application/rtx |
 | Iana | 1661538476 | vnd.crick.clicker.keyboard |  | application/vnd.crick.clicker.keyboard |
 | Iana | 1663033906 | vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml |  | application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml |
@@ -16989,6 +17132,7 @@
 | Iana | 1687570688 | mp4 |  | video/mp4 |
 | Iana | 1689960738 | vnd.bbf.usp.msg+json |  | application/vnd.bbf.usp.msg+json |
 | Iana | 1690481899 | vnd.shootproof+json |  | application/vnd.shootproof+json |
+| Iana | 1692004981 | vnd.godot.resource.binary |  | application/vnd.godot.resource.binary |
 | Iana | 1692368822 | vnd.genomatix.tuxedo |  | application/vnd.genomatix.tuxedo |
 | Iana | 1695147511 | vnd.CELP |  | audio/vnd.CELP |
 | Iana | 1698179595 | route-usd+xml |  | application/route-usd+xml |
@@ -17010,6 +17154,7 @@
 | Iana | 1724265822 | vnd.nokia.mobile-xmf |  | audio/vnd.nokia.mobile-xmf |
 | Iana | 1724508731 | vnd.sun.j2me.app-descriptor |  | text/vnd.sun.j2me.app-descriptor |
 | Iana | 1724910760 | vnd.powerbuilder75-s |  | application/vnd.powerbuilder75-s |
+| Iana | 1725959104 | vnd.BCG.TrustDeclaration |  | application/vnd.BCG.TrustDeclaration |
 | Iana | 1727175336 | vnd.dts.hd |  | audio/vnd.dts.hd |
 | Iana | 1729556303 | GSM-HR-08 |  | audio/GSM-HR-08 |
 | Iana | 1730947935 | vnd.ntt-local.content-share |  | application/vnd.ntt-local.content-share |
@@ -17017,6 +17162,7 @@
 | Iana | 1737548538 | vnd.openxmlformats-officedocument.presentationml.notesSlide+xml |  | application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml |
 | Iana | 1739691841 | zstd |  | application/zstd |
 | Iana | 1747625988 | set-payment-initiation |  | application/set-payment-initiation |
+| Iana | 1748059244 | vnd.fabrictd.fraw |  | image/vnd.fabrictd.fraw |
 | Iana | 1748682753 | vnd.laszip |  | application/vnd.laszip |
 | Iana | 1750670724 | vnd.hzn-3d-crossword |  | application/vnd.hzn-3d-crossword |
 | Iana | 1754328778 | vnd.japannet-jpnstore-wakeup |  | application/vnd.japannet-jpnstore-wakeup |
@@ -17095,6 +17241,7 @@
 | Iana | 1885045792 | prs.cyn |  | application/prs.cyn |
 | Iana | 1886613558 | vnd.ubisoft.webplayer |  | application/vnd.ubisoft.webplayer |
 | Iana | 1888920778 | evc |  | video/evc |
+| Iana | 1888942281 | vnd.nnu.profile+json |  | application/vnd.nnu.profile+json |
 | Iana | 1893947460 | cose-key |  | application/cose-key |
 | Iana | 1894544846 | vnd.sun.wadl+xml |  | application/vnd.sun.wadl+xml |
 | Iana | 1894883382 | vnd.erofs |  | application/vnd.erofs |
@@ -17150,6 +17297,7 @@
 | Iana | 2013311122 | vnd.3gpp.mcptt-ue-init-config+xml |  | application/vnd.3gpp.mcptt-ue-init-config+xml |
 | Iana | 2018120566 | vnd.ms-excel.sheet.binary.macroEnabled.12 |  | application/vnd.ms-excel.sheet.binary.macroEnabled.12 |
 | Iana | 2018760936 | sipfrag |  | message/sipfrag |
+| Iana | 2019796550 | cose-c509-pem+cbor |  | application/cose-c509-pem+cbor |
 | Iana | 2019995601 | vnd.Mobius.MQY |  | application/vnd.Mobius.MQY |
 | Iana | 2022828087 | vnd.framemaker |  | application/vnd.framemaker |
 | Iana | 2028473068 | vnd.radisys.msml-dialog-base+xml |  | application/vnd.radisys.msml-dialog-base+xml |
@@ -17265,6 +17413,7 @@
 | Iana | 2229859570 | sensml+xml |  | application/sensml+xml |
 | Iana | 2230729471 | vnd.grafeq |  | application/vnd.grafeq |
 | Iana | 2233227456 | vnd.fdsn.mseed |  | application/vnd.fdsn.mseed |
+| Iana | 2234258880 | vnd.jupiter.jdx+json |  | application/vnd.jupiter.jdx+json |
 | Iana | 2234765886 | encrypted |  | multipart/encrypted |
 | Iana | 2238037173 | wsdl+xml |  | application/wsdl+xml |
 | Iana | 2240299724 | vnd.cns.anp1 |  | audio/vnd.cns.anp1 |
@@ -17277,6 +17426,7 @@
 | Iana | 2252083475 | vnd.musician |  | application/vnd.musician |
 | Iana | 2252256664 | scim+json |  | application/scim+json |
 | Iana | 2258762926 | vnd.ims.lti.v2.toolproxy+json |  | application/vnd.ims.lti.v2.toolproxy+json |
+| Iana | 2261303623 | vnd.salvanote.sal |  | application/vnd.salvanote.sal |
 | Iana | 2262689688 | vq-rtcpxr |  | application/vq-rtcpxr |
 | Iana | 2265180570 | vnd.wap.wmlc |  | application/vnd.wap.wmlc |
 | Iana | 2265585215 | trig |  | application/trig |
@@ -17301,7 +17451,10 @@
 | Iana | 2302340809 | fits |  | image/fits |
 | Iana | 2303840961 | vnd.3gpp.SRVCC-info+xml |  | application/vnd.3gpp.SRVCC-info+xml |
 | Iana | 2305552647 | http |  | message/http |
+| Iana | 2305916962 | cose-c509+cbor |  | application/cose-c509+cbor |
 | Iana | 2307739859 | dsr-es202050 |  | audio/dsr-es202050 |
+| Iana | 2307787051 | vnd.fabylon.book |  | application/vnd.fabylon.book |
+| Iana | 2312907462 | vnd.c3voc.schedule+json |  | application/vnd.c3voc.schedule+json |
 | Iana | 2317069174 | CSTAdata+xml |  | application/CSTAdata+xml |
 | Iana | 2317675339 | vnd.oasis.opendocument.chart-template |  | application/vnd.oasis.opendocument.chart-template |
 | Iana | 2319413121 | parityfec |  | text/parityfec |
@@ -17396,6 +17549,7 @@
 | Iana | 2466998176 | jxss |  | image/jxss |
 | Iana | 2468360867 | td+json |  | application/td+json |
 | Iana | 2468904557 | vnd.radisys.moml+xml |  | application/vnd.radisys.moml+xml |
+| Iana | 2471142434 | vnd.dgl |  | application/vnd.dgl |
 | Iana | 2472612683 | vnd.accpac.simply.aso |  | application/vnd.accpac.simply.aso |
 | Iana | 2477907789 | vnd.lotus-notes |  | application/vnd.lotus-notes |
 | Iana | 2478575557 | vnd.ibm.MiniPay |  | application/vnd.ibm.MiniPay |
@@ -17403,6 +17557,7 @@
 | Iana | 2479691554 | spirits-event+xml |  | application/spirits-event+xml |
 | Iana | 2480952760 | eat-bun+json |  | application/eat-bun+json |
 | Iana | 2483291978 | vnd.planar |  | video/vnd.planar |
+| Iana | 2488840532 | cose-c509-cert+cbor |  | application/cose-c509-cert+cbor |
 | Iana | 2489989862 | vnd.ms-excel.sheet.macroEnabled.12 |  | application/vnd.ms-excel.sheet.macroEnabled.12 |
 | Iana | 2491657332 | beep+xml |  | application/beep+xml |
 | Iana | 2495225850 | H264 |  | video/H264 |
@@ -17412,6 +17567,7 @@
 | Iana | 2500122023 | otf |  | font/otf |
 | Iana | 2503186602 | vnd.cab-jscript |  | application/vnd.cab-jscript |
 | Iana | 2503422432 | vnd.sketchometry |  | application/vnd.sketchometry |
+| Iana | 2504058532 | vnd.pygrassreal.py3s |  | model/vnd.pygrassreal.py3s |
 | Iana | 2508876996 | vnd.pytha.pyox |  | model/vnd.pytha.pyox |
 | Iana | 2508911387 | tamp-status-response |  | application/tamp-status-response |
 | Iana | 2509110589 | jrd+json |  | application/jrd+json |
@@ -17438,12 +17594,14 @@
 | Iana | 2554140704 | vnd.3gpp.bsf+xml |  | application/vnd.3gpp.bsf+xml |
 | Iana | 2558731352 | mizar |  | text/mizar |
 | Iana | 2559453962 | calendar |  | text/calendar |
+| Iana | 2559463126 | prs.elupon-eua |  | audio/prs.elupon-eua |
 | Iana | 2559689858 | vnd.fujitsu.oasysgp |  | application/vnd.fujitsu.oasysgp |
 | Iana | 2560071141 | yin+xml |  | application/yin+xml |
 | Iana | 2560879221 | vnd.kde.kspread |  | application/vnd.kde.kspread |
 | Iana | 2563513024 | p21+zip |  | application/p21+zip |
 | Iana | 2565652218 | vnd.previewsystems.box |  | application/vnd.previewsystems.box |
 | Iana | 2567268996 | vnd.iptc.g2.conceptitem+xml |  | application/vnd.iptc.g2.conceptitem+xml |
+| Iana | 2567643751 | vnd.nomos+json |  | application/vnd.nomos+json |
 | Iana | 2570068954 | vnd.pg.format |  | application/vnd.pg.format |
 | Iana | 2570913583 | delivery-status |  | message/delivery-status |
 | Iana | 2572911062 | vnd.kde.kivio |  | application/vnd.kde.kivio |
@@ -17460,6 +17618,7 @@
 | Iana | 2588333714 | sgml-open-catalog |  | application/sgml-open-catalog |
 | Iana | 2589900362 | ktx2 |  | image/ktx2 |
 | Iana | 2592267841 | sarif-external-properties+json |  | application/sarif-external-properties+json |
+| Iana | 2593186532 | vnd.prismatic |  | application/vnd.prismatic |
 | Iana | 2596127697 | vnd.rapid |  | application/vnd.rapid |
 | Iana | 2598024112 | rtploopback |  | video/rtploopback |
 | Iana | 2599515299 | vnd.oma.bcast.sgboot |  | application/vnd.oma.bcast.sgboot |
@@ -17473,6 +17632,7 @@
 | Iana | 2619251320 | gltf-binary |  | model/gltf-binary |
 | Iana | 2620488527 | trickle-ice-sdpfrag |  | application/trickle-ice-sdpfrag |
 | Iana | 2625552424 | vnd.wolfram.player |  | application/vnd.wolfram.player |
+| Iana | 2626304518 | prs.mtsv |  | text/prs.mtsv |
 | Iana | 2626880621 | vnd.fluxtime.clip |  | application/vnd.fluxtime.clip |
 | Iana | 2627890512 | vnd.smart.notebook |  | application/vnd.smart.notebook |
 | Iana | 2628327227 | senml+xml |  | application/senml+xml |
@@ -17487,6 +17647,7 @@
 | Iana | 2652684279 | EmergencyCallData.eCall.MSD |  | application/EmergencyCallData.eCall.MSD |
 | Iana | 2655630561 | vnd.syncml.dmtnds+wbxml |  | application/vnd.syncml.dmtnds+wbxml |
 | Iana | 2655715097 | vnd.msgpack |  | application/vnd.msgpack |
+| Iana | 2656642273 | vnd.ngdtuanh.abookproj+zip |  | application/vnd.ngdtuanh.abookproj+zip |
 | Iana | 2662883759 | vnd.adobe.photoshop |  | image/vnd.adobe.photoshop |
 | Iana | 2663312110 | xcap-caps+xml |  | application/xcap-caps+xml |
 | Iana | 2666576622 | vnd.rhetorex.32kadpcm |  | audio/vnd.rhetorex.32kadpcm |
@@ -17499,6 +17660,7 @@
 | Iana | 2678541341 | vnd.tml |  | application/vnd.tml |
 | Iana | 2679962195 | vnd.amundsen.maze+xml |  | application/vnd.amundsen.maze+xml |
 | Iana | 2681066647 | vnd.3gpp.seal-data-delivery-info+xml |  | application/vnd.3gpp.seal-data-delivery-info+xml |
+| Iana | 2684772594 | vnd.dai |  | application/vnd.dai |
 | Iana | 2684918881 | vnd.collada+xml |  | model/vnd.collada+xml |
 | Iana | 2685217944 | vnd.palm |  | application/vnd.palm |
 | Iana | 2689802737 | rtploopback |  | audio/rtploopback |
@@ -17569,6 +17731,7 @@
 | Iana | 2787045701 | vnd.zbrush.pcx |  | image/vnd.zbrush.pcx |
 | Iana | 2790389749 | private-token-issuer-directory |  | application/private-token-issuer-directory |
 | Iana | 2796510911 | vnd.oasis.opendocument.image |  | application/vnd.oasis.opendocument.image |
+| Iana | 2798254065 | vnd.penguin-pn.theuip |  | application/vnd.penguin-pn.theuip |
 | Iana | 2798424595 | vnd.xcdn |  | application/vnd.xcdn |
 | Iana | 2799942788 | vnd.dvb.subtitle |  | image/vnd.dvb.subtitle |
 | Iana | 2801055025 | H261 |  | video/H261 |
@@ -17577,6 +17740,7 @@
 | Iana | 2803185257 | cdmi-queue |  | application/cdmi-queue |
 | Iana | 2803451356 | ATFX |  | application/ATFX |
 | Iana | 2803882134 | vnd.hbci |  | application/vnd.hbci |
+| Iana | 2806446593 | vnd.fiduswriter.book+zip |  | application/vnd.fiduswriter.book+zip |
 | Iana | 2806789601 | vnd.poc.group-advertisement+xml |  | application/vnd.poc.group-advertisement+xml |
 | Iana | 2811351098 | calendar+json |  | application/calendar+json |
 | Iana | 2812015058 | vnd.uplanet.listcmd-wbxml |  | application/vnd.uplanet.listcmd-wbxml |
@@ -17590,6 +17754,7 @@
 | Iana | 2824234492 | vnd.openxmlformats-officedocument.spreadsheetml.revisionHeaders+xml |  | application/vnd.openxmlformats-officedocument.spreadsheetml.revisionHeaders+xml |
 | Iana | 2829476850 | vnd.si.simp (OBSOLETED by request) |  | message/vnd.si.simp |
 | Iana | 2829941986 | taxii+json |  | application/taxii+json |
+| Iana | 2830137262 | vnd.3gpp.seal-store-forward-events-info+xml |  | application/vnd.3gpp.seal-store-forward-events-info+xml |
 | Iana | 2831585141 | mads+xml |  | application/mads+xml |
 | Iana | 2837789170 | vnd.genozip |  | application/vnd.genozip |
 | Iana | 2837889784 | vnd.djvu |  | image/vnd.djvu |
@@ -17598,9 +17763,11 @@
 | Iana | 2842089512 | vnd.nintendo.nitro.rom |  | application/vnd.nintendo.nitro.rom |
 | Iana | 2842844821 | session-info |  | application/session-info |
 | Iana | 2843860669 | vnd.msa-disk-image |  | application/vnd.msa-disk-image |
+| Iana | 2845776372 | vnd.portableweb+zip |  | application/vnd.portableweb+zip |
 | Iana | 2846680230 | mets+xml |  | application/mets+xml |
 | Iana | 2849086587 | vnd.vd-study |  | application/vnd.vd-study |
 | Iana | 2851502712 | vnd.ruckus.download |  | application/vnd.ruckus.download |
+| Iana | 2853052171 | vnd.tablafocus.notation |  | application/vnd.tablafocus.notation |
 | Iana | 2853877227 | jphc |  | image/jphc |
 | Iana | 2857331556 | vnd.openxmlformats-officedocument.wordprocessingml.template |  | application/vnd.openxmlformats-officedocument.wordprocessingml.template |
 | Iana | 2857477114 | vnd.kahootz |  | application/vnd.kahootz |
@@ -17614,6 +17781,7 @@
 | Iana | 2872910889 | vnd.onepagertatp |  | application/vnd.onepagertatp |
 | Iana | 2873474993 | vnd.wfa.p2p |  | application/vnd.wfa.p2p |
 | Iana | 2875710756 | vnd.ficlab.flb+zip |  | application/vnd.ficlab.flb+zip |
+| Iana | 2876221427 | vnd.majikah.mjksig |  | application/vnd.majikah.mjksig |
 | Iana | 2877055551 | vnd.as207960.vas.tap+uper |  | application/vnd.as207960.vas.tap+uper |
 | Iana | 2877491882 | A2L |  | application/A2L |
 | Iana | 2880863704 | tlsrpt+gzip |  | application/tlsrpt+gzip |
@@ -17648,18 +17816,22 @@
 | Iana | 2928483447 | vnd.openxmlformats-officedocument.wordprocessingml.settings+xml |  | application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml |
 | Iana | 2929592017 | ttml+xml |  | application/ttml+xml |
 | Iana | 2929887612 | urc-uisocketdesc+xml |  | application/urc-uisocketdesc+xml |
+| Iana | 2931903671 | vnd.codynamicslab.latch |  | application/vnd.codynamicslab.latch |
 | Iana | 2931975007 | vnd.motorola.flexsuite.ttc |  | application/vnd.motorola.flexsuite.ttc |
 | Iana | 2937817768 | vnd.dvb.notif-generic+xml |  | application/vnd.dvb.notif-generic+xml |
 | Iana | 2939067479 | gml+xml |  | application/gml+xml |
 | Iana | 2941966566 | prs.texi |  | text/prs.texi |
 | Iana | 2942086789 | prs.pti |  | image/prs.pti |
 | Iana | 2942315901 | vnd.dpgraph |  | application/vnd.dpgraph |
+| Iana | 2943042779 | vnd.klypix+zip |  | application/vnd.klypix+zip |
 | Iana | 2944319513 | vnd.pwg-xhtml-print+xml |  | application/vnd.pwg-xhtml-print+xml |
 | Iana | 2944600447 | wgsl |  | text/wgsl |
 | Iana | 2948043618 | fastsoap |  | application/fastsoap |
 | Iana | 2953193598 | yang-data+json |  | application/yang-data+json |
 | Iana | 2954147763 | vnd.uplanet.bearer-choice-wbxml |  | application/vnd.uplanet.bearer-choice-wbxml |
+| Iana | 2957069593 | vnd.aethel.package |  | application/vnd.aethel.package |
 | Iana | 2959859865 | vnd.software602.filler.form+xml |  | application/vnd.software602.filler.form+xml |
+| Iana | 2963009585 | vnd.drawoble.drawing+zip |  | application/vnd.drawoble.drawing+zip |
 | Iana | 2964301109 | sieve |  | application/sieve |
 | Iana | 2965536988 | javascript (OBSOLETED in favor of text/javascript) |  | application/javascript |
 | Iana | 2969229277 | jf2feed+json |  | application/jf2feed+json |
@@ -17675,6 +17847,7 @@
 | Iana | 2985206074 | octet-stream |  | application/octet-stream |
 | Iana | 2985677434 | vnd.audiograph |  | application/vnd.audiograph |
 | Iana | 2986419294 | vnd.afpc.modca |  | application/vnd.afpc.modca |
+| Iana | 2987510975 | qml |  | text/qml |
 | Iana | 2988840305 | lottie+json |  | video/lottie+json |
 | Iana | 2991155642 | vnd.ipunplugged.rcprofile |  | application/vnd.ipunplugged.rcprofile |
 | Iana | 2996033275 | vnd.pagerduty+json |  | application/vnd.pagerduty+json |
@@ -17715,6 +17888,7 @@
 | Iana | 3057648254 | vnd.contact.cmsg |  | application/vnd.contact.cmsg |
 | Iana | 3061890077 | vnd.xarin.cpj |  | application/vnd.xarin.cpj |
 | Iana | 3062216814 | prs.mayfile |  | application/prs.mayfile |
+| Iana | 3062822762 | vnd.imgformats.ssimf |  | image/vnd.imgformats.ssimf |
 | Iana | 3063913671 | vnd.imagemeter.image+zip |  | application/vnd.imagemeter.image+zip |
 | Iana | 3065629133 | vnd.cloanto.rp9 |  | application/vnd.cloanto.rp9 |
 | Iana | 3065746585 | vnd.etsi.asic-e+zip |  | application/vnd.etsi.asic-e+zip |
@@ -17748,6 +17922,7 @@
 | Iana | 3111506699 | vnd.iptvforum.1dparityfec-1010 |  | video/vnd.iptvforum.1dparityfec-1010 |
 | Iana | 3111558661 | senml-etch+cbor |  | application/senml-etch+cbor |
 | Iana | 3112925738 | lgr+xml |  | application/lgr+xml |
+| Iana | 3122189829 | vnd.mcap |  | application/vnd.mcap |
 | Iana | 3124490391 | xml-external-parsed-entity |  | application/xml-external-parsed-entity |
 | Iana | 3125026937 | vnd.dvb.notif-init+xml |  | application/vnd.dvb.notif-init+xml |
 | Iana | 3127172354 | c2pa |  | application/c2pa |
@@ -17781,6 +17956,7 @@
 | Iana | 3171097430 | missing-blocks+cbor-seq |  | application/missing-blocks+cbor-seq |
 | Iana | 3175738690 | vnd.cups-raster |  | application/vnd.cups-raster |
 | Iana | 3180556862 | vnd.yamaha.through-ngn |  | application/vnd.yamaha.through-ngn |
+| Iana | 3181313510 | vnd.colabox.fppd+json |  | application/vnd.colabox.fppd+json |
 | Iana | 3181687882 | vnd.groove-tool-message |  | application/vnd.groove-tool-message |
 | Iana | 3186144488 | plain |  | text/plain |
 | Iana | 3188101872 | emf |  | image/emf |
@@ -17797,6 +17973,7 @@
 | Iana | 3205597145 | vnd.sosi |  | text/vnd.sosi |
 | Iana | 3207609300 | vnd.wt.stf |  | application/vnd.wt.stf |
 | Iana | 3209860863 | vnd.nokia.videovoip |  | video/vnd.nokia.videovoip |
+| Iana | 3211218162 | vnd.evdelion.utlagg+json |  | application/vnd.evdelion.utlagg+json |
 | Iana | 3212002651 | vnd.yaoweme |  | application/vnd.yaoweme |
 | Iana | 3214346991 | vnd.fujifilm.fb.docuworks.container |  | application/vnd.fujifilm.fb.docuworks.container |
 | Iana | 3216745495 | vnd.audiokoz |  | audio/vnd.audiokoz |
@@ -17879,6 +18056,7 @@
 | Iana | 3342305888 | vnd.openxmlformats-officedocument.presentationml.handoutMaster+xml |  | application/vnd.openxmlformats-officedocument.presentationml.handoutMaster+xml |
 | Iana | 3342397200 | vnd.net2phone.commcenter.command |  | text/vnd.net2phone.commcenter.command |
 | Iana | 3345539637 | marc |  | application/marc |
+| Iana | 3351574392 | vnd.pygrassreal.py4s |  | model/vnd.pygrassreal.py4s |
 | Iana | 3351686268 | vnd.japannet-setstore-wakeup |  | application/vnd.japannet-setstore-wakeup |
 | Iana | 3352102566 | H266 |  | video/H266 |
 | Iana | 3352753080 | vnd.sealedmedia.softseal.mpeg |  | audio/vnd.sealedmedia.softseal.mpeg |
@@ -17895,6 +18073,7 @@
 | Iana | 3376783372 | vnd.digital-winds |  | audio/vnd.digital-winds |
 | Iana | 3382036996 | vnd.oma.cab-address-book+xml |  | application/vnd.oma.cab-address-book+xml |
 | Iana | 3384046918 | vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml |  | application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml |
+| Iana | 3386200517 | vnd.wiredwebservices.wws |  | application/vnd.wiredwebservices.wws |
 | Iana | 3386406444 | matroska-3d |  | video/matroska-3d |
 | Iana | 3386827006 | ujcs+json |  | application/ujcs+json |
 | Iana | 3386887635 | vnd.obn |  | application/vnd.obn |
@@ -17923,6 +18102,7 @@
 | Iana | 3433762130 | rfc+xml |  | application/rfc+xml |
 | Iana | 3434348798 | vnd.eprints.data+xml |  | application/vnd.eprints.data+xml |
 | Iana | 3435203577 | eat+jwt |  | application/eat+jwt |
+| Iana | 3437591722 | cose-c509-crtemplate+cbor |  | application/cose-c509-crtemplate+cbor |
 | Iana | 3437709368 | vnd.syncml+xml |  | application/vnd.syncml+xml |
 | Iana | 3439380299 | vnd.apache.arrow.stream |  | application/vnd.apache.arrow.stream |
 | Iana | 3439688362 | ohttp-chunked-req |  | message/ohttp-chunked-req |
@@ -17935,6 +18115,7 @@
 | Iana | 3450804934 | vnd.dolby.heaac.2 |  | audio/vnd.dolby.heaac.2 |
 | Iana | 3451820887 | p21 |  | application/p21 |
 | Iana | 3452622185 | example |  | video/example |
+| Iana | 3459707293 | vnd.prml+yaml |  | application/vnd.prml+yaml |
 | Iana | 3459753370 | smil (OBSOLETED in favor of application/smil+xml) |  | application/smil |
 | Iana | 3459914175 | vnd.sealedmedia.softseal.html |  | application/vnd.sealedmedia.softseal.html |
 | Iana | 3461016671 | vnd.hc+json |  | application/vnd.hc+json |
@@ -17950,6 +18131,7 @@
 | Iana | 3474271712 | vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml |  | application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml |
 | Iana | 3474980907 | ce+cbor |  | application/ce+cbor |
 | Iana | 3475858282 | vnd.wap.sic |  | application/vnd.wap.sic |
+| Iana | 3477135867 | vnd.jupyter |  | application/vnd.jupyter |
 | Iana | 3477608633 | vnd.radgamettools.smacker |  | video/vnd.radgamettools.smacker |
 | Iana | 3478496005 | vnd.astraea-software.iota |  | application/vnd.astraea-software.iota |
 | Iana | 3482003446 | atomicmail |  | application/atomicmail |
@@ -17972,6 +18154,7 @@
 | Iana | 3513742129 | vnd.japannet-directory-service |  | application/vnd.japannet-directory-service |
 | Iana | 3514429168 | vnd.street-stream |  | application/vnd.street-stream |
 | Iana | 3515004741 | roughtime-malfeasance+json |  | application/roughtime-malfeasance+json |
+| Iana | 3516975251 | dc+sd-jwt |  | application/dc+sd-jwt |
 | Iana | 3519038486 | csrattrs |  | application/csrattrs |
 | Iana | 3519971946 | mmt-aei+xml |  | application/mmt-aei+xml |
 | Iana | 3523163259 | vnd.insors.igm |  | application/vnd.insors.igm |
@@ -18023,6 +18206,7 @@
 | Iana | 3628822850 | G726-24 |  | audio/G726-24 |
 | Iana | 3630199126 | vnd.vcx |  | application/vnd.vcx |
 | Iana | 3631207344 | vnd.radisys.msml-audit-dialog+xml |  | application/vnd.radisys.msml-audit-dialog+xml |
+| Iana | 3633287070 | vnd.geovirtuallis.geov+zip |  | application/vnd.geovirtuallis.geov+zip |
 | Iana | 3636894964 | vnd.graphviz |  | text/vnd.graphviz |
 | Iana | 3639768131 | mbms-msk-response+xml |  | application/mbms-msk-response+xml |
 | Iana | 3640433183 | scvp-vp-request |  | application/scvp-vp-request |
@@ -18030,6 +18214,7 @@
 | Iana | 3644124055 | vnd.fujixerox.ART4 |  | application/vnd.fujixerox.ART4 |
 | Iana | 3644915766 | nv |  | video/nv |
 | Iana | 3646403891 | vemmi |  | application/vemmi |
+| Iana | 3651318920 | cose-c509-pkcs10+cbor |  | application/cose-c509-pkcs10+cbor |
 | Iana | 3651541187 | vnd.immervision-ivu |  | application/vnd.immervision-ivu |
 | Iana | 3653512415 | dpx |  | image/dpx |
 | Iana | 3655629976 | vnd.triscape.mxs |  | application/vnd.triscape.mxs |
@@ -18191,6 +18376,7 @@
 | Iana | 3938229820 | vnd.sus-calendar |  | application/vnd.sus-calendar |
 | Iana | 3938668571 | vnd.pcos |  | application/vnd.pcos |
 | Iana | 3939241073 | vnd.lotus-wordpro |  | application/vnd.lotus-wordpro |
+| Iana | 3939529571 | vnd.pebblestream.psosf+zip |  | application/vnd.pebblestream.psosf+zip |
 | Iana | 3942882658 | prs.lines.tag |  | text/prs.lines.tag |
 | Iana | 3953236009 | vnd.sri |  | application/vnd.sri |
 | Iana | 3959787308 | vnd.dece.unspecified |  | application/vnd.dece.unspecified |
@@ -18203,6 +18389,7 @@
 | Iana | 3968739321 | vnd.3gpp.mcptt-mbms-usage-info+xml |  | application/vnd.3gpp.mcptt-mbms-usage-info+xml |
 | Iana | 3968993458 | EmergencyCallData.SubscriberInfo+xml |  | application/EmergencyCallData.SubscriberInfo+xml |
 | Iana | 3969471112 | vnd.oma.cab-user-prefs+xml |  | application/vnd.oma.cab-user-prefs+xml |
+| Iana | 3969870052 | vnd.jos+json |  | application/vnd.jos+json |
 | Iana | 3970522042 | vnd.hdfgroup.hdf5 |  | application/vnd.hdfgroup.hdf5 |
 | Iana | 3970808669 | pkix-crl |  | application/pkix-crl |
 | Iana | 3972709196 | vnd.adobe.xdp+xml |  | application/vnd.adobe.xdp+xml |
@@ -18212,6 +18399,7 @@
 | Iana | 3979434712 | heif |  | image/heif |
 | Iana | 3980809349 | vnd.nebumind.line |  | application/vnd.nebumind.line |
 | Iana | 3981745143 | vnd.webturbo |  | application/vnd.webturbo |
+| Iana | 3982026619 | vnd.quantumsequrity.qnsqy |  | application/vnd.quantumsequrity.qnsqy |
 | Iana | 3987383493 | jxr |  | image/jxr |
 | Iana | 3987977577 | vnd.bint.med-content |  | application/vnd.bint.med-content |
 | Iana | 3988587278 | vnd.sealed.mpeg4 |  | video/vnd.sealed.mpeg4 |
@@ -18256,7 +18444,9 @@
 | Iana | 4060300356 | vnd.nato.bindingdataobject+cbor |  | application/vnd.nato.bindingdataobject+cbor |
 | Iana | 4061354234 | vnd.sybyl.mol2 |  | application/vnd.sybyl.mol2 |
 | Iana | 4061926842 | vnd.dece.zip |  | application/vnd.dece.zip |
+| Iana | 4064453545 | prs.ktb+zip |  | application/prs.ktb+zip |
 | Iana | 4064727687 | vnd.cryptomator.encrypted |  | application/vnd.cryptomator.encrypted |
+| Iana | 4065766927 | vnd.godot.gdscript |  | text/vnd.godot.gdscript |
 | Iana | 4066570451 | vnd.epson.quickanime |  | application/vnd.epson.quickanime |
 | Iana | 4066652265 | vnd.tps |  | text/vnd.tps |
 | Iana | 4067341931 | vnd.ldev.productlicensing |  | application/vnd.ldev.productlicensing |
@@ -18289,6 +18479,7 @@
 | Iana | 4105062942 | matroska |  | audio/matroska |
 | Iana | 4105604214 | vnd.veraison.tsm-report+cbor |  | application/vnd.veraison.tsm-report+cbor |
 | Iana | 4108383220 | vnd.dtg.local.flash |  | application/vnd.dtg.local.flash |
+| Iana | 4111058095 | vnd.deckyard.deck |  | application/vnd.deckyard.deck |
 | Iana | 4114026415 | vnd.apache.thrift.compact |  | application/vnd.apache.thrift.compact |
 | Iana | 4115313787 | vnd.preminet |  | application/vnd.preminet |
 | Iana | 4115926298 | vnd.sealed.eml |  | application/vnd.sealed.eml |
@@ -18313,6 +18504,7 @@
 | Iana | 4161761819 | fdf |  | application/fdf |
 | Iana | 4166011330 | rtp-enc-aescm128 |  | audio/rtp-enc-aescm128 |
 | Iana | 4166067584 | mediaservercontrol+xml |  | application/mediaservercontrol+xml |
+| Iana | 4166991396 | prs.rowih |  | text/prs.rowih |
 | Iana | 4168294217 | vec-package+gzip |  | application/vec-package+gzip |
 | Iana | 4171331758 | oscore |  | application/oscore |
 | Iana | 4172189399 | vnd.3gpp2.bcmcsinfo+xml |  | application/vnd.3gpp2.bcmcsinfo+xml |
@@ -18322,6 +18514,7 @@
 | Iana | 4185802974 | alto-propmap+json |  | application/alto-propmap+json |
 | Iana | 4187552977 | atomcat+xml |  | application/atomcat+xml |
 | Iana | 4189331919 | vnd.resilient.logic |  | application/vnd.resilient.logic |
+| Iana | 4190532861 | vnd.ngdtuanh.abook+zip |  | application/vnd.ngdtuanh.abook+zip |
 | Iana | 4192310636 | vnd.shx |  | application/vnd.shx |
 | Iana | 4192850660 | rtp-midi |  | audio/rtp-midi |
 | Iana | 4196913877 | vnd.osgi.bundle |  | application/vnd.osgi.bundle |

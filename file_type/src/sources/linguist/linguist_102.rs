@@ -6,7 +6,7 @@ pub(crate) const LINGUIST_102: FileType = FileType {
         id: 102,
         source_type: SourceType::Linguist,
         name: "Emacs Lisp",
-        extensions: &["el", "emacs", "emacs.desktop"],
+        extensions: &["el", "eld", "emacs", "emacs.desktop"],
         media_types: &["text/x-common-lisp"],
         signatures: &[],
         related_formats: &[],

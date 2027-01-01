@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_114238104: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "Netscape packetized audio",
         extensions: &["la", "lma"],
-        media_types: &[],
+        media_types: &["audio/x-nspaudio"],
         signatures: &[],
         related_formats: &[],
     },

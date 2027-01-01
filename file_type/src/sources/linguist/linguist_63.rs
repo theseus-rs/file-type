@@ -6,7 +6,7 @@ pub(crate) const LINGUIST_63: FileType = FileType {
         id: 63,
         source_type: SourceType::Linguist,
         name: "CoffeeScript",
-        extensions: &["_coffee", "cake", "cjsx", "coffee", "iced"],
+        extensions: &["_coffee", "cake", "cjsx", "coffee", "coffee.erb", "iced"],
         media_types: &["text/x-coffeescript"],
         signatures: &[],
         related_formats: &[],

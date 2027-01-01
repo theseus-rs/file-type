@@ -7,7 +7,7 @@ pub(crate) const WIKIDATA_44933672: FileType = FileType {
         source_type: SourceType::Wikidata,
         name: "dBASE IV file format",
         extensions: &["dbf"],
-        media_types: &[],
+        media_types: &["application/dbase"],
         signatures: &[],
         related_formats: &[],
     },

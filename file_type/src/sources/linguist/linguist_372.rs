@@ -7,7 +7,7 @@ pub(crate) const LINGUIST_372: FileType = FileType {
         source_type: SourceType::Linguist,
         name: "Text",
         extensions: &["fr", "nb", "ncl", "no", "txt"],
-        media_types: &[],
+        media_types: &["text/plain"],
         signatures: &[],
         related_formats: &[],
     },

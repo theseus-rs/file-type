@@ -6,7 +6,7 @@ pub(crate) const LINGUIST_960266174: FileType = FileType {
         id: 960_266_174,
         source_type: SourceType::Linguist,
         name: "Starlark",
-        extensions: &["bzl", "star"],
+        extensions: &["MODULE.bazel", "bzl", "star"],
         media_types: &["text/x-python"],
         signatures: &[],
         related_formats: &[],
