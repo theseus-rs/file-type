@@ -29,7 +29,7 @@ keywords = ["file", "file-type", "format"]
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/theseus-rs/file-type"
 rust-version = "1.101.0"
-version = "0.9.0"
+version = "0.9.1"
 
 [workspace.lints.cargo]
 default = { level = "deny", priority = -1 }

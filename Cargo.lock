@@ -407,7 +407,7 @@ checksum = "50cc60a32f9c414e4ec0067367acfb34f00e38b928c5452529e9ffdbc584e98f"
 
 [[package]]
 name = "file_type"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "criterion",
  "file-format",
@@ -600,7 +600,7 @@ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 
 [[package]]
 name = "httpd"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "file_type",
  "reqwest",
@@ -674,7 +674,7 @@ dependencies = [
 
 [[package]]
 name = "iana"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "csv",
  "file_type",
@@ -912,7 +912,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "linguist"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "file_type",
  "reqwest",
@@ -964,7 +964,7 @@ dependencies = [
 
 [[package]]
 name = "map_generator"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "file_type",
  "source_generator",
@@ -1732,7 +1732,7 @@ dependencies = [
 
 [[package]]
 name = "test_data"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "file_type",
 ]
@@ -2126,7 +2126,7 @@ dependencies = [
 
 [[package]]
 name = "wikidata"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "file_type",
  "reqwest",
