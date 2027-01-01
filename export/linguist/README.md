@@ -10,3 +10,6 @@ To generate source code for the Linguist mime type data, run the following comma
 ```sh
 cargo run --bin linguist
 ```
+
+To use a local fixture or mirror, set `LINGUIST_LANGUAGES_URL` to the URL of a `languages.yml` file.
+Set `DRY_RUN=true` to preview the changes without writing files.

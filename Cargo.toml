@@ -54,7 +54,6 @@ rust_2024_compatibility = { level = "deny", priority = -1 }
 unknown_or_malformed_diagnostic_attributes = { level = "deny", priority = -1 }
 unused = { level = "deny", priority = -1 }
 warnings = { level = "deny", priority = -1 }
-
 missing_debug_implementations = "deny"
 unsafe_code = "deny"
 unused_qualifications = "deny"

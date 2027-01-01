@@ -1652,6 +1652,7 @@ dependencies = [
  "file_type",
  "phf_codegen",
  "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]

@@ -1,11 +1,15 @@
+#![allow(
+    clippy::decimal_literal_representation,
+    reason = "phf_codegen emits decimal keys, but only some signatures trigger this lint"
+)]
+
 use crate::FileType;
 #[cfg(feature = "wikidata")]
 use crate::sources::wikidata;
 
 #[expect(
-    clippy::decimal_literal_representation,
     clippy::unreadable_literal,
-    reason = "phf_codegen emits signature keys as ungrouped decimal integers"
+    reason = "phf_codegen emits ungrouped integers"
 )]
 pub(crate) static MAP: phf::Map<u64, &'static [&'static FileType]> = ::phf::Map {
     key: 16287231350648472473,

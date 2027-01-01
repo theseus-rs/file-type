@@ -85,28 +85,18 @@ fn is_binary(bytes: &[u8]) -> bool {
 }
 
 /// Attempt to determine the `FileType` from a byte slice.
-pub(crate) fn from_bytes<B>(bytes: B, extension: Option<&str>) -> &'static FileType
-where
-    B: AsRef<[u8]>,
-{
-    let bytes = bytes.as_ref();
+pub(crate) fn from_bytes(bytes: &[u8], extension: Option<&str>) -> &'static FileType {
     let signature_key = Regex::key_from_bytes(bytes);
     let mut file_types: Vec<&'static FileType> = Vec::new();
-    if let Some(signatures) = signatures::MAP.get(&signature_key) {
-        file_types.extend(
-            signatures
-                .iter()
-                .filter(|file_type| file_type.file_format().is_match(bytes)),
-        );
-    }
-    // Get all file types with unidentified signature key; these are the file types that did not
-    // have a BOF literal signature.
-    if let Some(signatures) = signatures::MAP.get(&UNIDENTIFIED_KEY) {
-        file_types.extend(
-            signatures
-                .iter()
-                .filter(|file_type| file_type.file_format().is_match(bytes)),
-        );
+    // Include signatures without a literal prefix as well as those keyed by the input.
+    for key in [signature_key, UNIDENTIFIED_KEY] {
+        if let Some(signatures) = signatures::MAP.get(&key) {
+            file_types.extend(
+                signatures
+                    .iter()
+                    .filter(|file_type| file_type.file_format().is_match(bytes)),
+            );
+        }
     }
 
     match file_types.len() {
@@ -191,11 +181,28 @@ mod tests {
         );
     }
 
+    #[cfg(feature = "wikidata")]
     #[test]
     fn test_from_bytes() {
         let value = b"\xCA\xFE\xBA\xBE".to_vec();
         let file_type = from_bytes(value.as_slice(), None);
         assert_eq!(file_type.extensions(), vec!["class"]);
+    }
+
+    #[test]
+    fn test_extension_fallback() {
+        let text = b"unrecognized file content";
+        #[cfg(any(feature = "wikidata", feature = "httpd"))]
+        assert_eq!(from_bytes(text, Some("PNG")).extensions(), ["png"]);
+        assert_eq!(from_bytes(text, Some("unknown-extension")), &DEFAULT_2);
+    }
+
+    #[cfg(feature = "wikidata")]
+    #[test]
+    fn test_extension_disambiguates_zip_archives() {
+        let header = b"PK\x03\x04";
+        assert_eq!(from_bytes(header, Some("JAR")).extensions(), ["jar"]);
+        assert_eq!(from_bytes(header, Some("ear")).extensions(), ["ear"]);
     }
 
     #[test]

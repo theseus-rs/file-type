@@ -58,10 +58,6 @@
 //! ## Supported File Types
 //!
 //! [List of supported file types](https://github.com/theseus-rs/file-type/blob/main/FILETYPES.md)
-//!
-//! ## Safety
-//!
-//! This crate uses `#![forbid(unsafe_code)]` to ensure everything is implemented in 100% safe Rust.
 
 #![cfg_attr(not(feature = "std"), no_std)]
 extern crate alloc;
